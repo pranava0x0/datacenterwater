@@ -14,6 +14,13 @@ _None._
 
 ## Resolved Issues
 
+### [SEC-001] Store `local_file_path` repo-relative
+- **Severity**: medium
+- **Page/Section**: `scrapers/base.py`, `data/output/`
+- **Resolved**: 2026-05-26
+- **Status**: resolved
+- **Fix**: `_build_record` normalizes `local_path` with `_to_repo_relative_path()` before it lands in `DocumentRecord.local_file_path`.
+
 ### [UAT-016] Vestigial `mobile_state` / `mobile_date` widget keys
 - **Severity**: low (code smell)
 - **Page/Section**: Data tab → Filter popover
