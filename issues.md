@@ -297,3 +297,11 @@ All resolved on the branch unless noted.
 ### [TEST-003] News tags were a closed taxonomy nobody enforced
 - **Severity**: low · **Root cause**: test gap (pre-existing) · **Status**: resolved (bac174b)
 - Two spring-2026 items shipped invented tags ("permits", "settlements") that no filter chip could match — CLAUDE.md called the 6-value set test-enforced, but only sites/principles/case-types actually were. `TestNewsTags` now enforces membership both directions, same idiom as `TestIssueTypes`.
+
+## 2026-11-02 — Docket evidence and responsive UAT
+
+- **Code bug, Fixed (a77dbe3):** continuous SVG pipe dashes painted while offscreen. Static direction marks and a compact narrow layout remove the idle animation. [Measured baseline and final UAT](docs/uat-2026-11-02.md).
+- **Data bug, Fixed (a77dbe3):** schematic suggested a wastewater-plant outfall meter isolated a data center's sewer flow. Labels now distinguish combined outflow and site metering, with an EPA source.
+- **Test bug, Fixed (a77dbe3):** the copy test required the phrase “could reach” even after the lead was rewritten. It now checks the new evidence qualification and retains prohibited legal-certainty assertions.
+- **Code/data bugs, Fixed in PR #37 review corrections:** preserve raw size inputs, example lineage and facet origins in downloads; export respondent prose as a display label; reject unannotated normalized docket metadata; classify two reported investments' legal strength as unknown. [Inline review and fixes](https://github.com/pranava0x0/datacenterwaterusage/pull/37).
+- **Code bug, Fixed in PR #37 second-review corrections:** a saved example retained its old size facet after numeric overrides; free-text numeric parsing also overrode smaller manual values. Both paths now use edited size fields while explicit checkbox choices retain priority. Browser UAT covers both directions and checkbox overrides. Repository and published dataset-card links now resolve on their respective surfaces.
