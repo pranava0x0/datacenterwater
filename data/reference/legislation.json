@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-27",
   "note": "State + federal data center water/energy legislation, plus selected regulatory actions and major local zoning decisions. Verified entries had their status confirmed against a primary source (state legislature page, Congress.gov / GovInfo, official sponsor press release) on the listed last_verified date; unverified entries should be re-checked before being relied upon. July 5, 2026 addition: FL SB 484 — enacted (signed May 7, 2026, effective July 1, 2026), ratepayer cost-allocation protections, a 100,000 gal/day reclaimed-water cooling requirement, and preserved local zoning authority; resolves the 'Florida hyperscale data-center regulatory framework' backlog candidate with a confirmed bill number. June 27, 2026 additions: IA HF 2690 (water + energy reporting and a separate data-center electric tariff; introduced) and CT SB 245 (would have repealed Connecticut's data-center tax incentives and added clean-energy/sustainability conditions; failed — died on the Senate calendar). Each bill is enriched with recent_news (up to 3 dated items with source URLs), public_sentiment (a paragraph naming supporters/opponents), general_principles (tagged policy concepts), and a procedural timeline. These fields are best-effort as of last_updated and should be re-verified before being cited. Scope expanded 2026-05-28 to include regulatory rulemakings (OH EPA OHD000001) and major local ordinances (Loudoun ZOAM) that function as de facto data-center policy. August 24, 2026 additions (state/local + federal sweep): TX EO 2026-08 (data center audit) — Abbott's directive gating the ERCOT interconnection queue on a water-and-power audit of ~250-300 projects; VA DEQ Eastern Virginia groundwater study — the delayed Potomac Aquifer report finding no headroom for new industrial withdrawals east of I-95; ME EO 2026-04 (data center advisory council) — the alternative Gov. Mills chose the day the LD 307 veto was sustained; SC S. 724 — annual water-consumption reporting for data centers over 100 MW and 3 MGal/month; and three federal items (WRDA 2026 H.R. 9497, NDAA FY2026 Sec. 1531, H.R. 2940 Advancing Water Reuse Act). The House companion H.R. 9825 was merged into the existing US S. 4213 record rather than entered twice. County and city measures below the first-of-kind threshold live in local_actions.json and render on the States & Localities tab. September 26, 2026 additions: CA AB 2469 (permit-stage water supply assessment, 2028 drought plan, developer-funded water infrastructure; enacted with the 2026-09-21 package); US S. 5054 (Warner: bonus depreciation conditioned on water and power disclosure); seven state executive orders with data-center water terms — KY EO 2026-494 (water harm as a permit-denial ground), LA EO 26-058 (efficiency commitment as a tax-exemption condition), MA EO 658 (MassDEP water and wastewater protocols; community agreements above 25 MW), NE EO 26-17 (incentives closed; water study only), PA EO 2026-05 (annual DEP water reporting from July 2027), VA EO 22 (Eastern Virginia designated a cooling water scarcity area) and WY EO 2026-03 (voluntary closed-loop pillar); KS SB 98 (2025 tax exemption with a water-plan condition); and two failed bills, ID H 897 and VT H.727 (closed-loop mandate, vetoed). The TX PUC survey record gains the 2026-09-24 Attorney General investigation.",
   "bills": [
     {
@@ -207,15 +207,15 @@
       "level": "state",
       "title": "Data center environmental, energy, and water requirements",
       "sponsor": "Rep. Greg Davids",
-      "summary": "Water-appropriation permit process and DNR preapplication review for data centers expected to use >100M gal/yr; evaluates water source and conservation.",
+      "summary": "Minn. Stat. § 103G.265 subd. 5 covers § 216B.02 subd. 11 data centers (design load ≥100 MW and qualifying primary purpose) proposing over 100 million gallons/year of consumptive use that need a permit amendment or new individual permit. DNR may request preapplication information. Section 103G.271 subd. 5b separately covers new or additional consumptive use above that level and existing permittees intending to supply over 100 million gallons/year to a data center.",
       "scope": [
         "water",
         "energy"
       ],
       "status": "enacted",
-      "status_detail": "Signed by Gov. Walz June 14, 2025 (Laws 2025, 1st Spec. Sess., Ch. 12); amends Minn. Stat. 103G.271 / 103G.265.",
-      "source_url": "https://www.revisor.mn.gov/bills/94/2025/1/HF/16/",
-      "last_verified": "2026-05-25",
+      "status_detail": "Signed June 14, 2025. Sections 3 and 4 of Laws 2025, 1st Special Session, Ch. 12 took effect June 15, 2025 (§§ 103G.265 and 103G.271).",
+      "source_url": "https://www.revisor.mn.gov/laws/2025/1/Session%2BLaw/Chapter/12/",
+      "last_verified": "2026-12-27",
       "verified": true,
       "confidence": "high",
       "recent_news": [
@@ -231,7 +231,7 @@
           "title": "Lessons Learned for Data Center Regulation: A Conversation with Minnesota Advocates",
           "source": "Climate XChange",
           "url": "https://climate-xchange.org/2026/01/lessons-learned-for-data-center-regulation-a-conversation-with-minnesota-advocates/",
-          "takeaway": "Advocates reflect that the final bill paired environmental review thresholds (100M gallons/year) and demand fees ($2-5M/yr) with tax extensions opposed by progressives."
+          "takeaway": "Advocates discuss tax extensions and demand fees. For the distinct consumptive-use and supplier tests, see §§ 103G.265 and 103G.271."
         },
         {
           "date": "2025-08-01",
@@ -245,19 +245,19 @@
       "general_principles": [
         {
           "tag": "Preemptive review",
-          "note": "Triggers pre-application evaluation for facilities using more than 100 million gallons of water per year."
+          "note": "Check proposed consumptive use and permit status together. DNR must respond in writing to supplied information. Exchanges under § 103G.265 subd. 5 are nonpublic."
         },
         {
           "tag": "Cost allocation",
-          "note": "Imposes $2-5M annual fees tied to peak electricity demand to internalize grid impacts."
+          "note": "Minn. Stat. § 216B.72 separately charges qualified large-scale data centers $2–5 million annually based on forecast peak demand. Fee data are nonpublic."
         },
         {
           "tag": "Closed-loop cooling",
-          "note": "Advocates pushed (unsuccessfully) for mandates on water recycling; bill establishes review framework instead."
+          "note": "Section 103G.271 subd. 5b requires reasonable consideration of conservation measures such as reuse and closed loops."
         },
         {
           "tag": "Conservation",
-          "note": "Couples water-use thresholds with clean energy tariff and sustainable design requirements."
+          "note": "Check the water permit conditions separately from electricity fees and clean energy tariffs. Conservation options include recycling and reclaimed water."
         }
       ],
       "timeline": [
@@ -2480,12 +2480,19 @@
         "water"
       ],
       "status": "enacted",
-      "status_detail": "The act took effect May 6, 2026. The new-facility provisions use July 1, 2026 as the operating-date cutoff. Annual filings are due July 1, unless another state-engineer reporting rule applies; the division publishes withdrawal data by September 1. As of 2026-12-03 the Division of Water Rights reports page lists five land-use authority notifications (Beaver County: Prism Performance, Pinnacle, Skyline; Carbon County: Valar, High Desert Tech Park) and one pre-construction report (Joule, unincorporated Millard County: 160 acre-feet a year estimated, construction anticipated 2027-01-04). No annual withdrawal report has been published yet; the first is due 2027-07-01.",
+      "status_detail": "Effective May 6, 2026. For operations starting July 1, 2026 or later, also check the server use, infrastructure, ownership or lease and parcel tests in § 73-5-8.3(1). The December 27 register lists five land-use notices and two pre-construction estimates. No annual actuals were listed. After opening, operators report by July 1 unless another qualifying state engineer rule applies. The division publishes site withdrawals by September 1.",
       "source_url": "https://le.utah.gov/~2026/bills/hbillenr/HB0076.pdf",
-      "last_verified": "2026-12-03",
+      "last_verified": "2026-12-27",
       "verified": true,
       "confidence": "high",
       "recent_news": [
+        {
+          "date": "2026-12-21",
+          "title": "Pre-Construction Reports · Beaver County Data Center",
+          "source": "Utah Division of Water Rights",
+          "url": "https://waterrights.utah.gov/data-centers/reports/",
+          "takeaway": "Near Milford, the operator estimates annual withdrawals of 360 acre-feet. It lists April 1, 2027 as the anticipated construction start. A 120% corporate replenishment policy refers to water consumed. No measured consumption or completed replenishment is shown."
+        },
         {
           "date": "2026-11-25",
           "title": "Large Data Center Reports",
@@ -2547,7 +2554,12 @@
         {
           "date": "2026-11-09",
           "milestone": "First pre-construction report filed",
-          "detail": "Joule (unincorporated Millard County) estimated 160 acre-feet of annual withdrawal, with discharge kept on site for agricultural use; the division published it on its reports page."
+          "detail": "Joule in Millard County estimated annual withdrawals of 160 acre-feet. The filing describes several possible on-site uses or losses including irrigation and evaporation."
+        },
+        {
+          "date": "2026-12-21",
+          "milestone": "Beaver County Data Center filed its withdrawal estimate",
+          "detail": "The pre-construction report lists alternatives for treatment and potential reuse. Check a later operating report for actual withdrawals."
         }
       ],
       "instrument_type": "bill",
@@ -3762,16 +3774,16 @@
       "jurisdiction": "Florida",
       "level": "state",
       "title": "Data center ratepayer protections, reclaimed-water cooling, and local authority",
-      "sponsor": "Sen. Jay Collins",
-      "summary": "Bars utilities from passing large-scale data-center electricity and infrastructure costs onto residential/small-business ratepayers and requires 50+ MW users to pay their full cost of service; requires data centers using at least 100,000 gallons/day to use reclaimed water for cooling when environmentally, economically, and technically feasible; requires public discussion of water/utility impacts before approval and preserves local governments' zoning/denial authority; tightens aquifer withdrawal permitting.",
+      "sponsor": "Sen. Bryan Avila (committee substitute by Rules and Community Affairs)",
+      "summary": "Fla. Stat. §§ 373.203(4), 373.262 cover data centers with at least 50 MW anticipated monthly peak at one location (highest 15-minute average, including qualifying colocation). Water allocation approval requires a hearing. Reclaimed substitution depends on five conditions in § 373.262(3). An application for at least 100,000 gallons/day on average also needs a water inventory and conservation plan under (4)(a). Section 366.043 separately governs public electric utility tariffs.",
       "scope": [
         "water",
         "energy"
       ],
       "status": "enacted",
-      "status_detail": "Signed by Gov. DeSantis May 7, 2026 at Florida Polytechnic University; passed Senate 37-0 and House 92-16 with a final 31-6 Senate concurrence vote. Effective July 1, 2026. Verified via flgov.com press release and flsenate.gov bill history.",
-      "source_url": "https://www.flsenate.gov/Session/Bill/2026/484/ByCategory",
-      "last_verified": "2026-07-05",
+      "status_detail": "Ch. 2026-65, approved May 7, 2026. Local authority and water definitions effective on approval (§§ 1, 4). Water permit and tariff provisions effective July 1. Utility filings due October 1 under § 366.043(8). Check the applicable commission order and effective schedule.",
+      "source_url": "https://www.flsenate.gov/Session/Bill/2026/484/BillText/er/HTML",
+      "last_verified": "2026-12-27",
       "verified": true,
       "confidence": "high",
       "recent_news": [
@@ -3787,22 +3799,22 @@
           "title": "Florida enacts data center law covering ratepayer protections, water use, and local zoning powers",
           "source": "Data Center Dynamics",
           "url": "https://www.datacenterdynamics.com/en/news/florida-enacts-data-center-law-covering-ratepayer-protections-water-use-and-local-zoning-powers/",
-          "takeaway": "Trade-press summary confirms the 100,000 gal/day reclaimed-water threshold and that local governments retain approval authority over major developments."
+          "takeaway": "For the controlling thresholds see § 373.262(3) and (4). The volume threshold governs application contents. Local planning authority is addressed separately in § 163.326."
         }
       ],
-      "public_sentiment": "Broad bipartisan support (37-0 Senate, 92-16 House) framed around protecting ratepayers from subsidizing Big Tech infrastructure; environmental and open-government advocates flagged during committee that the 'feasible' reclaimed-water standard leaves an implementation gap, since utilities and operators determine feasibility with limited independent review.",
+      "public_sentiment": "Senate concurrence passed 31–6. The water permitting authority must evaluate supply, access, feasibility and discharge compatibility under § 373.262(3).",
       "general_principles": [
         {
           "tag": "Cost allocation",
-          "note": "Prohibits shifting large-load electricity/infrastructure costs onto residential and small-business ratepayers; requires 50+ MW users to pay full cost of service."
+          "note": "Public electric utilities must design rates and terms to allocate service costs and nonpayment risk to large loads under § 366.043."
         },
         {
           "tag": "Conservation",
-          "note": "Requires reclaimed water for cooling at 100,000+ gal/day facilities where feasible, aimed at reducing potable/aquifer draw."
+          "note": "Require partial or full replacement of proposed surface or groundwater use when all five reclaimed-water tests in § 373.262(3) are met."
         },
         {
           "tag": "Permit oversight",
-          "note": "Tightens aquifer withdrawal permitting and preserves local governments' zoning/denial authority over hyperscale projects."
+          "note": "Check the local zoning regulations and comprehensive plan, water resource harm and existing legal uses under § 373.262(2)."
         }
       ],
       "timeline": [

@@ -214,6 +214,70 @@ def check_downloaded_inputs(page: Any, worksheet: dict[str, Any], expected_hash:
     return {s["facet_id"]: s["origin"] for s in selections}
 
 
+def water_guide_flow(page: Any) -> dict[str, Any]:
+    """Exercise the shipped guide, including unknown values and exact thresholds."""
+    def field(key: str) -> Any:
+        return page.locator("#wb-" + key)
+
+    page.locator("#water-figure summary").click()
+    field("example").click()
+    result = field("result").inner_text
+    assert "100,000 gal/day" in result() and "1,000,000 gal " in result()
+    field("out").fill("")
+    assert "unknown" in result() and not field("match").is_checked()
+    field("out").fill("3000001")
+    assert "exceed" in result()
+    field("out").fill("0")
+    field("match").check()
+    assert "3,000,000 gal " in result()
+    field("end").fill("2026-05-31")
+    assert "End date" in result()
+    field("end").fill("2026-06-01")
+    field("source").select_option("reuse")
+    assert "Reclaimed delivery" in result() and "1 day " in result()
+    assert "unknown" in result() and field("split").is_hidden()
+    field("basis").select_option("limit")
+    assert "no actual volume" in result() and "average" not in result()
+    field("reset").click()
+    assert not field("in").input_value() and not field("start").input_value()
+    page.locator("#water-figure summary").click()
+    page.locator("#water-cooling > summary").click()
+    peak = page.locator("#water-peak")
+    peak.locator("summary").click()
+    peak.locator("button").first.click()
+    assert "higher peak" in peak.inner_text() and "40,000 gal more" in peak.inner_text()
+    peak.locator("input").first.fill("10")
+    assert "Check the units" in peak.inner_text()
+    peak.locator("button").last.click()
+    assert "Fill in both" in peak.inner_text()
+    page.locator("#water-cooling > summary").click()
+    page.locator("#water-rules > summary").click()
+    for code, size, volume, below, at in (
+        ("fl", 50, 100000, "Below the extra", "Include the water inventory"),
+        ("mn", 100, 100000001, "Does not exceed", "Check the primary purpose"),
+        ("ut", 10000, 75, "Below at least", "Both size tests met"),
+    ):
+        card = page.locator("#water-" + code)
+        card.locator("summary").click()
+        inputs = card.locator("input")
+        output = card.locator("output").inner_text
+        inputs.nth(0).fill(str(size))
+        assert "Confirm" in output() or "Get" in output() or "Obtain" in output()
+        inputs.nth(1).fill(str(volume - 1))
+        assert below in output()
+        inputs.nth(1).fill(str(volume))
+        assert at in output()
+        inputs.nth(0).fill(str(size - 1))
+        assert "Below" in output()
+        inputs.nth(1).fill("-1")
+        assert "nonnegative" in output()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        card.locator("summary").click()
+    page.locator("#water-rules > summary").click()
+    page.evaluate("scrollTo(0,0)")
+    return geometry(page, "#water-guide")
+
+
 def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
     result: dict[str, Any] = {"timestamp_utc": datetime.now(timezone.utc).isoformat(), "rows": [], "profiles": {},
@@ -269,6 +333,7 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
             record("cold-overview", viewport, lambda: cold)
             if viewport == "mobile":
                 result["profiles"]["mobile-overview-idle"] = idle_profile(page, cdp)
+            record("water-guide", viewport, lambda: water_guide_flow(page))
             for tab in tabs:
                 def tab_flow(tab: str = tab) -> dict[str, Any]:
                     page.evaluate("scrollTo(0,0)")
@@ -447,6 +512,26 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
                 assert not errors, errors
                 return {"request_count": sum(requests.values()), "resource_paths": list(requests)}
             record("lazy-payloads-once", viewport, lazy_flow)
+
+            def guide_link_flow() -> dict[str, Any]:
+                # Fresh DOM so the bill starts in a lazy panel. Visible in
+                # Playwright can mean several screens outside the viewport.
+                reader = context.new_page()
+                reader.goto(base + "#water-fl")
+                positions = {}
+                for origin, target in (("water-fl", "bill-fl-sb-484"), ("bill-fl-sb-484", "water-fl")):
+                    reader.locator(f'#{origin} a[href="#{target}"]').click()
+                    reader.wait_for_url(f"**/#{target}")
+                    reader.evaluate("""async () => {
+                        for (let i=0; i<8; i++) await new Promise(requestAnimationFrame);
+                    }""")
+                    top = reader.locator("#" + target).bounding_box()["y"]
+                    bar = reader.locator(".tabs-bar").bounding_box()
+                    assert bar["y"] + bar["height"] - 1 <= top < height / 2, (target, top, bar)
+                    positions[target] = top
+                reader.close()
+                return {"target_tops": positions}
+            record("water-bill-roundtrip", viewport, guide_link_flow)
             context.close()
 
         def dataset_flow() -> dict[str, Any]:
@@ -483,6 +568,12 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
                 page.locator(f"#panel-{tab} h2").wait_for(state="visible")
                 row = geometry(page, f"#panel-{tab} h2")
                 row["content_chars"] = len(page.locator(f"#panel-{tab}").inner_text())
+                if tab == "overview":
+                    page.locator("#water-rules > summary").click()
+                    page.locator("#water-ut summary").click()
+                    assert page.locator("#water-ut a[href*='waterrights.utah.gov']").is_visible()
+                    assert page.locator("#water-ut input").first.is_hidden()
+                    assert page.locator("#water-ut a[href='tab-legislation.html#bill-ut-hb-76']").count() == 1
                 if tab == "check":
                     card = page.locator(".pcheck-example-card").first
                     card.locator("summary").click()

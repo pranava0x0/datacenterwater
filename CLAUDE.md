@@ -4,6 +4,10 @@
 
 Python-based scraping and data extraction pipeline that finds documents related to data center water usage from public utility and environmental portals in Virginia and Ohio. Extracts water consumption metrics into structured CSV/JSON output.
 
+## Water decisions on Overview
+
+`dashboard._build_water_guide_html` renders the source-linked guide on both surfaces. The static site adds local-only comparisons and threshold checks in `build_site.build_js`. Keep calculator inputs separate from project inference and distinguish regulatory limits, projections and readings. After a change run `scripts/uat_site.py --out <temporary-file>` with the project interpreter. The [December 27 source review](docs/water-decisions-2026-12-27.md) records the scope, links to the other trackers and original response hashes.
+
 ## Docket evidence preview
 
 `refdata/dockets.py` generates the public JSONL, schema, checklist, card and manifest through `build_site.py`. The [dataset card](docs/docket-dataset.md) defines evidence gaps and release limits. Keep normalized metadata separate from unverified display labels; a source-checked annotation does not certify legacy prose. Project downloads preserve raw inputs, facet origins, example lineage and a canonical retrieval-payload hash. `scripts/uat_site.py` verifies real browser downloads and responsive flows.

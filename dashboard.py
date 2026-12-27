@@ -221,10 +221,7 @@ def _classify_source(portal: str) -> str:
 # regulatory data") described the scraper pipeline's first two states and had
 # been wrong since the curated datasets went national — 41 states of activity,
 # 25 statute families, 123 water cases, county and city measures.
-TAGLINE = (
-    "Tracking how US data centers draw, discharge, and disclose cooling water — "
-    "permits, enforcement, statutes, and state and local policy, from public records."
-)
+TAGLINE = "How US data centers draw, discharge, and disclose cooling water."
 
 st.set_page_config(
     page_title="Data Center Water Use Tracker",
@@ -393,10 +390,26 @@ def _build_water_loop_svg() -> str:
     string it returns, so the deployed page and the local app cannot drift.
     """
     return f"""<div class="schematic">
-<div class="water-route" aria-label="Example cooling-water route">
-  <span>Source &amp; treatment</span><span aria-hidden="true">&#8594;</span><span>Data center cooling</span>
-  <span class="water-route-return">Blowdown &#8594; sewer &#8594; wastewater treatment</span>
-  <small>Evaporation consumes water. WWTP flow combines connected users.</small>
+<div class="water-route">
+<svg viewBox="0 0 340 91" role="img" aria-labelledby="wl-mobile-title wl-mobile-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="wl-mobile-title">Example tower cooling system</title>
+<desc id="wl-mobile-desc">Water flows from a supply through the cooling tower. Evaporation consumes water. Blowdown reaches a sewer that combines flows from many sites.</desc>
+<g fill="none" stroke="#91cdff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M61 47H140 M195 47H275" stroke="#a2d5ff" stroke-width="3"/>
+  <path d="M98 43l6 4-6 4m134-8 6 4-6 4" stroke="#fff"/>
+  <path d="M22 37q5-4 10 0t10 0t10 0t10 0M22 46q5-4 10 0t10 0t10 0t10 0M22 55q5-4 10 0t10 0t10 0t10 0"/>
+  <path d="M145 29h46q-6 13 5 30h-56q11-17 5-30Z" fill="#165c97" stroke="#ebf7ff"/>
+  <path d="M138 59h60m-49-7h38m-32-28q-4-4 0-8t0-8m13 16q-4-4 0-8t0-8m13 16q-4-4 0-8t0-8"/>
+  <path d="M193 16h14M274 35v23h44V35m-44 7h44m-37 7h30"/>
+  <circle cx="61" cy="47" r="3" fill="#fff"/><circle cx="274" cy="47" r="3" fill="#fff"/>
+</g>
+<g fill="white" font-size="13" font-weight="600" text-anchor="middle">
+  <text x="42" y="79">Supply</text><text x="168" y="79">Cooling tower</text><text x="295" y="79">Sewer</text>
+  <text x="213" y="20" text-anchor="start" font-size="12">Evaporation</text>
+  <text x="234" y="38" font-size="11" fill="#c6e5ff">Blowdown</text>
+</g>
+</svg>
+<small>Evaporation consumes water. Sewer flow combines users.</small>
 </div>
 <svg class="water-route-full" viewBox="0 0 960 124" role="img" aria-labelledby="wl-title wl-desc"
      xmlns="http://www.w3.org/2000/svg" font-family="{_WL_FONT}">
@@ -1668,6 +1681,13 @@ def _build_bill_card_html(bill: dict) -> str:
         meta_bits.append(
             f'<a href="{esc(source_url)}" target="_blank" rel="noopener">Source</a>'
         )
+    guide = {
+        "FL SB 484": "fl", "MN HF 16": "mn", "UT HB 76": "ut",
+        "VA HB 496 / SB 553": "va",
+        "VA DEQ waterworks data-center reporting regulations": "va",
+    }.get(bill.get("bill_id"))
+    if guide:
+        meta_bits.append(f'<a href="#water-{guide}">Check scope and filings</a>')
     meta = (
         f'<div class="bill-card-meta">{" · ".join(meta_bits)}</div>' if meta_bits else ""
     )
@@ -3091,16 +3111,15 @@ def _cwa_statute_explainer_md() -> str:
         "6. **Wetlands** — Section 404 dredge-and-fill (Sackett, "
         "Rapanos, Lewis) — affects site-grading at large campuses.\n\n"
         "#### 4. Why this matters for data centers\n\n"
-        "Data centers themselves rarely hold direct NPDES discharge "
-        "permits — they typically buy potable water from a utility and "
-        "discharge cooling-water blowdown to a municipal POTW. That "
-        "structure puts most of their CWA exposure into the pretreatment "
-        "program (the receiving POTW enforces locally-issued industrial-"
-        "user permits) and into the construction-stormwater program "
-        "(general contractor liability during build-out). The "
-        "\"datacenter\" category here captures the rare direct cases; the "
-        "\"industrial\" category is the closest practical analog for what "
-        "post-build enforcement looks like; \"precedent\" captures the "
+        "Trace each discharge to its destination. For cooling-tower "
+        "blowdown to a sanitary sewer, check the receiving plant’s "
+        "pretreatment rules and any industrial-user permit. A plant-wide "
+        "monitoring report cannot isolate a campus’s flow. For a direct "
+        "point-source discharge of pollutants to US waters, check NPDES "
+        "coverage. Evaluate construction stormwater separately. See "
+        "[EPA’s permit guidance](https://www.epa.gov/npdes/npdes-permit-basics). "
+        "The data center cases here describe individual disputes. Industrial "
+        "cases offer comparisons. The precedent category covers the "
         "Supreme Court and federal appellate rulings (Sackett, Maui, "
         "Loper Bright, SF v. EPA) that set how these requirements "
         "apply to a data center.\n\n"
@@ -4834,11 +4853,7 @@ def render_sources_tab():
 # where do I start — and routes each to the tab that owns the answer. It is
 # also the smallest tab, which is what the lazily loaded site ships first.
 
-OVERVIEW_LEAD = (
-    "A public-record tracker of how US data centers draw, discharge and disclose "
-    "cooling water — and of the laws, cases, local fights and commitments that "
-    "govern it. Start with a question below, or with what moved this month."
-)
+OVERVIEW_LEAD = "Trace a claim from the meter to the law."
 OVERVIEW_WINDOW_DAYS = 30
 OVERVIEW_FEED_LIMIT = 10
 
@@ -4975,7 +4990,180 @@ def _overview_local_wave(today: datetime, window_days: int = OVERVIEW_WINDOW_DAY
     return sorted(rows, key=lambda a: (a.get("date", ""), a.get("state", ""), a.get("jurisdiction", "")), reverse=True)
 
 
-def _build_overview_html(today: datetime | None = None) -> str:
+def _build_water_guide_html(*, calculator: bool = False) -> str:
+    """Native disclosures also work in Streamlit and with scripting disabled."""
+    def record(bill: str) -> str:
+        return f'<a href="#{_bill_anchor(bill)}">{html.escape(bill)}</a>'
+
+    def screen(state: str, load: str, volume: str) -> str:
+        if not calculator:
+            return ""
+        return f"""
+<div class="water-screen" data-screen="{state}" hidden>
+  <strong>Check the thresholds</strong> · Leave unknowns blank.
+  <div class="wb-inputs">
+    <label>{load}<input type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>{volume}<input type="number" min="0" step="any" inputmode="decimal"></label>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+</div>"""
+
+    comparison = """
+<details id="water-peak" hidden>
+<summary>Compare annual and peak demand</summary>
+<p>Use two plans at the same load and weather, for the same source and year. Compare supply needed at the site. Include backup water on hot days.</p>
+<div class="wb-inputs">
+<label>Plan A · gal/year<input type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Plan B · gal/year<input type="number" inputmode="decimal" min="0" step="any"></label>
+<label>A · peak day (gal)<input type="number" inputmode="decimal" min="0" step="any"></label>
+<label>B · peak day (gal)<input type="number" inputmode="decimal" min="0" step="any"></label>
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
+<div class="wb-controls"><button type="button">Try an example</button><button type="button">Clear</button></div>
+</details>
+""" if calculator else ""
+
+    balance = """
+<div id="water-balance" hidden>
+  <div class="wb-inputs">
+    <label>Supply<select id="wb-source">
+      <option value="">Unknown source</option>
+      <option value="well">On-site well</option>
+      <option value="river">Surface intake</option>
+      <option value="potable">Potable delivery</option>
+      <option value="reuse">Reclaimed delivery</option>
+    </select></label>
+    <label>Evidence<select id="wb-basis">
+      <option value="">Unknown basis</option>
+      <option value="meter">Meter readings</option>
+      <option value="model">Estimate</option>
+      <option value="limit">Permit or capacity</option>
+    </select></label>
+    <label>Start date<input id="wb-start" type="date"></label>
+    <label>End date (inclusive)<input id="wb-end" type="date"></label>
+    <label>Inflow (gal)<input id="wb-in" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>Return (gal)<input id="wb-out" type="number" inputmode="decimal" min="0" step="any" placeholder="Unknown"></label>
+  </div>
+  <label class="wb-confirm"><input type="checkbox" id="wb-match"> All returns to the same source area are accounted for, with matching dates, no other inputs, transfers or change in storage.</label>
+  <output id="wb-result" aria-live="polite" aria-atomic="true"></output>
+  <div id="wb-split" hidden aria-hidden="true"><span></span></div>
+<div id="wb-legend" aria-hidden="true"><span>Returned</span><span>Consumed</span></div>
+  <div class="wb-controls"><button id="wb-example" type="button">Try a 30-day example</button>
+  <button id="wb-reset" type="button">Clear</button></div>
+</div>
+""" if calculator else ""
+    return f"""
+<div class="water-guide" id="water-guide">
+<details name="water-task" id="water-figure"><summary><b>01</b> Check a water figure</summary>
+<div>
+<p><strong>Withdrawal</strong> is water taken from a river, lake or aquifer. A utility bill records delivery, sometimes estimated.
+<strong>Consumption</strong> is the share lost to the local water environment, including evaporation.</p>
+<p>Use one source, basin and period. Enter total US gallons. Leave unknown returns blank. A sewer bill alone cannot establish return to the source.</p>
+{balance}
+<p>Example · 3 million gallons (MG) over 30 days averages 0.1 million gallons per day (MGD).
+If 2 MG returned to the same source area with no other flows or storage change, estimated consumption is 1 MG. The hottest day could differ.
+Keep electricity generation water separate.</p>
+<a href="https://www.usgs.gov/water-science-school/science/water-science-glossary">USGS · withdrawal and consumptive use</a>
+ · <a href="#panel-sources">Measurement limits</a> · <a href="#water-cooling">Compare cooling</a>
+</div></details>
+<details name="water-task" id="water-cooling"><summary><b>02</b> Compare cooling choices</summary>
+<div>
+{comparison}
+<p>Match IT load, weather and hours. Ask for annual totals and peak summer days by supply source, plus electricity at the same load.</p>
+<dl>
+<dt>Reduce evaporative losses · dry cooling</dt>
+<dd>Check the hottest design day, fan power and backup sprays. Ask for fill and makeup logs before accepting a zero-water claim.</dd>
+<dt>Limit summer demand · hybrid</dt>
+<dd>Request the temperature that starts wet operation, hours in each mode and a drought fallback. Check peak makeup against firm supply.</dd>
+<dt>Keep a cooling tower · manage blowdown</dt>
+<dd>Meter makeup and the water purged to control minerals. Check treatment limits before increasing cycles of concentration. Less blowdown can leave evaporation unchanged.</dd>
+<dt>Replace potable supply · reclaimed water</dt>
+<dd>Verify pipe capacity, quality, backup source and discharge terms. Record freshwater displaced separately from water evaporated.</dd>
+</dl>
+<p>A closed liquid loop moves heat. Trace where it leaves the building to find a tower, dry cooler or both.</p>
+<a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">DOE · typical cooling system and water savings</a>
+ · <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=29">DOE · dry coolers, PDF p. 29</a>
+ · <a href="#panel-solutions">All solutions</a>
+</div></details>
+<details name="water-task" id="water-rules"><summary><b>03</b> Find the rule or filing</summary>
+<div>
+<p>Selected US requirements checked December 27, 2026. Use these questions for screening only. Verify the applicant, location and effective terms.
+<a href="#panel-check">Check a project</a> for related cases.</p>
+<details name="water-law" id="water-fl"><summary>Florida · allocation and reuse</summary>
+{screen("FL", "Monthly peak (MW)", "Requested avg (gal/day)")}
+<p><strong>In force · July 1, 2026.</strong> Check for a data center at a single location with anticipated monthly peak ≥50 MW
+(highest 15-minute average). Include qualifying colocation. Keep separate sites apart.</p>
+<p>For a water allocation, check local zoning and plan restrictions, harm, reasonable-beneficial use, existing legal uses and public interest. Approval requires a hearing.
+At ≥100,000 gallons/day requested on average, include sources, amounts and losses by use, plus a conservation plan covering cooling reuse, leaks, fixtures and staff education.</p>
+<p><strong>Test reuse independently.</strong> The district or department must require reclaimed water for some or all proposed surface or groundwater use when all five tests hold.
+Document a suitable permitted supply, boundary lines with adequate capacity and quality, access, environmental/economic/technical feasibility and compatibility with any surface discharge permit.</p>
+<a href="https://www.flsenate.gov/Laws/Statutes/2026/373.203">§ 373.203(3)–(4)</a> ·
+<a href="https://www.flsenate.gov/Laws/Statutes/2026/373.262">§ 373.262(2)–(4)</a> · {record("FL SB 484")} ·
+<a href="https://datacentermodeling.vercel.app/policy-tracker/#policy/fl-sb484-large-load-tariffs-2026">Policy history</a>
+</details>
+<details name="water-law" id="water-mn"><summary>Minnesota · consumptive use</summary>
+{screen("MN", "Design load (MW)", "Consumption (gal/year)")}
+<p><strong>In force · June 15, 2025.</strong> Check for ≥100 MW design load and the required primary digital data purpose, including related infrastructure.
+Minnesota counts withdrawals used locally and not directly returned to the source. For preapplication review, check proposed consumptive use
+<strong>over</strong> 100 million gallons/year and a new individual permit or amendment. After contact, DNR may seek preapplication data and must respond in writing to supplied information. These exchanges are nonpublic and leave permit and environmental reviews in place.</p>
+<p>At permitting, check new or additional consumptive use above that threshold. Separately check existing permittees intending to supply over 100 million gallons/year to a data center. Look for conservation measures considered, use conflicts and any required aquifer test.</p>
+<a href="https://www.revisor.mn.gov/statutes/cite/216B.02">§ 216B.02 subd. 11</a> ·
+<a href="https://www.revisor.mn.gov/statutes/cite/103G.005">§ 103G.005 subd. 8b</a> ·
+<a href="https://www.revisor.mn.gov/statutes/cite/103G.265">§ 103G.265 subd. 5</a> ·
+<a href="https://www.revisor.mn.gov/statutes/cite/103G.271">§ 103G.271 subd. 5b</a> · {record("MN HF 16")} ·
+<a href="https://datacentermodeling.vercel.app/policy-tracker/#policy/mn-hf16-ch12-2025">Policy history</a>
+</details>
+<details name="water-law" id="water-ut"><summary>Utah · operator withdrawals</summary>
+{screen("UT", "Total floor area (ft²)", "Withdrawals (acre-ft/yr)")}
+<p><strong>In force · May 6, 2026.</strong> For operations starting July 1, 2026 or later, check ≥75 acre-feet/year withdrawn and ≥10,000 ft² total, plus the server, infrastructure, ownership or lease and parcel tests.</p>
+<p>Before approval the land authority notifies Water Rights, Water Quality and any relevant provider. From July 1, the operator must give the provider written consumption needs and file location, estimated withdrawals, discharge and reuse plans with Water Rights 90–360 days before construction.</p>
+<p>After opening, operators report prior calendar year actual withdrawals and conservation efforts by July 1 unless another qualifying state engineer rule applies. The division publishes site withdrawals by September 1. Some supporting details can be protected. A land notice proves no volume.</p>
+<p><strong>Read a filing.</strong> The <a href="https://waterrights.utah.gov/data-centers/reports/">Utah pre-construction register</a> lists Beaver County Data Center’s December 21 estimate of 360 acre-feet/year withdrawn. Its 120% replenishment policy uses consumption as the denominator. You cannot calculate a replenishment volume from this estimate.</p>
+<a href="https://le.utah.gov/~2026/bills/hbillenr/HB0076.pdf#page=4">§ 73-5-8.3(1)–(6) · enrolled pp. 4–7</a> · {record("UT HB 76")} ·
+<a href="https://datacentermodeling.vercel.app/ordinances/#state=UT">Utah zoning and notification rules</a>
+</details>
+<details name="water-law" id="water-va"><summary>Virginia · supplier deliveries</summary>
+<p><strong>Enacted · duty starts January 1, 2027.</strong> Check whether a reporting water user supplies others off site and whether the data center has a DEQ air permit.
+The supplier separates potable and reclaimed deliveries by category on its regular schedule. Look for monthly volumes, or quarterly totals if monthly figures are unavailable. The annual withdrawal form is due January 31 for the prior year.</p>
+<p>Keep the two streams separate. A category total cannot establish a single facility’s consumption. Check for a completed filing before claiming data are public.</p>
+<a href="https://law.lis.virginia.gov/vacode/title62.1/chapter3.1/section62.1-44.38/">§ 62.1-44.38 C · 2027 text</a> ·
+<a href="https://law.lis.virginia.gov/admincode/title9/agency25/chapter200/section40/">9VAC25-200-40 B 1, 3</a> · {record("VA HB 496 / SB 553")} ·
+<a href="https://datacentermodeling.vercel.app/policy-tracker/#policy/va-hb496-2026">Policy history</a>
+</details>
+<details name="water-law" id="water-discharge"><summary>Federal · discharge route</summary>
+<p><strong>Permit check.</strong> For a point-source pollutant discharge to US waters, find the NPDES permit, outfall limits and monitoring reports.
+For a sanitary sewer, check local pretreatment and acceptance terms. Check storm sewers separately. Plant-wide flows combine customers.</p>
+<a href="https://uscode.house.gov/us/usc/119-136/t33/s1311/">33 USC § 1311(a)</a> ·
+<a href="https://uscode.house.gov/us/usc/119-134/t33/s1342/">§ 1342(a)(1)</a> ·
+<a href="https://www.epa.gov/npdes/npdes-permit-basics">EPA · Do I need an NPDES permit?</a> · <a href="#panel-cwa">Statutes and cases</a>
+</details>
+<details name="water-law" id="water-force"><summary>Tariff, permit or promise?</summary>
+<p><strong>Tariff.</strong> Match utility, class, effective rate sheet and order. Florida’s public electric utility filings were due October 1, 2026. The commission’s November 16 order denied Duke Energy Florida’s proposal and required a new filing. Check later orders. Find authorized gallons in the water permit.</p>
+<a href="https://www.flsenate.gov/Laws/Statutes/2026/366.043">§ 366.043(2)(d), (3), (8)</a> ·
+<a href="https://www.floridapsc.com/library/Orders/2026/07894-2026.pdf#page=7">PSC-2026-0406-FOF-EI p. 7</a> ·
+<a href="https://datacentermodeling.vercel.app/policy-tracker/#ratecase/fl-psc-duke-large-load-tariff-2026">Policy · docket 20260064-EI</a>
+<p><strong>Permit or agreement.</strong> Check the signed instrument, covered site, limits, expiry, monitoring and remedy. Compare measured volumes with the allowed amount.</p>
+<p><strong>Voluntary pledge.</strong> Ask for a baseline, basin, season and independent verification. Keep portfolio replenishment separate from local consumption. Trace any enforceable term to the instrument that adopts it.</p>
+<a href="#panel-commitments">Compare commitments</a> · <a href="#panel-issues">Company claims</a>
+</details>
+<details name="water-law" id="water-options"><summary>Draft a local water condition</summary>
+<p><strong>Policy options · illustrative only.</strong> Check local authority and preemption first. Identify who can enforce the term, where it belongs and how the public can verify it.</p>
+<dl>
+<dt>Before approval · document supply</dt>
+<dd>Require a dated provider letter showing normal and drought capacity, peak-day demand by phase and the backup source. Specify when a change in cooling design triggers a new review. Compare <a href="#water-ut">Utah’s advance notice</a>.</dd>
+<dt>Before operation · set a limit</dt>
+<dd>Define the meter, source, daily maximum, rolling period and drought stage. Tie each stage to a specific reduction, verification deadline and remedy in the permit or agreement. Check <a href="#water-fl">Florida’s allocation tests</a>.</dd>
+<dt>In operation · make performance visible</dt>
+<dd>Ask for monthly withdrawals and deliveries by source, matched returns, peak day, metered versus estimated values, and explanations for gaps. Name the reviewer and correction deadline. Check disclosure law before promising site-level publication. Compare <a href="#water-va">Virginia</a> and <a href="#water-mn">Minnesota</a>.</dd>
+</dl>
+</details>
+<p>For the wider record, follow <a href="https://datacentermodeling.vercel.app/policy-tracker/">Policy</a> for utility proceedings and <a href="https://datacentermodeling.vercel.app/ordinances/">Zoning</a> for local approvals.</p>
+</div></details>
+</div>
+"""
+
+
+def _build_overview_html(today: datetime | None = None, *, calculator: bool = False) -> str:
     """The landing tab — shared by the static page and Streamlit.
 
     In Streamlit the tab links cannot switch ``st.tabs`` (an anchor cannot
@@ -5062,6 +5250,7 @@ def _build_overview_html(today: datetime | None = None) -> str:
         )
     return (
         '<div class="overview" id="overview">'
+        f'{_build_water_guide_html(calculator=calculator)}'
         f'<div class="ov-tiles">{tile_html}</div>'
         '<h3 class="solution-cat-header">Start with a question</h3>'
         f'<div class="ov-cards">{cards}</div>'
@@ -7754,6 +7943,10 @@ def _project_check_js() -> str:
         return row;
       }
       sec.appendChild(dimRow('State', stateName || 'not stated'));
+      if (['FL', 'MN', 'UT', 'VA'].indexOf(result.state) !== -1){
+        sec.appendChild(link('water-' + result.state.toLowerCase(),
+          'Check ' + stateName + ' water thresholds and filings'));
+      }
       if (dims.length) dims.forEach(function(d){ sec.appendChild(dimRow(D.dimensions[d] || d, byDim[d])); });
       else sec.appendChild(muted('No facts recognised.'));
       wrap.appendChild(sec);
