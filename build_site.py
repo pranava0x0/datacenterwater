@@ -2670,6 +2670,7 @@ def build_llms_txt() -> str:
         "",
         "## Water decisions",
         "",
+        f"- [Community water resilience]({SITE_URL}#water-resilience) compares fictional seasonal peak margins and a reuse outage. No local capacity or legal determination is implied.",
         f"- [Check a figure]({SITE_URL}#water-figure) using one source and reporting period. "
         "Missing returns leave consumption unknown. Limits and pledges are separate from observations.",
         f"- [Compare cooling]({SITE_URL}#water-cooling) at matching load and weather, including peak demand.",
@@ -3127,7 +3128,7 @@ def _placeholder(name: str, label: str, src: str) -> str:
 
 
 def _index_html(bodies: dict[str, str], srcs: dict[str, str], anchors: dict[str, list[str]]) -> str:
-    js = build_js()
+    js = build_js() + "\n" + (BASE_DIR / "assets" / "resilience.js").read_text(encoding="utf-8")
     # Shared with the Streamlit hero — one diagram, one definition.
     schematic = dash._build_water_loop_svg()
     built = datetime.now(timezone.utc).strftime("%Y-%m-%d")

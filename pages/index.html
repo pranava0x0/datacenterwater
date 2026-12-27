@@ -1787,6 +1787,121 @@ h4.solution-cat-header::before {
     .ov-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+/* Coincident demand uses a shared gallons/day scale. Supply is a vertical
+   gauge mark, so a deficit remains visible even when demand exceeds supply. */
+.wr-choice {
+    display: flex;
+    margin: .6rem 0;
+    padding: .18rem;
+    background: #e6eff9;
+    border-radius: .6rem;
+}
+.wr-choice button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: .25rem .12rem;
+    background: transparent;
+    border: none;
+    color: #084783;
+    font: 650 .86rem/1.2 system-ui,sans-serif;
+    cursor: pointer;
+    border-radius: .42rem;
+}
+.wr-choice button[aria-pressed="true"] { color: white; background: #08519c; }
+.wr-chart {
+    padding: .75rem .85rem;
+    border-radius: .65rem;
+    color: #fff;
+    background: linear-gradient(125deg,#0a345c,#084783);
+    font-variant-numeric: tabular-nums;
+}
+.wr-caption, .wr-key {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .2rem .5rem;
+    font-size: .92rem;
+}
+.wr-caption span { font-weight: 650; }
+#wr-basis { font-size: .78rem; color: #d6eaff; }
+.wr-key, .wr-chart small { font-size: .79rem; color: #e1efff; }
+.wr-key { justify-content: flex-start; gap: .25rem .75rem; padding: .45rem 0; }
+.wr-key span::before {
+    display: inline-block;
+    width: .6rem;
+    height: .6rem;
+    content: "";
+    vertical-align: baseline;
+    margin-right: .22rem;
+}
+.wr-chart > div[id] { padding-top: .45rem; border-top: 1px solid #628ab2; margin-top: .25rem; }
+.wr-track {
+    position: relative;
+    height: 1rem;
+    margin: .5rem .2rem .22rem 0;
+    background: repeating-linear-gradient(90deg,#ffffff24 0 1px,transparent 1px 10%),#173656;
+    font-size: 0;
+    white-space: nowrap;
+}
+.wr-track i { display: inline-block; height: 100%; vertical-align: top; }
+.wr-track i:first-child, .wr-key span:first-child::before { background: #78b6ee; }
+.wr-track i:nth-child(2), .wr-key span:nth-child(2)::before { background: #f3f9ff; }
+.wr-track i:nth-child(3), .wr-key span:nth-child(4)::before {
+    background: repeating-linear-gradient(125deg,#fff 0 2px,#284d78 2px 5px);
+}
+.wr-track i:nth-child(3) { position: absolute; top: 0; }
+.wr-track i:last-child, .wr-key span:nth-child(3)::before {
+    width: 3px;
+    background: white;
+    box-shadow: 0 0 0 1px #062748;
+}
+.wr-track i:last-child { position: absolute; top: -.28rem; height: 1.56rem; }
+.wr-track i:last-child::before {
+    content: "";
+    position: absolute;
+    width: .48rem;
+    height: .48rem;
+    top: -.08rem;
+    left: calc(1.5px - .24rem);
+    border-radius: 50%;
+    background: white;
+}
+#wr-action, #wr-ledger { margin: .6rem 0; background: #f0f6fc; font-size: .9rem; }
+.wr-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(2,minmax(0,1fr));
+    align-items: center;
+    gap: .35rem;
+    font-size: .86rem;
+}
+.wr-grid input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font: 1rem system-ui,sans-serif;
+    background: #fff;
+    border: 1px solid #7899b7;
+    color: #132f4c;
+    padding: .2rem;
+    border-radius: .35rem;
+    appearance: textfield;
+}
+.wr-grid input::-webkit-inner-spin-button { appearance: none; }
+#wr-view { background: #08519c; color: white; }
+#wr-edit button { width: auto; flex: 1 1 auto; }
+#water-resilience input:invalid { border: 2px solid #943b16; }
+#water-resilience details { border-top: 1px solid #d6e2ee; }
+@media (max-width: 360px) {
+    .wr-choice button, .wr-grid { font-size: .8rem; }
+    .wr-chart { padding: .65rem; }
+    .wr-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .wr-grid strong:first-child { display: none; }
+    .wr-grid span { grid-column: span 2; }
+}
+
 
 :root{--ink:#1a1a2e;--blue:#08519c;--blue2:#3182bd;--muted:#4b5563;
   /* Height of the sticky tab bar. Every anchor target reserves this much
@@ -2284,7 +2399,94 @@ separate meters are needed to measure site consumption.</desc>
   <p class="lead">Trace a claim from the meter to the law.</p>
   <div class="overview" id="overview">
 <div class="water-guide" id="water-guide">
-<details name="water-task" id="water-figure"><summary><b>01</b> Check a water figure</summary>
+
+<details name="water-task" id="water-resilience">
+<summary><b>01</b> Community water resilience</summary>
+<div>
+<p><strong>Can supply cover a dry day?</strong> Fictional figures only. Inputs stay on this page.</p>
+<p id="wr-example">Example · 4.5 million gallons/day available minus 4.2 million for other users leaves 300,000. A 600,000-gallon site peak creates a 300,000-gallon gap. Replacing 350,000 with reclaimed water leaves 50,000 spare. If reuse fails, the gap returns.</p>
+
+<div id="wr-controls" hidden>
+<div class="wr-choice" role="group" aria-label="Peak-day water plan">
+  <button type="button" data-plan="base" aria-pressed="true">Proposed</button>
+  <button type="button" data-plan="cool" aria-pressed="false">Dry cooling</button>
+  <button type="button" data-plan="reuse" aria-pressed="false">Reclaimed</button>
+</div>
+<div class="wr-chart">
+  <div class="wr-caption"><strong>Freshwater margin · gal/day</strong><span id="wr-basis"></span></div>
+  <div class="wr-key" aria-hidden="true"><span>Other users</span><span>Site</span><span>Supply</span><span>Gap</span></div>
+  <div id="wr-usual">
+<div class="wr-caption"><strong>Usual peak</strong><span></span></div>
+<div class="wr-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<small></small></div>
+  <div id="wr-dry">
+<div class="wr-caption"><strong>Dry peak</strong><span></span></div>
+<div class="wr-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<small></small></div>
+  <div id="wr-outage">
+<div class="wr-caption"><strong>Reuse offline · dry</strong><span></span></div>
+<div class="wr-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<small></small></div>
+</div>
+<output id="wr-action" aria-live="polite" aria-atomic="true"></output>
+<details name="wr-tools" id="wr-edit">
+  <summary>Edit supply and demand</summary>
+  <p>Match all users on each peak day. Supply is net of losses and reserves. Use whole US gallons or MGD (1 MGD = 1,000,000 gal/day). Leave unknowns blank.</p>
+  <div class="wr-grid">
+    <strong>Daily inputs</strong><strong>Usual</strong><strong>Dry</strong>
+    <span>Supply · MGD</span><input type="number" inputmode="decimal" min="0" step="0.000001" id="wr-firm-usual" aria-label="Supply · MGD, usual peak" value="5"><input type="number" inputmode="decimal" min="0" step="0.000001" id="wr-firm-dry" aria-label="Supply · MGD, dry peak" value="4.5">
+    <span>Other users · MGD</span><input type="number" inputmode="decimal" min="0" step="0.000001" id="wr-other-usual" aria-label="Other users · MGD, usual peak" value="4"><input type="number" inputmode="decimal" min="0" step="0.000001" id="wr-other-dry" aria-label="Other users · MGD, dry peak" value="4.2">
+    <span>Site · gal/day</span><input type="number" inputmode="decimal" min="0" step="1" id="wr-base-usual" aria-label="Site · gal/day, usual peak" value="400000"><input type="number" inputmode="decimal" min="0" step="1" id="wr-base-dry" aria-label="Site · gal/day, dry peak" value="600000">
+    <span>Dry cooling · gal/day</span><input type="number" inputmode="decimal" min="0" step="1" id="wr-cool-usual" aria-label="Dry cooling · gal/day, usual peak" value="160000"><input type="number" inputmode="decimal" min="0" step="1" id="wr-cool-dry" aria-label="Dry cooling · gal/day, dry peak" value="250000">
+    <span>Firm reuse · gal/day</span><input type="number" inputmode="decimal" min="0" step="1" id="wr-reuse-usual" aria-label="Firm reuse · gal/day, usual peak" value="200000"><input type="number" inputmode="decimal" min="0" step="1" id="wr-reuse-dry" aria-label="Firm reuse · gal/day, dry peak" value="350000">
+  </div>
+  <p>Dry cooling uses a separate forecast at equal IT load. Check backup sprays, electricity and hot-day limits. Reuse displaces at most the proposed demand. Count only compatible supply available that day. Outage assumes all demand falls back to fresh water.</p>
+  <div class="wb-controls"><button id="wr-reset" type="button">Restore</button><button id="wr-clear" type="button">Clear</button>
+  <button id="wr-view" type="button">See results</button></div>
+</details>
+<details name="wr-tools" id="wr-annual">
+  <summary>Annual balance · proposed plan</summary>
+  <p>Independent annual inputs in million US gallons (MG). Upstream withdrawal is the utility draw attributable to this site. Leave it blank without a documented allocation. Never add it to delivery. Peak-day switches do not change this ledger.</p>
+  <div class="wb-inputs">
+    <label>Source withdrawal<input id="wr-withdrawn" type="number" inputmode="decimal" min="0" step="0.000001" value="110"></label>
+    <label>Site delivery<input id="wr-delivered" type="number" inputmode="decimal" min="0" step="0.000001" value="100"></label>
+    <label>Site returns<input id="wr-returned" type="number" inputmode="decimal" min="0" step="0.000001" value="30"></label>
+    <label>Pledged replenishment<input id="wr-pledged" type="number" inputmode="decimal" min="0" step="0.000001" value="70"></label>
+    <label>Days in year<select id="wr-days"><option>365</option><option>366</option></select></label>
+  </div>
+  <label class="wb-confirm"><input type="checkbox" id="wr-matched" checked>Returns reach the same source area in this period. All flows are accounted for, with no other inputs, transfers or storage change at the site.</label>
+  <output id="wr-ledger" aria-live="polite" aria-atomic="true"></output>
+  <p>Daily mean = site MG × 1,000,000 ÷ days. Site consumption estimate = delivery minus matched returns. Upstream differences remain unassigned. Check the pledge’s basin, timing, additional benefit and independent completion record separately.</p>
+  <div class="wb-controls"><button type="button" id="wr-year-reset">Restore annual example</button></div>
+</details>
+</div>
+<details name="wr-tools" id="wr-policy">
+  <summary>Policy options and evidence</summary>
+  <p><strong>Model conditions for discussion.</strong> Verify local authority before adoption. The model cannot determine legal eligibility or declare a shortage.</p>
+  <dl>
+  <dt>Before service or a phase increase</dt>
+  <dd>Require the provider’s dated capacity assessment, coincident demand, reserves and alternate supply. If the margin is zero or negative, defer added load until a revised assessment shows spare capacity after any documented demand cuts.</dd>
+  <dt>During restrictions or a reuse failure</dt>
+  <dd>Tie curtailment to a named shortage stage or a loss of contracted reuse. Specify the order, dates, daily cap and allowed backup. If metered use exceeds the cap, require notice and a verified corrective plan. Test the fallback before each dry season. Document who can authorize restart.</dd>
+  <dt>At each monthly close</dt>
+  <dd>Publish withdrawals, deliveries by source, returns and peak day where lawful. Flag missing or inconsistent periods for reconciliation. Separate operator forecasts from verified meter totals with dates, units, calibration and reviewer sign-off.</dd>
+  </dl>
+  <p><strong>Enacted examples · checked December 27, 2026.</strong> Apply only in the relevant jurisdiction. Confirm the current order, permit and service contract.</p>
+  <dl>
+  <dt>Shortage orders and contingency</dt>
+  <dd><a href="https://www.flsenate.gov/Laws/Statutes/2026/373.246">Florida § 373.246(1)–(7)</a> allows a shortage declaration and use-class restrictions. Check the active order, source, area and permit notice. <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WAT&amp;sectionNum=10632.">California Water Code § 10632(a)(2)–(4)</a> requires urban suppliers to plan for dry-year reliability, shortage levels and response actions. Use the supplier’s adopted plan.</dd>
+  <dt>Allocation and reclamation</dt>
+  <dd>For covered Florida applicants check water-resource harm, existing uses, local land use and public interest. Verify all five reclaimed-supply conditions separately from the ≥100,000 gal/day average allocation paperwork test. <a href="#water-fl">Florida §§ 373.203(4), 373.262(2)–(4)</a></dd>
+  <dt>Consumptive use and reporting</dt>
+  <dd>Check direct return to source, proposed new or additional consumptive use and the separate supplier test under <a href="#water-mn">Minnesota §§ 103G.005 subd. 8b and 103G.271 subd. 5b</a>. For covered Utah operators compare preconstruction estimates with prior-year actual withdrawals under <a href="#water-ut">§ 73-5-8.3(3)–(5)</a>. A projection cannot establish an actual withdrawal.</dd>
+  </dl>
+</details>
+<details name="wr-tools" id="wr-method"><summary>How to read the margin</summary>
+<p>1 MGD = 1 million US gallons per day. Margin = dependable supply − other coincident demand − site freshwater demand. The marker shows supply on a common scale. A gap measures uncovered demand that day. A surplus alone cannot establish sustainable yield, ecological safety or a right to service.</p>
+<p>Use the same service boundary after distribution losses. The comparison assumes all site demand draws on this utility except the portion covered by reuse. The dry case is a stressed season chosen for comparison. Neither annual volumes nor return flows establish spare peak capacity. Reclaimed water may still evaporate.</p>
+<a href="https://www.usgs.gov/water-science-school/science/water-science-glossary">USGS water terms</a> · <a href="#water-cooling">Cooling choices and DOE guidance</a> · <a href="#water-figure">Check a figure</a></details>
+</div></details>
+<details name="water-task" id="water-figure"><summary><b>02</b> Check a water figure</summary>
 <div>
 <p><strong>Withdrawal</strong> is water taken from a river, lake or aquifer. A utility bill records delivery, sometimes estimated.
 <strong>Consumption</strong> is the share lost to the local water environment, including evaporation.</p>
@@ -2324,7 +2526,7 @@ Keep electricity generation water separate.</p>
 <a href="https://www.usgs.gov/water-science-school/science/water-science-glossary">USGS · withdrawal and consumptive use</a>
  · <a href="tab-sources.html#panel-sources">Measurement limits</a> · <a href="#water-cooling">Compare cooling</a>
 </div></details>
-<details name="water-task" id="water-cooling"><summary><b>02</b> Compare cooling choices</summary>
+<details name="water-task" id="water-cooling"><summary><b>03</b> Compare cooling choices</summary>
 <div>
 
 <details id="water-peak" hidden>
@@ -2356,7 +2558,7 @@ Keep electricity generation water separate.</p>
  · <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=29">DOE · dry coolers, PDF p. 29</a>
  · <a href="tab-solutions.html#panel-solutions">All solutions</a>
 </div></details>
-<details name="water-task" id="water-rules"><summary><b>03</b> Find the rule or filing</summary>
+<details name="water-task" id="water-rules"><summary><b>04</b> Find the rule or filing</summary>
 <div>
 <p>Selected US requirements checked December 27, 2026. Use these questions for screening only. Verify the applicant, location and effective terms.
 <a href="tab-check.html#panel-check">Check a project</a> for related cases.</p>
@@ -3150,6 +3352,162 @@ function applyRecFilter(){
 }
 document.querySelectorAll('.rec-state').forEach(c => c.addEventListener('change', applyRecFilter));
 if (recCount) applyRecFilter();
+
+// Local, single-utility illustration. Do arithmetic in whole US gallons so
+// decimal MGD subtraction cannot turn a zero margin into a small surplus.
+function peakBalance(firm, other, proposed, alternate, reuse, plan) {
+  const fresh = plan === 'cool' ? alternate :
+    plan === 'reuse' ? (reuse === null || proposed === null ? null : Math.max(0, proposed - reuse)) :
+    proposed;
+  if ([firm, other, fresh].includes(null)) return null;
+  return {firm, other, fresh, margin: firm - other - fresh, before: firm - other};
+}
+
+function annualBalance(delivered, returned, matched, days) {
+  const mean = delivered === null ? null : delivered / days;
+  const inconsistent = delivered !== null && returned !== null && returned > delivered;
+  const consumed = matched && !inconsistent && returned !== null && delivered !== null ?
+    delivered - returned : null;
+  return {mean, inconsistent, consumed};
+}
+
+function initResilience() {
+  const get = id => document.getElementById('wr-' + id);
+  const root = get('controls');
+  if (!root) return;
+  const number = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
+  const fmt = n => number.format(n);
+  const mgd = n => String(n / 1e6);
+  const buttons = [...root.querySelectorAll('[data-plan]')];
+  let plan = 'base';
+  function gallons(id, scale = 1) {
+    const input = get(id);
+    const count = Math.round(input.valueAsNumber * scale);
+    // Allow enough precision for sums and differences on every chart row.
+    return input.value && input.validity.valid && Number.isSafeInteger(count * 2) ? count : null;
+  }
+  function row(period, choice) {
+    const read = (key, scale) => gallons(key + '-' + period, scale);
+    return peakBalance(read('firm', 1e6), read('other', 1e6), read('base'),
+      read('cool'), read('reuse'), choice);
+  }
+  function draw(id, data, scale) {
+    const node = get(id);
+    const label = node.querySelector('.wr-caption span');
+    const track = node.querySelector('.wr-track');
+    const values = node.querySelector('small');
+    track.hidden = !data;
+    if (!data) {
+      label.textContent = 'Unknown';
+      values.textContent = 'Check missing or invalid daily inputs.';
+      return;
+    }
+    const {firm, other, fresh, margin} = data;
+    const width = n => (100 * n / scale) + '%';
+    const [community, site, deficit, mark] = track.children;
+    community.style.width = width(other);
+    site.style.width = width(fresh);
+    deficit.style.left = mark.style.left = width(firm);
+    deficit.style.width = width(Math.max(0, -margin));
+    label.textContent = margin === 0 ? 'No margin' :
+      fmt(Math.abs(margin)) + (margin < 0 ? ' short' : ' spare');
+    values.textContent = mgd(other) + ' other + ' + mgd(fresh) + ' site vs ' + mgd(firm) + ' MGD supply';
+  }
+  function updatePeaks() {
+    const usual = row('usual', plan), dry = row('dry', plan);
+    const outage = plan === 'reuse' ? row('dry', 'base') : null;
+    // Hold the axis steady across plan switches, including the reuse outage.
+    const scale = Math.max(1, ...['usual', 'dry'].flatMap(period =>
+      ['base', 'cool', 'reuse'].map(choice => row(period, choice))).filter(Boolean)
+      .map(r => Math.max(r.firm, r.other + r.fresh)));
+    draw('usual', usual, scale);
+    draw('dry', dry, scale);
+    get('outage').hidden = plan !== 'reuse';
+    if (plan === 'reuse') draw('outage', outage, scale);
+    const messages = [];
+    if (!dry) messages.push('Dry margin unknown. Check dependable supply and coincident demand.');
+    else if (dry.before < 0)
+      messages.push('Other demand alone exceeds dry supply by ' + fmt(-dry.before) + ' gal/day. Site changes alone cannot close the gap.');
+    else if (dry.margin < 0)
+      messages.push('Cover ' + fmt(-dry.margin) + ' gal/day on the dry peak. Check reductions or a documented alternative before adding load.');
+    else if (dry.margin === 0)
+      messages.push('No dry-day buffer. Test a tighter supply limit or higher community demand.');
+    else messages.push('Dry peak fits. Verify supply and any restrictions.');
+    if (!usual) messages.push('Usual peak unknown.');
+    else if (usual.margin <= 0) messages.push('Also check the usual peak. It has no spare capacity.');
+    if (plan === 'reuse') {
+      if (!outage) messages.push('Fallback demand unknown.');
+      else if (outage.margin <= 0) messages.push('Test an outage plan before relying on freshwater backup.');
+    }
+    if (plan === 'cool') messages.push('Verify heat rejection and electricity at the same load.');
+    const baseline = row('dry', 'base');
+    if (plan !== 'base' && baseline && dry) {
+      const delta = baseline.fresh - dry.fresh;
+      messages.unshift(delta === 0 ? 'No change in dry peak.' :
+        fmt(Math.abs(delta)) + ' gal/day ' + (delta > 0 ? 'less' : 'more') + ' fresh water on the dry day.');
+    }
+    get('action').textContent = messages.join(' ');
+  }
+  function updateYear() {
+    const read = key => gallons(key, 1e6);
+    const delivery = read('delivered'), source = read('withdrawn'), pledge = read('pledged');
+    const {mean, inconsistent, consumed} = annualBalance(delivery, read('returned'),
+      get('matched').checked, Number(get('days').value));
+    const result = [source === null ? 'Withdrawal unknown.' : 'Source withdrawal ' + fmt(source) + ' gal.'];
+    if (mean === null) result.push('Delivery unknown.');
+    else result.push('Site mean ' + (mean > 0 && mean < 0.01 ? 'under 0.01' : fmt(mean)) + ' gal/day.');
+    if (inconsistent) result.push('Returns exceed delivery. Reconcile the meters.');
+    result.push(consumed === null ? 'Site consumption unknown.' : 'Estimated site consumption ' + fmt(consumed) + ' gal.');
+    result.push(pledge === null ? 'Pledge unknown.' : 'Separate pledge ' + fmt(pledge) + ' gal. No credit applied.');
+    get('ledger').textContent = result.join(' ');
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    plan = button.dataset.plan;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    updatePeaks();
+  }));
+  get('edit').addEventListener('input', () => {
+    get('basis').textContent = 'Edited model';
+    updatePeaks();
+  });
+  function resetPeaks(clear) {
+    get('edit').querySelectorAll('input').forEach(el => { el.value = clear ? '' : el.defaultValue; });
+    get('basis').textContent = clear ? 'Custom model' : 'Example';
+    buttons[0].click();
+  }
+  get('view').addEventListener('click', () => {
+    get('edit').open = false;
+    const selected = buttons.find(button => button.dataset.plan === plan);
+    selected.focus({preventScroll:true});
+    root.scrollIntoView({block:'start'});
+  });
+  get('reset').addEventListener('click', () => resetPeaks(false));
+  get('clear').addEventListener('click', () => resetPeaks(true));
+  get('annual').addEventListener('input', event => {
+    if (['wr-delivered', 'wr-returned', 'wr-days'].includes(event.target.id)) get('matched').checked = false;
+    updateYear();
+  });
+  get('year-reset').addEventListener('click', () => {
+    get('annual').querySelectorAll('input[type=number]').forEach(el => { el.value = el.defaultValue; });
+    get('matched').checked = true;
+    get('days').selectedIndex = 0;
+    updateYear();
+  });
+  // On a phone, keep the comparison directly under the sticky navigation
+  // when opening the guide from the top of Overview.
+  const panel = root.closest('details');
+  panel.addEventListener('toggle', () => {
+    if (panel.open && !panel.querySelector('details[open]') &&
+        panel.getBoundingClientRect().top > window.innerHeight / 3) {
+      panel.scrollIntoView({block:'start'});
+    }
+  });
+  resetPeaks(false);
+  updateYear();
+  get('example').hidden = true;
+  root.hidden = false;
+}
+initResilience();
 </script>
 </body>
 </html>

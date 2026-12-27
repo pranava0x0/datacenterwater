@@ -4990,6 +4990,107 @@ def _overview_local_wave(today: datetime, window_days: int = OVERVIEW_WINDOW_DAY
     return sorted(rows, key=lambda a: (a.get("date", ""), a.get("state", ""), a.get("jurisdiction", "")), reverse=True)
 
 
+def _build_resilience_html(*, interactive: bool) -> str:
+    """Fictional single-utility scenario. No project data or implied legal triggers."""
+    def pair(key, label, usual, dry, step):
+        controls = "".join(
+            f'<input type="number" inputmode="decimal" min="0" step="{step}" '
+            f'id="wr-{key}-{period}" aria-label="{label}, {period} peak" value="{value}">'
+            for period, value in (("usual", usual), ("dry", dry))
+        )
+        return f'<span>{label}</span>{controls}'
+
+    def annual(key, label, value):
+        return (f'<label>{label}<input id="wr-{key}" type="number" inputmode="decimal" '
+                f'min="0" step="0.000001" value="{value}"></label>')
+
+    def bar(key, label):
+        return f"""<div id="wr-{key}">
+<div class="wr-caption"><strong>{label}</strong><span></span></div>
+<div class="wr-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<small></small></div>"""
+
+    controls = f"""
+<div id="wr-controls" hidden>
+<div class="wr-choice" role="group" aria-label="Peak-day water plan">
+  <button type="button" data-plan="base" aria-pressed="true">Proposed</button>
+  <button type="button" data-plan="cool" aria-pressed="false">Dry cooling</button>
+  <button type="button" data-plan="reuse" aria-pressed="false">Reclaimed</button>
+</div>
+<div class="wr-chart">
+  <div class="wr-caption"><strong>Freshwater margin · gal/day</strong><span id="wr-basis"></span></div>
+  <div class="wr-key" aria-hidden="true"><span>Other users</span><span>Site</span><span>Supply</span><span>Gap</span></div>
+  {bar("usual", "Usual peak")}
+  {bar("dry", "Dry peak")}
+  {bar("outage", "Reuse offline · dry")}
+</div>
+<output id="wr-action" aria-live="polite" aria-atomic="true"></output>
+<details name="wr-tools" id="wr-edit">
+  <summary>Edit supply and demand</summary>
+  <p>Match all users on each peak day. Supply is net of losses and reserves. Use whole US gallons or MGD (1 MGD = 1,000,000 gal/day). Leave unknowns blank.</p>
+  <div class="wr-grid">
+    <strong>Daily inputs</strong><strong>Usual</strong><strong>Dry</strong>
+    {pair("firm", "Supply · MGD", 5, 4.5, "0.000001")}
+    {pair("other", "Other users · MGD", 4, 4.2, "0.000001")}
+    {pair("base", "Site · gal/day", 400000, 600000, "1")}
+    {pair("cool", "Dry cooling · gal/day", 160000, 250000, "1")}
+    {pair("reuse", "Firm reuse · gal/day", 200000, 350000, "1")}
+  </div>
+  <p>Dry cooling uses a separate forecast at equal IT load. Check backup sprays, electricity and hot-day limits. Reuse displaces at most the proposed demand. Count only compatible supply available that day. Outage assumes all demand falls back to fresh water.</p>
+  <div class="wb-controls"><button id="wr-reset" type="button">Restore</button><button id="wr-clear" type="button">Clear</button>
+  <button id="wr-view" type="button">See results</button></div>
+</details>
+<details name="wr-tools" id="wr-annual">
+  <summary>Annual balance · proposed plan</summary>
+  <p>Independent annual inputs in million US gallons (MG). Upstream withdrawal is the utility draw attributable to this site. Leave it blank without a documented allocation. Never add it to delivery. Peak-day switches do not change this ledger.</p>
+  <div class="wb-inputs">
+    {annual("withdrawn", "Source withdrawal", 110)}
+    {annual("delivered", "Site delivery", 100)}
+    {annual("returned", "Site returns", 30)}
+    {annual("pledged", "Pledged replenishment", 70)}
+    <label>Days in year<select id="wr-days"><option>365</option><option>366</option></select></label>
+  </div>
+  <label class="wb-confirm"><input type="checkbox" id="wr-matched" checked>Returns reach the same source area in this period. All flows are accounted for, with no other inputs, transfers or storage change at the site.</label>
+  <output id="wr-ledger" aria-live="polite" aria-atomic="true"></output>
+  <p>Daily mean = site MG × 1,000,000 ÷ days. Site consumption estimate = delivery minus matched returns. Upstream differences remain unassigned. Check the pledge’s basin, timing, additional benefit and independent completion record separately.</p>
+  <div class="wb-controls"><button type="button" id="wr-year-reset">Restore annual example</button></div>
+</details>
+</div>""" if interactive else ""
+    return f"""
+<details name="water-task" id="water-resilience">
+<summary><b>01</b> Community water resilience</summary>
+<div>
+<p><strong>Can supply cover a dry day?</strong> Fictional figures only. Inputs stay on this page.</p>
+<p id="wr-example">Example · 4.5 million gallons/day available minus 4.2 million for other users leaves 300,000. A 600,000-gallon site peak creates a 300,000-gallon gap. Replacing 350,000 with reclaimed water leaves 50,000 spare. If reuse fails, the gap returns.</p>
+{controls}
+<details name="wr-tools" id="wr-policy">
+  <summary>Policy options and evidence</summary>
+  <p><strong>Model conditions for discussion.</strong> Verify local authority before adoption. The model cannot determine legal eligibility or declare a shortage.</p>
+  <dl>
+  <dt>Before service or a phase increase</dt>
+  <dd>Require the provider’s dated capacity assessment, coincident demand, reserves and alternate supply. If the margin is zero or negative, defer added load until a revised assessment shows spare capacity after any documented demand cuts.</dd>
+  <dt>During restrictions or a reuse failure</dt>
+  <dd>Tie curtailment to a named shortage stage or a loss of contracted reuse. Specify the order, dates, daily cap and allowed backup. If metered use exceeds the cap, require notice and a verified corrective plan. Test the fallback before each dry season. Document who can authorize restart.</dd>
+  <dt>At each monthly close</dt>
+  <dd>Publish withdrawals, deliveries by source, returns and peak day where lawful. Flag missing or inconsistent periods for reconciliation. Separate operator forecasts from verified meter totals with dates, units, calibration and reviewer sign-off.</dd>
+  </dl>
+  <p><strong>Enacted examples · checked December 27, 2026.</strong> Apply only in the relevant jurisdiction. Confirm the current order, permit and service contract.</p>
+  <dl>
+  <dt>Shortage orders and contingency</dt>
+  <dd><a href="https://www.flsenate.gov/Laws/Statutes/2026/373.246">Florida § 373.246(1)–(7)</a> allows a shortage declaration and use-class restrictions. Check the active order, source, area and permit notice. <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WAT&amp;sectionNum=10632.">California Water Code § 10632(a)(2)–(4)</a> requires urban suppliers to plan for dry-year reliability, shortage levels and response actions. Use the supplier’s adopted plan.</dd>
+  <dt>Allocation and reclamation</dt>
+  <dd>For covered Florida applicants check water-resource harm, existing uses, local land use and public interest. Verify all five reclaimed-supply conditions separately from the ≥100,000 gal/day average allocation paperwork test. <a href="#water-fl">Florida §§ 373.203(4), 373.262(2)–(4)</a></dd>
+  <dt>Consumptive use and reporting</dt>
+  <dd>Check direct return to source, proposed new or additional consumptive use and the separate supplier test under <a href="#water-mn">Minnesota §§ 103G.005 subd. 8b and 103G.271 subd. 5b</a>. For covered Utah operators compare preconstruction estimates with prior-year actual withdrawals under <a href="#water-ut">§ 73-5-8.3(3)–(5)</a>. A projection cannot establish an actual withdrawal.</dd>
+  </dl>
+</details>
+<details name="wr-tools" id="wr-method"><summary>How to read the margin</summary>
+<p>1 MGD = 1 million US gallons per day. Margin = dependable supply − other coincident demand − site freshwater demand. The marker shows supply on a common scale. A gap measures uncovered demand that day. A surplus alone cannot establish sustainable yield, ecological safety or a right to service.</p>
+<p>Use the same service boundary after distribution losses. The comparison assumes all site demand draws on this utility except the portion covered by reuse. The dry case is a stressed season chosen for comparison. Neither annual volumes nor return flows establish spare peak capacity. Reclaimed water may still evaporate.</p>
+<a href="https://www.usgs.gov/water-science-school/science/water-science-glossary">USGS water terms</a> · <a href="#water-cooling">Cooling choices and DOE guidance</a> · <a href="#water-figure">Check a figure</a></details>
+</div></details>"""
+
+
 def _build_water_guide_html(*, calculator: bool = False) -> str:
     """Native disclosures also work in Streamlit and with scripting disabled."""
     def record(bill: str) -> str:
@@ -5054,7 +5155,8 @@ def _build_water_guide_html(*, calculator: bool = False) -> str:
 """ if calculator else ""
     return f"""
 <div class="water-guide" id="water-guide">
-<details name="water-task" id="water-figure"><summary><b>01</b> Check a water figure</summary>
+{_build_resilience_html(interactive=calculator)}
+<details name="water-task" id="water-figure"><summary><b>02</b> Check a water figure</summary>
 <div>
 <p><strong>Withdrawal</strong> is water taken from a river, lake or aquifer. A utility bill records delivery, sometimes estimated.
 <strong>Consumption</strong> is the share lost to the local water environment, including evaporation.</p>
@@ -5066,7 +5168,7 @@ Keep electricity generation water separate.</p>
 <a href="https://www.usgs.gov/water-science-school/science/water-science-glossary">USGS · withdrawal and consumptive use</a>
  · <a href="#panel-sources">Measurement limits</a> · <a href="#water-cooling">Compare cooling</a>
 </div></details>
-<details name="water-task" id="water-cooling"><summary><b>02</b> Compare cooling choices</summary>
+<details name="water-task" id="water-cooling"><summary><b>03</b> Compare cooling choices</summary>
 <div>
 {comparison}
 <p>Match IT load, weather and hours. Ask for annual totals and peak summer days by supply source, plus electricity at the same load.</p>
@@ -5085,7 +5187,7 @@ Keep electricity generation water separate.</p>
  · <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=29">DOE · dry coolers, PDF p. 29</a>
  · <a href="#panel-solutions">All solutions</a>
 </div></details>
-<details name="water-task" id="water-rules"><summary><b>03</b> Find the rule or filing</summary>
+<details name="water-task" id="water-rules"><summary><b>04</b> Find the rule or filing</summary>
 <div>
 <p>Selected US requirements checked December 27, 2026. Use these questions for screening only. Verify the applicant, location and effective terms.
 <a href="#panel-check">Check a project</a> for related cases.</p>
