@@ -1,4 +1,131 @@
 
+// Water figures stay in the page. Never feed a delivery, estimate or cap to
+// the project matcher as measured withdrawals or a statutory threshold.
+function initWaterGuide(){
+  const guide = document.getElementById('water-guide');
+  if (!guide) return;
+  const box = guide.querySelector('#water-balance');
+  const field = key => box.querySelector('#wb-' + key);
+  const percent = new Intl.NumberFormat('en-US', {style:'percent', maximumFractionDigits:1});
+  const amount = new Intl.NumberFormat('en-US', {maximumSignificantDigits:6});
+  function balance(){
+    const source = field('source'), basis = field('basis').value;
+    const incoming = field('in'), returned = field('out');
+    const start = field('start'), end = field('end');
+    const split = field('split');
+    split.hidden = true;
+    if (basis === 'limit') return 'Capacity or a permit limit gives no actual volume. Find meter records or a dated estimate.';
+    if ([incoming, returned, start, end].some(input => !input.validity.valid))
+      return 'Check dates and use nonnegative volumes.';
+    if (!incoming.value || !start.value || !end.value)
+      return 'Enter an inflow and both dates to see the daily average. No figures leave this page.';
+    // Date inputs use UTC midnights. DST never shortens a reporting day.
+    const days = (end.valueAsNumber - start.valueAsNumber) / 86400000 + 1;
+    if (!(days > 0)) return 'End date must be on or after the start date.';
+    const total = incoming.valueAsNumber, back = returned.valueAsNumber;
+    const origin = source.options[source.selectedIndex].textContent;
+    const type = ['river','well'].includes(source.value) ? ' withdrawal' : '';
+    const quality = {meter:'Metered', model:'Modeled'}[basis] || 'Unverified';
+    const average = quality + ' · ' + origin + type + ' · ' + days + (days === 1 ? ' day' : ' days') +
+      ' · ' + amount.format(total / days) + ' gal/day average. ';
+    if (!source.value || !basis) return average + 'Consumption unknown. Identify the source and evidence first.';
+    if (!returned.value) return average + 'Consumption unknown. Find all matching returns, including verified zero.';
+    if (back > total) return average + 'Returns exceed supply. Check other inputs, storage, units and dates.';
+    if (!field('match').checked) return average + 'Consumption unknown. Verify the water balance before subtracting.';
+    if (total > 0){
+      split.firstElementChild.style.width = (back / total * 100) + '%';
+      split.hidden = false;
+    }
+    return average + 'Returned ' + amount.format(back) + ' gal. Estimated consumption ' +
+      amount.format(total - back) + ' gal for the period' +
+      (total ? ' (' + percent.format((total - back) / total) + ').' : '.') +
+      ' Site estimate only. Check legal definitions separately.';
+  }
+  if (box){
+    function update(){ field('result').textContent = balance(); }
+    box.addEventListener('input', event => {
+      // A changed period or supply invalidates the prior boundary check.
+      if (event.target !== field('match')) field('match').checked = false;
+      update();
+    });
+    field('reset').addEventListener('click', () => {
+      box.querySelectorAll('input:not([type=checkbox]), select').forEach(el => { el.value = ''; });
+      field('match').checked = false;
+      update();
+    });
+    field('example').addEventListener('click', () => {
+      const example = {source:'river', basis:'model', start:'2026-06-01', end:'2026-06-30', in:3000000, out:2000000};
+      Object.entries(example).forEach(([key, value]) => { field(key).value = value; });
+      field('match').checked = true;
+      update();
+    });
+    box.hidden = false;
+    update();
+  }
+
+  const peak = guide.querySelector('#water-peak');
+  if (peak){
+    const inputs = Array.from(peak.querySelectorAll('input'));
+    function compare(){
+      if (inputs.some(el => !el.validity.valid)) return 'Use nonnegative volumes.';
+      if (inputs.some(el => !el.value)) return 'Fill in both plans. Leave missing data blank.';
+      const [a, b, highA, highB] = inputs.map(el => el.valueAsNumber);
+      if (highA > a || highB > b || highA < a / 366 || highB < b / 366)
+        return 'Check the units. The peak day must fit within the annual total and cover at least the daily average.';
+      const delta = (before, after) => after === before ? 'the same volume' :
+        amount.format(Math.abs(after - before)) + ' gal ' + (after > before ? 'more' : 'less');
+      const trade = (a < b && highA > highB) || (a > b && highA < highB);
+      return 'Plan B needs ' + delta(a,b) + ' per year and ' + delta(highA,highB) + ' on the peak day. ' +
+        (trade ? 'The lower annual demand comes with a higher peak. Check drought capacity.' :
+          'Check drought capacity, energy and return flows before choosing.');
+    }
+    function update(){ peak.querySelector('output').textContent = compare(); }
+    peak.addEventListener('input', update);
+    const [example, clear] = peak.querySelectorAll('button');
+    example.addEventListener('click', () => {
+      const values = [30000000,18000000,120000,160000];
+      inputs.forEach((el, i) => { el.value = values[i]; });
+      update();
+    });
+    clear.addEventListener('click', () => { inputs.forEach(el => { el.value = ''; }); update(); });
+    peak.hidden = false;
+    update();
+  }
+
+  function screen(state, size, volume){
+    if (Number.isNaN(size)) return 'Confirm the facility size first. Water volume alone cannot establish coverage.';
+    if (state === 'FL'){
+      if (size < 50) return 'Below the large-scale definition. Verify all colocated loads and ordinary permit rules.';
+      const plan = Number.isNaN(volume) ? 'Get the requested average allocation for the plan test.' :
+        volume >= 100000 ? 'Include the water inventory and conservation plan.' : 'Below the extra inventory and plan threshold.';
+      return 'For a qualifying allocation, check the hearing and all five reuse tests. ' + plan;
+    }
+    if (state === 'MN'){
+      if (size < 100) return 'Below the design-load test. Check ordinary appropriation requirements.';
+      if (Number.isNaN(volume)) return 'Obtain proposed annual consumptive use. Check the existing supplier permit separately.';
+      return (volume > 100000000 ? 'Check the primary purpose and whether a new individual permit or amendment is needed.' :
+        'Does not exceed the preapplication volume threshold.') + ' Check the existing supplier permit separately.';
+    }
+    if (state === 'UT'){
+      if (size < 10000 || volume < 75) return 'Below at least one threshold. Confirm combined buildings and other reporting duties.';
+      if (Number.isNaN(volume)) return 'Confirm annual withdrawals in acre-feet. A consumption estimate cannot substitute.';
+      return 'Both size tests met. Verify opening date, use, infrastructure and ownership before applying the deadlines.';
+    }
+  }
+  guide.querySelectorAll('[data-screen]').forEach(group => {
+    const inputs = Array.from(group.querySelectorAll('input'));
+    function update(){
+      group.querySelector('output').textContent = inputs.some(el => !el.validity.valid) ?
+        'Check the units and use nonnegative numbers.' :
+        screen(group.dataset.screen, ...inputs.map(el => el.valueAsNumber));
+    }
+    group.addEventListener('input', update);
+    group.hidden = false;
+    update();
+  });
+}
+initWaterGuide();
+
 // ===== Lazily loaded tabs =====
 // Only the default tab ships inside index.html. Every other tab is its own
 // small page (tab-NAME.html?v=HASH) fetched the first time it is opened — or
@@ -28,6 +155,18 @@ function fetchPanel(name){
   return panelFetches[name];
 }
 
+function usePanelFragments(body){
+  // The standalone page points cross-tab links at sibling files
+  // (tab-cwa.html#x) so they work with JavaScript off. In here every tab
+  // is one document again, so they go back to plain fragments.
+  body.querySelectorAll('a[href]').forEach(a => {
+    const m = /^(?:tab-[a-z]+|index)[.]html(#.+)$/.exec(a.getAttribute('href'));
+    if (m) a.setAttribute('href', m[1]);
+  });
+}
+const overview = document.getElementById('panel-overview');
+if (overview) usePanelFragments(overview);
+
 const panelReady = {};
 function loadPanel(name){
   const panel = document.getElementById('panel-' + name);
@@ -38,13 +177,7 @@ function loadPanel(name){
   panelReady[name] = fetchPanel(name).then(doc => {
     const body = doc && doc.getElementById('panel-' + name);
     if (!body) throw new Error('tab page is missing its panel');
-    // The standalone page points cross-tab links at sibling files
-    // (tab-cwa.html#x) so they work with JavaScript off. In here every tab
-    // is one document again, so they go back to plain fragments.
-    body.querySelectorAll('a[href]').forEach(a => {
-      const m = /^(?:tab-[a-z]+|index)[.]html(#.+)$/.exec(a.getAttribute('href'));
-      if (m) a.setAttribute('href', m[1]);
-    });
+    usePanelFragments(body);
     panel.replaceChildren(...[...body.childNodes].map(n => document.importNode(n, true)));
     delete panel.dataset.src;
     // The parsed page has been copied in; keeping it would hold a second
@@ -453,7 +586,22 @@ function navigateTo(id, push){
   // Preserve fragment/history semantics the native jump would have given:
   // the URL is shareable and Back returns here.
   if (push) history.pushState(null, '', '#' + id);
-  target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  // Long animated jumps use stale card heights. WebKit can also skip the
+  // first scroll while an enclosing disclosure or lazy tab is opening.
+  // Recheck for a few frames as content-visibility resolves nearby cards.
+  const align = () => target.scrollIntoView({block: 'start', behavior: 'instant'});
+  align();
+  if (wrap || target.closest('.water-guide')){
+    let remaining = 5;
+    function settle(){
+      if (hashId(location.hash.slice(1)) !== id || (panel && panel.hidden)) return;
+      const top = target.getBoundingClientRect().top;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      if (Math.abs(top - margin) > 2) align();
+      if (--remaining) requestAnimationFrame(settle);
+    }
+    requestAnimationFrame(settle);
+  }
   return true;
 }
 

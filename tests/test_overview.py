@@ -91,3 +91,45 @@ class TestOverviewHtml:
         assert 'data-tab="overview" aria-selected="true"' in index
         assert 'id="panel-overview" role="tabpanel">' in index
         assert "tab-overview.html" not in build_site.build_site_files()
+
+
+class TestWaterGuide:
+    def test_readable_without_the_calculator(self):
+        guide = dashboard._build_water_guide_html()
+        assert "<input" not in guide
+        assert "usgs.gov/" in guide and "epa.gov/npdes/npdes-permit-basics" in guide
+        assert "statutes/cite/103G.005" in guide
+        assert "data-centers/reports/" in guide
+        assert "373.262(2)–(4)" in guide
+        assert "PSC-2026-0406-FOF-EI p. 7" in guide
+        assert "9VAC25-200-40 B 1, 3" in guide
+        for anchor in ("water-figure", "water-cooling", "water-rules", "water-options"):
+            assert f'id="{anchor}"' in guide
+
+    def test_primary_law_boundaries_agree_across_surfaces(self):
+        bills = {bill["bill_id"]: bill for bill in dashboard.load_legislation()["bills"]}
+        fl = bills["FL SB 484"]
+        assert "Avila" in fl["sponsor"]
+        assert "§ 373.262(3)" in fl["summary"] and "(4)(a)" in fl["summary"]
+        assert "100,000" not in next(p["note"] for p in fl["general_principles"] if p["tag"] == "Conservation")
+        news = next(n for n in dashboard.load_water_news()["items"] if n["id"] == "florida-sb484-effective-2026-07")
+        assert "application materials" in news["summary"]
+        mn = bills["MN HF 16"]["summary"]
+        assert "≥100 MW" in mn and "over 100 million gallons/year of consumptive use" in mn
+        assert "existing permittees" in mn
+        ut = bills["UT HB 76"]
+        assert {"2026-11-09", "2026-12-21"} <= {ev["date"] for ev in ut["timeline"]}
+        filing = next(n for n in ut["recent_news"] if n["date"] == "2026-12-21")
+        assert "estimates annual withdrawals of 360 acre-feet" in filing["takeaway"]
+        assert "120%" in filing["takeaway"] and "water consumed" in filing["takeaway"]
+
+    def test_guide_reaches_all_four_records_even_without_scripts(self):
+        files = build_site.build_site_files()
+        for key in ("FL SB 484", "MN HF 16", "UT HB 76", "VA HB 496 / SB 553"):
+            anchor = dashboard._bill_anchor(key)
+            assert f'href="tab-legislation.html#{anchor}"' in files["index.html"]
+            assert f'id="{anchor}"' in files["tab-legislation.html"]
+            assert f'href="index.html#water-{key[:2].lower()}"' in files["tab-legislation.html"]
+        assert 'id="water-balance" hidden' in files["index.html"]
+        assert "initWaterGuide()" in files["index.html"]
+        assert "#water-rules" in files["llms.txt"]
