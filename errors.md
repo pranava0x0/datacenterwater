@@ -19,6 +19,13 @@ Format:
 
 ---
 
+### [2026-12-27] Water thresholds and landing-page links
+- **Modules** — `data/reference/legislation.json`, `data/reference/water_news.json`, `build_site.py`.
+- **Root cause** — Editorial error. Florida's extra application threshold had become a reclaimed-water trigger. Minnesota's preapplication threshold had lost its consumptive-use and permit qualifications. Code bug. Overview links to individual records in unloaded tabs depended on JavaScript to resolve them.
+- **Fixed locally** — Checked controlling text, corrected the records and routed cross-tab links through standalone pages before script enhancement. Added regression and browser coverage in `tests/test_overview.py` and `scripts/uat_site.py`.
+- **Mobile navigation** — WebKit could miss the newly opened tab and Chromium could stop a screen short after using estimated card heights. An immediate jump with a bounded layout correction now lands the Florida record below the sticky bar. The UAT round trip checks the actual position of both destinations.
+- **Test environment** — The existing activation script referred to an earlier folder, leaving imports of Markdown and pandas unavailable with the system interpreter. Calling `.venv/bin/python3` directly ran the build and tests. No environment files changed.
+
 ### [2026-11-22] VA waterworks reporting monitor watched the Virginia State Bar's Town Hall page
 - **Module:** `data/reference/legislation.json` monitor block for "VA DEQ waterworks data-center reporting regulations"; `scrapers/monitors`.
 - **Error:** No exception. Weekly sweeps reported "changed" hits whose excerpts mentioned the Virginia State Bar.
