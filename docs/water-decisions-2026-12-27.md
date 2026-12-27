@@ -61,3 +61,26 @@ All 23 URLs returned readable content. Review was limited to the identified pass
 | 21 | [Utah Division of Water Rights](https://waterrights.utah.gov/data-centers/reports/) | notification and pre-construction tables, Joule and Beaver County rows | 15:41:33 | `32f4dcadad8dd91bfc9f58a3f8d75198c43897d13a0b61d5c4fc59ab2432b29b` |
 | 22 | [Minn. Stat. § 216B.72](https://www.revisor.mn.gov/statutes/cite/216B.72) | (a)–(c), qualified large-scale fee schedule | 15:41:33 | `4a259ff250382efb3c64b023f4c32887240527d59cafe459b3d3503c0e392b59` |
 | 23 | [Virginia Register · final regulation](https://register.dls.virginia.gov/details.aspx?id=12377) | effective date and amendment to 9VAC25-200-40 B 3 | 15:41:33 | `5d5a73a788d3111835869ef173b4197ee5fb5aaa17e25beb05dab8b25f901091` |
+
+## Community water resilience follow-up
+
+December 27, 2026 · Based on datacenterwater main `33599c797993f4aaf13535aa20f0ac7088a62d1a`. The original review above describes the earlier guide.
+
+### Scope and assumptions
+
+The new Overview scenario at `#water-resilience` is a fictional one-utility comparison. The figures are teaching examples. No project, utility or watershed observations enter the calculation. No claim of water availability follows from a positive margin. A shortage in the example has no regulatory force.
+
+- One MGD is 1,000,000 US gallons per day. Each row uses the same day for all users and a supply figure already adjusted for reserves and losses. The visual scale spans the largest available total or supply across plans. A blank required field makes the affected result unknown. Zero is an input.
+- On the dry day, dependable supply of 4.5 MGD less other use of 4.2 MGD leaves 300,000 gal/day. Proposed demand of 600,000 produces a 300,000 gap. Each alternative leaves 50,000 spare, through different assumptions. Dry cooling uses its own 250,000 estimate. Reuse replaces 350,000 of the proposed load, capped at site demand. Failure of reuse restores full freshwater demand in the stress test. Confirm permission and physical feasibility of backup separately.
+- The annual ledger holds a separate proposed-plan balance. The 110 MG attributed source draw and 100 MG delivery describe two meters on a supply path. Their difference is unallocated. Matching 30 MG of returns against 100 MG delivered yields 70 MG of estimated site consumption if the boundary conditions hold. A 70 MG pledge leaves that result unchanged. Daily means use the selected year length. The seasonal rows cannot be integrated into an annual forecast without durations and a demand series.
+- Verify independently with a dated provider assessment, an applicable order or signed service term, and period-matched meter records. The alternative cooling inputs are hypothetical operating points. No conversion from electricity demand, assumed equipment efficiency or basin stress index is used.
+
+### Primary law and reading limits
+
+The supply margin, proposed deferral rule, cap response and fallback drill are original model conditions. No statutory threshold is derived from the chart.
+
+- [Florida Statutes § 373.246(1)–(7), 2026](https://www.flsenate.gov/Laws/Statutes/2026/373.246) addresses shortage planning, declarations, restrictions by use class, notice and emergency action. Check the current order and affected sources before applying restrictions. Read the official text and checked the HTML received at 16:29:23 UTC, SHA-256 `2e7a752912cdcedf3d6aaff984f8eba98639e1f3de2ce01b81a6bd634ef710f2`.
+- [California Water Code § 10632(a)(2)–(4)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WAT&sectionNum=10632.) addresses urban supplier planning, including dry-year assessment, shortage levels and response actions. No customer-specific cap follows from that planning requirement alone. The official text was readable through the research browser. Direct automated retrieval returned a 403 challenge, so there is no independent response hash for that statute.
+- Rechecked the relevant provisions of Florida §§ 373.203 and 373.262, Minnesota §§ 103G.005 and 103G.271, and Utah HB 76 against the official sources in rows 04–05, 07, 09 and 10. Follow the linked guide sections for applicability conditions. The earlier digests identify the original readings. No active local order, permit decision, measured water balance or delivered replenishment was verified for this example.
+
+Only links and paraphrases are added. Original publisher material remains with its source.

@@ -214,6 +214,52 @@ def check_downloaded_inputs(page: Any, worksheet: dict[str, Any], expected_hash:
     return {s["facet_id"]: s["origin"] for s in selections}
 
 
+def resilience_flow(page: Any) -> dict[str, Any]:
+    """Check the local model independently of the project's legal matcher."""
+    page.locator("#water-resilience > summary").click()
+    root = page.locator("#wr-controls")
+    dry = root.locator("#wr-dry")
+    assert "300,000 short" in dry.inner_text()
+    root.locator('[data-plan="cool"]').click()
+    assert "50,000 spare" in dry.inner_text()
+    root.locator('[data-plan="reuse"]').click()
+    assert "50,000 spare" in dry.inner_text()
+    assert "300,000 short" in root.locator("#wr-outage").inner_text()
+    root.locator("#wr-edit summary").click()
+    root.locator("#wr-reuse-dry").fill("300000")
+    assert "No margin" in dry.inner_text()
+    root.locator("#wr-reuse-dry").fill("")
+    assert "Unknown" in dry.inner_text() and dry.locator(".wr-track").is_hidden()
+    assert "300,000 short" in root.locator("#wr-outage").inner_text()
+    root.locator("#wr-clear").click()
+    assert "Unknown" in dry.inner_text()
+    root.locator("#wr-reset").click()
+    root.locator("#wr-firm-dry").fill("0")
+    assert "4,800,000 short" in dry.inner_text()
+    assert "Other demand alone" in root.locator("#wr-action").inner_text()
+    root.locator("#wr-reset").click()
+    root.locator("#wr-view").click()
+    assert root.locator("#wr-edit input").first.is_hidden()
+    root.locator("#wr-annual summary").click()
+    ledger = root.locator("#wr-ledger").inner_text
+    assert "70,000,000 gal" in ledger() and "273,972.6 gal/day" in ledger()
+    root.locator("#wr-pledged").fill("500")
+    assert "consumption 70,000,000" in ledger()
+    root.locator("#wr-returned").fill("101")
+    assert "exceed delivery" in ledger() and "consumption unknown" in ledger()
+    root.locator("#wr-returned").fill("")
+    assert "consumption unknown" in ledger()
+    root.locator("#wr-returned").fill("0")
+    assert "consumption unknown" in ledger()
+    root.locator("#wr-matched").check()
+    assert "consumption 100,000,000" in ledger()
+    root.locator("#wr-year-reset").click()
+    row = geometry(page, "#water-resilience")
+    page.locator("#water-resilience > summary").click()
+    page.evaluate("scrollTo(0,0)")
+    return row
+
+
 def water_guide_flow(page: Any) -> dict[str, Any]:
     """Exercise the shipped guide, including unknown values and exact thresholds."""
     def field(key: str) -> Any:
@@ -333,6 +379,7 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
             record("cold-overview", viewport, lambda: cold)
             if viewport == "mobile":
                 result["profiles"]["mobile-overview-idle"] = idle_profile(page, cdp)
+            record("community-resilience", viewport, lambda: resilience_flow(page))
             record("water-guide", viewport, lambda: water_guide_flow(page))
             for tab in tabs:
                 def tab_flow(tab: str = tab) -> dict[str, Any]:
@@ -569,6 +616,11 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
                 row = geometry(page, f"#panel-{tab} h2")
                 row["content_chars"] = len(page.locator(f"#panel-{tab}").inner_text())
                 if tab == "overview":
+                    page.locator("#water-resilience > summary").click()
+                    assert page.locator("#wr-example").is_visible()
+                    assert page.locator("#wr-controls").is_hidden()
+                    page.locator("#wr-policy summary").click()
+                    assert page.locator("#wr-policy a[href*='373.246']").is_visible()
                     page.locator("#water-rules > summary").click()
                     page.locator("#water-ut summary").click()
                     assert page.locator("#water-ut a[href*='waterrights.utah.gov']").is_visible()
