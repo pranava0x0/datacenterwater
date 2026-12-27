@@ -12,6 +12,7 @@ Static build 2026-12-27. Dashboard: https://pranava0x0.github.io/datacenterwater
 
 ## Water decisions
 
+- [Community water resilience](https://pranava0x0.github.io/datacenterwater/#water-resilience) compares fictional seasonal peak margins and a reuse outage. No local capacity or legal determination is implied.
 - [Check a figure](https://pranava0x0.github.io/datacenterwater/#water-figure) using one source and reporting period. Missing returns leave consumption unknown. Limits and pledges are separate from observations.
 - [Compare cooling](https://pranava0x0.github.io/datacenterwater/#water-cooling) at matching load and weather, including peak demand.
 - [Check selected rules](https://pranava0x0.github.io/datacenterwater/#water-rules) for Florida, Minnesota, Utah, Virginia and federal discharge routes. Confirm permit terms and effective tariffs independently.

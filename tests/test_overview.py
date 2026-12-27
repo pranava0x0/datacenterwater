@@ -133,3 +133,48 @@ class TestWaterGuide:
         assert 'id="water-balance" hidden' in files["index.html"]
         assert "initWaterGuide()" in files["index.html"]
         assert "#water-rules" in files["llms.txt"]
+
+
+def test_resilience_works_as_a_reading_without_js():
+    guide = dashboard._build_resilience_html(interactive=False)
+    assert 'id="water-resilience"' in guide
+    assert "300,000-gallon gap" in guide and "50,000 spare" in guide
+    assert "Model conditions" in guide and "Enacted examples" in guide
+    assert "/2026/373.246" in guide and "sectionNum=10632." in guide
+    assert "<input" not in guide and "<button" not in guide
+    assert "#water-resilience" in build_site.build_llms_txt()
+
+
+def test_resilience_scenarios_and_annual_accounting():
+    """Execute the same pure functions that ship on Overview, including zero and missing data."""
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    script = (build_site.BASE_DIR / "assets" / "resilience.js").read_text(encoding="utf-8")
+    assert script in build_site.build_site_files()["index.html"]
+    subprocess.run(["node"], input="const document = {getElementById: () => null};\n" + script + """
+const assert = require('node:assert/strict');
+const dry = (plan, reuse) => peakBalance(4500000, 4200000, 600000, 250000, reuse, plan);
+assert.equal(dry('base', null).margin, -300000);
+assert.equal(dry('cool', null).margin, 50000);
+assert.equal(dry('reuse', null), null);
+assert.equal(dry('reuse', 300000).margin, 0);
+assert.equal(dry('reuse', 350000).margin, 50000);
+assert.equal(dry('reuse', 0).margin, -300000);
+assert.equal(dry('reuse', 700000).fresh, 0);
+assert.equal(peakBalance(null, 1, 2, 3, 4, 'base'), null);
+assert.equal(peakBalance(0, 0, 0, null, null, 'base').margin, 0);
+assert.equal(peakBalance(0, 100, 200, null, null, 'base').before, -100);
+assert.equal(peakBalance(100, 80, null, 15, null, 'cool').margin, 5);
+assert.equal(annualBalance(366, 0, true, 366).mean, 1);
+assert.equal(annualBalance(365, 365, true, 365).consumed, 0);
+assert.equal(annualBalance(100, 0, true, 365).consumed, 100);
+assert.equal(annualBalance(100, 30, true, 365).consumed, 70);
+assert.equal(annualBalance(100, 30, false, 365).consumed, null);
+assert.equal(annualBalance(100, null, true, 365).consumed, null);
+assert.equal(annualBalance(null, 0, true, 365).consumed, null);
+assert.equal(annualBalance(100, 110, true, 365).inconsistent, true);
+assert.equal(annualBalance(100, 110, true, 365).consumed, null);
+""", text=True, check=True)

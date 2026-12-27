@@ -1779,6 +1779,121 @@ h4.solution-cat-header::before {
     .ov-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+/* Coincident demand uses a shared gallons/day scale. Supply is a vertical
+   gauge mark, so a deficit remains visible even when demand exceeds supply. */
+.wr-choice {
+    display: flex;
+    margin: .6rem 0;
+    padding: .18rem;
+    background: #e6eff9;
+    border-radius: .6rem;
+}
+.wr-choice button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: .25rem .12rem;
+    background: transparent;
+    border: none;
+    color: #084783;
+    font: 650 .86rem/1.2 system-ui,sans-serif;
+    cursor: pointer;
+    border-radius: .42rem;
+}
+.wr-choice button[aria-pressed="true"] { color: white; background: #08519c; }
+.wr-chart {
+    padding: .75rem .85rem;
+    border-radius: .65rem;
+    color: #fff;
+    background: linear-gradient(125deg,#0a345c,#084783);
+    font-variant-numeric: tabular-nums;
+}
+.wr-caption, .wr-key {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .2rem .5rem;
+    font-size: .92rem;
+}
+.wr-caption span { font-weight: 650; }
+#wr-basis { font-size: .78rem; color: #d6eaff; }
+.wr-key, .wr-chart small { font-size: .79rem; color: #e1efff; }
+.wr-key { justify-content: flex-start; gap: .25rem .75rem; padding: .45rem 0; }
+.wr-key span::before {
+    display: inline-block;
+    width: .6rem;
+    height: .6rem;
+    content: "";
+    vertical-align: baseline;
+    margin-right: .22rem;
+}
+.wr-chart > div[id] { padding-top: .45rem; border-top: 1px solid #628ab2; margin-top: .25rem; }
+.wr-track {
+    position: relative;
+    height: 1rem;
+    margin: .5rem .2rem .22rem 0;
+    background: repeating-linear-gradient(90deg,#ffffff24 0 1px,transparent 1px 10%),#173656;
+    font-size: 0;
+    white-space: nowrap;
+}
+.wr-track i { display: inline-block; height: 100%; vertical-align: top; }
+.wr-track i:first-child, .wr-key span:first-child::before { background: #78b6ee; }
+.wr-track i:nth-child(2), .wr-key span:nth-child(2)::before { background: #f3f9ff; }
+.wr-track i:nth-child(3), .wr-key span:nth-child(4)::before {
+    background: repeating-linear-gradient(125deg,#fff 0 2px,#284d78 2px 5px);
+}
+.wr-track i:nth-child(3) { position: absolute; top: 0; }
+.wr-track i:last-child, .wr-key span:nth-child(3)::before {
+    width: 3px;
+    background: white;
+    box-shadow: 0 0 0 1px #062748;
+}
+.wr-track i:last-child { position: absolute; top: -.28rem; height: 1.56rem; }
+.wr-track i:last-child::before {
+    content: "";
+    position: absolute;
+    width: .48rem;
+    height: .48rem;
+    top: -.08rem;
+    left: calc(1.5px - .24rem);
+    border-radius: 50%;
+    background: white;
+}
+#wr-action, #wr-ledger { margin: .6rem 0; background: #f0f6fc; font-size: .9rem; }
+.wr-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(2,minmax(0,1fr));
+    align-items: center;
+    gap: .35rem;
+    font-size: .86rem;
+}
+.wr-grid input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font: 1rem system-ui,sans-serif;
+    background: #fff;
+    border: 1px solid #7899b7;
+    color: #132f4c;
+    padding: .2rem;
+    border-radius: .35rem;
+    appearance: textfield;
+}
+.wr-grid input::-webkit-inner-spin-button { appearance: none; }
+#wr-view { background: #08519c; color: white; }
+#wr-edit button { width: auto; flex: 1 1 auto; }
+#water-resilience input:invalid { border: 2px solid #943b16; }
+#water-resilience details { border-top: 1px solid #d6e2ee; }
+@media (max-width: 360px) {
+    .wr-choice button, .wr-grid { font-size: .8rem; }
+    .wr-chart { padding: .65rem; }
+    .wr-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .wr-grid strong:first-child { display: none; }
+    .wr-grid span { grid-column: span 2; }
+}
+
 
 :root{--ink:#1a1a2e;--blue:#08519c;--blue2:#3182bd;--muted:#4b5563;
   /* Height of the sticky tab bar. Every anchor target reserves this much
