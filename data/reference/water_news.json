@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-03",
+  "last_updated": "2026-12-27",
   "description": "Curated headlines about data center water use, regulation, enforcement, and solutions — linked to the tracker's datasets where possible.",
   "items": [
     {
@@ -464,7 +464,7 @@
       "date": "2026-07",
       "title": "Florida's Data Center Ratepayer and Reclaimed-Water Law Takes Effect",
       "outlet": "Data Center Dynamics / Fla. Governor's Office",
-      "summary": "FL SB 484 — signed by Gov. DeSantis in May, bars utilities from passing data-center electricity costs onto residential ratepayers, requires 50+ MW users to pay full cost of service, and mandates reclaimed water for cooling at facilities using 100,000+ gallons/day where feasible — took effect July 1, 2026. Local governments keep zoning/denial authority, and the law tightens aquifer withdrawal permitting.",
+      "summary": "Florida’s large-load tariff and water permitting provisions took effect July 1. For covered applicants, § 373.262(3) sets five conditions for reclaimed water. The 100,000 gallons/day average allocation threshold in (4)(a) governs additional application materials. See the linked law for scope and exceptions.",
       "tags": [
         "regulation",
         "policy"

@@ -94,11 +94,18 @@
 .schematic-source a { color: #08519c; }
 @media (max-width: 900px) {
     .schematic .water-route-full { display: none; }
-    .water-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: .35rem;
-        align-items: center; border-left: 3px solid #3182bd; padding: .3rem .6rem;
-        font-size: .82rem; color: #08519c; }
-    .water-route-return, .water-route small { grid-column: 1 / -1; }
-    .water-route small { color: #4b5563; }
+    .schematic { margin: 0 0 .5rem; }
+    .water-route {
+        display: block;
+        border-radius: .65rem;
+        background: linear-gradient(110deg,#093763,#0b4d89);
+        color: white;
+        padding: .25rem .2rem .45rem;
+        text-align: center;
+    }
+    .water-route svg { min-width: 0; max-width: 420px; margin: auto; }
+    .water-route small { display: block; font-size: .78rem; color: #e4f3ff; }
+    .schematic-source { margin: 0; text-align: right; }
 }
 
 /* --- Base: tighten default Streamlit padding --- */
@@ -1640,4 +1647,133 @@ h4.solution-cat-header::before {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.1rem;
     }
+}
+
+/* The intake, cooling and filings guide. Numbered inspection points follow
+   the same pipe down the page. Native details keep the text usable offline. */
+.water-guide {
+    margin: .5rem 0 1rem;
+    border: 1px solid #b5cde5;
+    border-radius: .75rem;
+    background: white;
+    color: #172e46;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.water-guide summary {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    list-style: none;
+    padding: .7rem 1rem;
+    min-height: 48px;
+    color: #084783;
+    font-weight: 650;
+    cursor: pointer;
+    border-radius: .65rem;
+}
+.water-guide summary::-webkit-details-marker { display: none; }
+.water-guide summary::after {
+    content: "";
+    margin-left: auto;
+    width: .47rem;
+    height: .47rem;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.water-guide details[open] > summary::after { transform: rotate(225deg); }
+.water-guide details + details { border-top: 1px solid #d6e2ee; }
+.water-guide > details > summary {
+    background: linear-gradient(#adcce8,#adcce8) 1.87rem 0 / 2px 100% no-repeat;
+}
+.water-guide summary b {
+    border: 1px solid #8db6d9;
+    background: #f2f8fe;
+    border-radius: 50%;
+    text-align: center;
+    font: 650 .8rem/1.75rem system-ui,sans-serif;
+    width: 1.8rem;
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+.water-guide details[open] > summary, .water-guide summary:hover { background-color: #edf6ff; }
+.water-guide details[open] > summary b { background: #08519c; color: white; }
+.water-guide > details > div {
+    padding: .25rem 1rem .9rem;
+    font-size: .94rem;
+    max-width: 80ch;
+    margin: auto;
+}
+.water-guide p { margin: .55rem 0; }
+.water-guide dt { font-weight: 700; color: #084783; }
+.water-guide dd { margin: .1rem 0 .85rem; }
+.water-guide details details { padding-bottom: .35rem; }
+.water-guide details details summary { padding: .55rem .35rem; }
+.water-guide :focus-visible { outline: 3px solid #08519c; outline-offset: 2px; }
+.water-guide a { text-underline-offset: .15em; }
+#water-balance, .water-screen {
+    margin: .7rem auto;
+    padding: .8rem;
+    background: #f4f9ff;
+    border: 1px solid #c0d7ef;
+    border-radius: .6rem;
+    font-size: .88rem;
+}
+.wb-inputs {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .5rem;
+    margin: .4rem 0;
+}
+.wb-inputs label { display: flex; flex-direction: column; justify-content: end; font-weight: 600; }
+.wb-inputs input, .wb-inputs select, .wb-controls button {
+    display: block;
+    font: 1rem system-ui,sans-serif;
+    color: #132f4c;
+    background: white;
+    border: 1px solid #7899b7;
+    border-radius: .35rem;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    margin-top: .15rem;
+    padding: .25rem;
+}
+.wb-confirm { display: flex; align-items: flex-start; gap: .5rem; padding: .45rem 0; }
+.wb-confirm input { accent-color: #08519c; width: 1.2rem; height: 1.2rem; flex: none; }
+.water-guide output {
+    display: block;
+    border-left: 3px solid #3182bd;
+    padding: .45rem .65rem;
+    background: white;
+    font-variant-numeric: tabular-nums;
+}
+#wb-split { background: #08519c; margin-top: .3rem; border-radius: .25rem; overflow: hidden; }
+#wb-split span { display: block; height: .6rem; background: #86bde8; }
+#wb-split[hidden] + #wb-legend { display: none; }
+#wb-legend { display: flex; justify-content: space-between; font-size: .8rem; }
+#wb-legend span::before {
+    content: "";
+    display: inline-block;
+    background: #86bde8;
+    width: .65rem;
+    height: .65rem;
+    margin-right: .3rem;
+}
+#wb-legend span:last-child::before { background: #08519c; }
+.wb-controls { margin-top: .4rem; display: flex; gap: .5rem; }
+.wb-controls button { cursor: pointer; font-size: .9rem; font-weight: 600; color: #08519c; }
+#wb-example { background: #08519c; color: white; flex: 3; }
+#wb-reset { flex: 1; }
+@media (max-width: 480px) {
+    .water-guide > details > div { padding: .25rem .65rem .7rem; }
+    #water-balance, .water-screen { padding: .45rem; }
+    .wb-inputs { gap: .4rem; }
+
+}
+@media (max-width: 360px) {
+    .wb-inputs { grid-template-columns: minmax(0,1fr); }
+    .ov-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
