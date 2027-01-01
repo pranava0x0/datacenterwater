@@ -294,6 +294,14 @@ def disclosure_flow(page: Any) -> dict[str, Any]:
     assert "No matches" in directory.locator("output").inner_text()
     directory.locator("button").click()
     assert directory.locator(".dr-entry:visible").count() >= 15
+    for term in ("peak", "audit"):
+        page.click(f"#policy-{term} summary")
+        page.check(f"#policy-{term} input")
+    draft = page.input_value(".dr-composer textarea")
+    assert "independent verifier" in draft and "[gallons]" in draft and "https://" in draft
+    page.click(".dr-composer button:last-of-type")
+    assert page.is_disabled(".dr-composer button:first-of-type")
+    assert not page.input_value(".dr-composer textarea")
     page.click(".dr-ledger button:first-of-type")
     answer = page.locator(".dr-ledger output")
     assert "Residual of 0 million" in answer.inner_text()

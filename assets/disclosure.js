@@ -135,6 +135,44 @@
     update();
   }
 
+  const composer = find('.dr-composer');
+  const clauses = [...root.querySelectorAll('.dr-clause input')];
+  const draftText = composer.querySelector('textarea');
+  const message = composer.querySelector('output');
+  const [copyDraft, clearDraft] = composer.querySelectorAll('button');
+  function compose() {
+    const selected = clauses.filter(box => box.checked);
+    const lines = selected.map(box => {
+      const card = box.closest('.dr-clause');
+      return card.querySelector('summary').firstChild.textContent + '\n' +
+        card.querySelector('.dr-sample p').textContent + '\nPrecedent · ' + card.querySelector('a').href;
+    });
+    message.textContent = lines.length ? lines.length + ' of ' + clauses.length + ' included. Replace bracketed terms.' :
+      'Choose clauses above to assemble a draft.';
+    draftText.value = lines.length ? 'Proposed language for local review\n\n' + lines.join('\n\n') : '';
+    draftText.closest('label').hidden = copyDraft.disabled = clearDraft.disabled = !lines.length;
+  }
+  for (const box of clauses) {
+    box.closest('label').hidden = false;
+    box.addEventListener('change', compose);
+  }
+  clearDraft.addEventListener('click', () => {
+    for (const box of clauses) box.checked = false;
+    compose();
+  });
+  copyDraft.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      message.textContent = 'Draft copied.';
+    } catch {
+      draftText.focus();
+      draftText.select();
+      message.textContent = 'Text selected. Use your device’s copy command.';
+    }
+  });
+  composer.hidden = false;
+  compose();
+
   const ledger = find('.dr-ledger');
   const fields = [...ledger.querySelectorAll('input')];
   const [example, reset] = ledger.querySelectorAll('button');

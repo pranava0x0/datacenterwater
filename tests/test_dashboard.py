@@ -2021,3 +2021,15 @@ def test_utility_directory_has_scoped_verifiable_records():
     assert body.count('class="dr-entry"') == len(rows)
     assert "dr-filters" not in dash._utility_directory(rows, False)
     assert "&lt;script&gt;" in dash._utility_directory([dict(rows[0], name="<script>")], True)
+
+
+def test_policy_lab_distinguishes_proposals_from_sources():
+    import dashboard as dash
+    items = dash.load_water_disclosure()["policies"]
+    assert {r["id"] for r in items} == {"monthly", "audit", "forecast", "peak", "drought", "funding", "balance"}
+    assert all(r["precedent"] and r["challenge"] and "[" in r["clause"] for r in items)
+    body = dash._policy_lab(items, False)
+    assert body.count("Proposed language") == len(items)
+    assert "checkbox" not in body and "dr-composer" not in body
+    assert "dr-composer" in dash._policy_lab(items, True)
+    assert "1,755,000" in body and "35%" in body and "80%" in body

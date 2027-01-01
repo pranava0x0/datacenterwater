@@ -1414,5 +1414,91 @@
         }
       ]
     }
+  ],
+  "policies": [
+    {
+      "id": "monthly",
+      "title": "Publish monthly water use",
+      "question": "How quickly could residents spot an unusual summer?",
+      "precedent": "Pennsylvania Act 21 § 1813-B requires covered data centers to file annually starting July 1, 2027. Reports break out the prior year’s consumption and maximum-day demand by month, source and purpose.",
+      "challenge": "Monthly billing cycles rarely match calendar months. Require dates and a flag when a value is estimated.",
+      "clause": "Within [days] of each month’s end, the operator shall file gallons by campus, source and purpose, with dates, peak day, units and measurement method. The agency shall publish machine-readable rows and dated corrections, subject to applicable disclosure law.",
+      "source": {
+        "label": "Pennsylvania reporting statute",
+        "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0021..HTM"
+      }
+    },
+    {
+      "id": "audit",
+      "title": "Require independent meter checks",
+      "question": "Who can verify a disputed reading?",
+      "precedent": "A New Mexico industrial permit for Los Alamos, DP-1132 condition 22, requires annual field calibration and another check after repair or replacement. It specifies separate inlet and outlet tolerances. Independence is an additional proposal here.",
+      "challenge": "Specify who selects and pays the verifier. Document the measurement uncertainty before setting a discrepancy threshold.",
+      "clause": "The operator shall fund a qualified independent verifier selected by [authority]. Test each boundary meter annually and after repair or replacement. File before-and-after errors and the method used for missing intervals. Correct affected reports within [days].",
+      "source": {
+        "label": "DP-1132, pp. 29–30",
+        "url": "https://www.env.nm.gov/wp-content/uploads/sites/13/2022/06/2022-06-06-WQCC-22-21-Petition-FinalDP-1132-Attachment.pdf"
+      }
+    },
+    {
+      "id": "forecast",
+      "title": "Compare forecasts with actual demand",
+      "question": "Did the project use the capacity it requested?",
+      "precedent": "Utah County’s § 8.132 calls for projected demand and metered reporting for covered data centers. The operator must notify the county within seven days of reaching 80% of either applicable annual limit.",
+      "challenge": "A partial operating year can look like a large saving. Match the same project phase, source and time period.",
+      "clause": "Every six months the operator shall compare actual demand with approved forecasts for matching phases and periods. Explain deviations above [percent] and submit a corrective plan. Notify [authority] within seven days of reaching 80% of an annual limit.",
+      "source": {
+        "label": "Utah County adopted ordinance",
+        "url": "https://codev.utahcounty.gov/api/media/file/2026-09%20-%20Sec%208.132%20Data%20Center%20-%20Adopted%20Version.pdf#page=16"
+      }
+    },
+    {
+      "id": "peak",
+      "title": "Cap peak-day deliveries",
+      "question": "Can the utility serve other users on its busiest day?",
+      "precedent": "Chesterfield County’s zoning conditions cap public water at 1,755,000 gallons per day for Upper Magnolia Green and 850,000 for Watkins Centre. These are site-specific caps.",
+      "challenge": "Adding each meter’s highest day can overstate the campus peak. Sum readings for the same day before comparing.",
+      "clause": "The operator shall keep public water deliveries across all campus meters below [gallons] per local calendar day. The supplier shall review coincident daily totals and notify [authority] of exceedances within [hours]. Require a corrective plan before the next phase connects.",
+      "source": {
+        "label": "Chesterfield water use FAQ",
+        "url": "https://www.chesterfield.gov/5989/Data-Centers"
+      }
+    },
+    {
+      "id": "drought",
+      "title": "Set drought triggers",
+      "question": "When must the operator reduce use?",
+      "precedent": "Ogden’s water shortage plan calls for a mandatory 35% reduction for commercial and industrial users in the exceptional stage. This is a general shortage measure.",
+      "challenge": "Define a baseline before a drought and plan for loss of reclaimed supply. Review any emergency exceptions publicly where lawful.",
+      "clause": "On written notice of [stage], the operator shall reduce public water deliveries by [percent] from [baseline] within [hours]. The supplier shall verify daily readings until the stage ends. Document essential safety exceptions and their duration.",
+      "source": {
+        "label": "Ogden shortage plan, p. 14",
+        "url": "https://ogdencity.gov/DocumentCenter/View/476/Ogden-Water-Shortage-Plan-PDF?bidId="
+      }
+    },
+    {
+      "id": "funding",
+      "title": "Assign upgrade costs",
+      "question": "Who pays if a later phase never opens?",
+      "precedent": "Chesterfield County says Google must pay for design and construction of necessary on-site and off-site utility improvements at Upper Magnolia Green and Watkins Centre.",
+      "challenge": "Separate upgrades dedicated to the campus from shared improvements. Assign cancellation risk, maintenance and future expansion costs.",
+      "clause": "Before connecting each phase, the developer shall secure [amount] for project-related upgrades in an approved schedule. Specify the cost share for shared assets and responsibility for unused capacity if the project is delayed or cancelled.",
+      "source": {
+        "label": "Chesterfield infrastructure FAQ",
+        "url": "https://www.chesterfield.gov/5989/Data-Centers"
+      }
+    },
+    {
+      "id": "balance",
+      "title": "Publish a site water balance",
+      "question": "How much water returns to the system?",
+      "precedent": "Utah § 73-5-8.3 links preconstruction withdrawal estimates with later annual withdrawals for covered facilities. The proposed balance adds return flows and storage changes.",
+      "challenge": "Define the site boundary. Count delivered reclaimed water once and keep internal recirculation out of new supply.",
+      "clause": "For each [reporting period], the operator shall disclose water entering by source, discharge by destination, estimated consumption, net storage change and the unexplained difference. Document the method, uncertainty and any one-time fill. Mark unavailable figures as unknown.",
+      "source": {
+        "label": "Utah withdrawal requirements",
+        "url": "https://le.utah.gov/xcode/Title73/Chapter5/C73-5-S8.3_2026050620260506.pdf#page=3"
+      }
+    }
   ]
 }

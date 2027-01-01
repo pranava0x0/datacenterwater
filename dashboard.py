@@ -5194,7 +5194,7 @@ def _build_disclosure_html(*, selected=None) -> str:
 <div class="dr-intro"><span>50 states · Reviewed {html.escape(payload['reviewed'])}</span>
 <h2>Disclosure &amp; Data Rights</h2>
 <p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy ideas ↓</a></nav></div>
+<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy design lab ↓</a></nav></div>
 {controls}
 <p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <div class="dr-results">{''.join(_disclosure_card(r, instruments) for r in rows)}</div>
@@ -5204,6 +5204,7 @@ def _build_disclosure_html(*, selected=None) -> str:
 <p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
 {_utility_directory(payload["utilities"], not selected)}
 {_build_measurement_html(interactive=not selected)}
+{_policy_lab(payload["policies"], not selected)}
 </section>"""
 
 
@@ -5247,12 +5248,37 @@ def _build_measurement_html(*, interactive: bool) -> str:
 <p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
 <a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
 </section>
-<section id="dr-policy" class="dr-methods"><h3>Policy ideas for a local review</h3>
-<p>These are proposals. Check local authority and the enforceable instrument before adopting any condition.</p>
-<details><summary>1 · Publish a usable water balance</summary><p>Require a stable campus identifier, source type, monthly intake, discharge destination, consumption method, one-time fill and peak day. Publish machine-readable rows with units, data quality flags and dated corrections. Flag missing values separately from zero. Virginia’s supplier categories and Utah’s individual withdrawal figures illustrate different levels of detail.</p></details>
-<details><summary>2 · Make verification enforceable</summary><p>Assign a verifier and a deadline. Compare annual filings to utility meters and operating permits. Define acceptable differences using meter accuracy. Require an explanation, corrected filing and follow-up review when a difference persists. Maryland’s order provides a model for cross-checks and reassessment.</p></details>
-<details><summary>3 · Protect sensitive fields and document gaps</summary><p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
-<details><summary>4 · Set drought and cost conditions up front</summary><p>Define a peak cap, drought stages and who orders cutbacks. Model the loss of reuse supply and simultaneous demand from approved projects. Assign upgrade costs and stranded-capacity risk. Check actual performance after each restriction and publish exceptions.</p></details>
+"""
+
+
+def _policy_lab(items, interactive):
+    esc = html.escape
+    cards = []
+    for row in items:
+        include = ""
+        if interactive:
+            include = f'<label hidden><input type="checkbox" value="{esc(row["id"])}"> Add to draft</label>'
+        cards.append(f"""
+<details class="dr-entry dr-clause" id="policy-{esc(row['id'])}">
+<summary>{esc(row['title'])}<span>{esc(row['question'])}</span></summary>
+<h4>Precedent</h4><p>{esc(row['precedent'])}</p>
+<div class="dr-links">{_disclosure_link(row["source"]["url"], row["source"]["label"])}</div>
+<h4>Implementation challenge</h4><p>{esc(row['challenge'])}</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>{esc(row['clause'])}</p>{include}</div>
+</details>""")
+    composer = """
+<div class="dr-composer dr-sample" hidden>
+<output aria-live="polite">Choose clauses above to assemble a draft.</output>
+<label hidden>Sample language<textarea readonly rows="9"></textarea></label>
+<button type="button" disabled>Copy draft</button> <button type="button" disabled>Clear choices</button>
+</div>""" if interactive else ""
+    return f"""
+<section id="dr-policy" class="dr-methods"><strong class="dr-state">Local policy design</strong>
+<h3>Policy design lab</h3>
+<p>Open a question to compare a documented precedent with a proposed clause. Check local authority, scope and enforcement options before adapting any language.</p>
+{''.join(cards)}{composer}
+<details><summary>Protect sensitive fields and document gaps</summary>
+<p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
 </section>"""
 
 

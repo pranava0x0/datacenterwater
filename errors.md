@@ -186,3 +186,7 @@ Format:
 - **Error:** `OSError: [Errno 7] Argument list too long: 'node'`.
 - **Root cause:** test bug. The harnesses passed the whole project-data payload (~380 KB) as one argv string; Linux caps a single argument at 128 KB (`MAX_ARG_STRLEN`), macOS does not, so it passed locally.
 - **Fix:** the payload is written to a temp file and the harness reads it with `fs.readFileSync`, as the DOM test already did. Test fix only.
+
+## 2027-01-01 · Policy lab template validation
+
+The disclosure renderer test caught a content bug in the water balance example. The reporting period was implicit even though the draft builder asks readers to fill in local terms. The template now marks the period as a choice. The policy lab regression test checks each clause for a local field.

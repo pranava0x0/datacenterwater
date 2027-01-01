@@ -1966,3 +1966,8 @@ h4.solution-cat-header::before {
   .dr-results:not(.dr-pair) dl { display:grid; grid-template-columns:190px 1fr; }
   .dr-results:not(.dr-pair) dt,.dr-results:not(.dr-pair) dd { margin:0; padding:10px 8px 10px 0; }
 }
+.dr-sample { margin:12px 0; padding:12px; border-left:3px solid #16888b; background:#e7f6f5; color:#104e57; }
+.dr-clause label { display:flex; gap:10px; align-items:center; min-height:46px; cursor:pointer; }
+.dr-clause input { width:22px; height:22px; min-height:0; accent-color:#08519c; }
+.dr-clause:has(input:checked) summary::after { content:"Included in draft"; color:#176572; font-size:14px; }
+.dr-composer button:disabled { background:#e1e9ee; color:#425d6e; cursor:default; }

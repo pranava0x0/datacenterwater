@@ -20,7 +20,7 @@
 <div class="dr-intro"><span>50 states · Reviewed 2027-01-01</span>
 <h2>Disclosure &amp; Data Rights</h2>
 <p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy ideas ↓</a></nav></div>
+<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy design lab ↓</a></nav></div>
 
 <div class="dr-controls" hidden>
 <div class="dr-pickers">
@@ -1123,12 +1123,68 @@
 <p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
 <a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
 </section>
-<section id="dr-policy" class="dr-methods"><h3>Policy ideas for a local review</h3>
-<p>These are proposals. Check local authority and the enforceable instrument before adopting any condition.</p>
-<details><summary>1 · Publish a usable water balance</summary><p>Require a stable campus identifier, source type, monthly intake, discharge destination, consumption method, one-time fill and peak day. Publish machine-readable rows with units, data quality flags and dated corrections. Flag missing values separately from zero. Virginia’s supplier categories and Utah’s individual withdrawal figures illustrate different levels of detail.</p></details>
-<details><summary>2 · Make verification enforceable</summary><p>Assign a verifier and a deadline. Compare annual filings to utility meters and operating permits. Define acceptable differences using meter accuracy. Require an explanation, corrected filing and follow-up review when a difference persists. Maryland’s order provides a model for cross-checks and reassessment.</p></details>
-<details><summary>3 · Protect sensitive fields and document gaps</summary><p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
-<details><summary>4 · Set drought and cost conditions up front</summary><p>Define a peak cap, drought stages and who orders cutbacks. Model the loss of reuse supply and simultaneous demand from approved projects. Assign upgrade costs and stranded-capacity risk. Check actual performance after each restriction and publish exceptions.</p></details>
+
+
+<section id="dr-policy" class="dr-methods"><strong class="dr-state">Local policy design</strong>
+<h3>Policy design lab</h3>
+<p>Open a question to compare a documented precedent with a proposed clause. Check local authority, scope and enforcement options before adapting any language.</p>
+
+<details class="dr-entry dr-clause" id="policy-monthly">
+<summary>Publish monthly water use<span>How quickly could residents spot an unusual summer?</span></summary>
+<h4>Precedent</h4><p>Pennsylvania Act 21 § 1813-B requires covered data centers to file annually starting July 1, 2027. Reports break out the prior year’s consumption and maximum-day demand by month, source and purpose.</p>
+<div class="dr-links"><a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0021..HTM">Pennsylvania reporting statute ↗</a></div>
+<h4>Implementation challenge</h4><p>Monthly billing cycles rarely match calendar months. Require dates and a flag when a value is estimated.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>Within [days] of each month’s end, the operator shall file gallons by campus, source and purpose, with dates, peak day, units and measurement method. The agency shall publish machine-readable rows and dated corrections, subject to applicable disclosure law.</p><label hidden><input type="checkbox" value="monthly"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-audit">
+<summary>Require independent meter checks<span>Who can verify a disputed reading?</span></summary>
+<h4>Precedent</h4><p>A New Mexico industrial permit for Los Alamos, DP-1132 condition 22, requires annual field calibration and another check after repair or replacement. It specifies separate inlet and outlet tolerances. Independence is an additional proposal here.</p>
+<div class="dr-links"><a href="https://www.env.nm.gov/wp-content/uploads/sites/13/2022/06/2022-06-06-WQCC-22-21-Petition-FinalDP-1132-Attachment.pdf">DP-1132, pp. 29–30 ↗</a></div>
+<h4>Implementation challenge</h4><p>Specify who selects and pays the verifier. Document the measurement uncertainty before setting a discrepancy threshold.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall fund a qualified independent verifier selected by [authority]. Test each boundary meter annually and after repair or replacement. File before-and-after errors and the method used for missing intervals. Correct affected reports within [days].</p><label hidden><input type="checkbox" value="audit"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-forecast">
+<summary>Compare forecasts with actual demand<span>Did the project use the capacity it requested?</span></summary>
+<h4>Precedent</h4><p>Utah County’s § 8.132 calls for projected demand and metered reporting for covered data centers. The operator must notify the county within seven days of reaching 80% of either applicable annual limit.</p>
+<div class="dr-links"><a href="https://codev.utahcounty.gov/api/media/file/2026-09%20-%20Sec%208.132%20Data%20Center%20-%20Adopted%20Version.pdf#page=16">Utah County adopted ordinance ↗</a></div>
+<h4>Implementation challenge</h4><p>A partial operating year can look like a large saving. Match the same project phase, source and time period.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>Every six months the operator shall compare actual demand with approved forecasts for matching phases and periods. Explain deviations above [percent] and submit a corrective plan. Notify [authority] within seven days of reaching 80% of an annual limit.</p><label hidden><input type="checkbox" value="forecast"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-peak">
+<summary>Cap peak-day deliveries<span>Can the utility serve other users on its busiest day?</span></summary>
+<h4>Precedent</h4><p>Chesterfield County’s zoning conditions cap public water at 1,755,000 gallons per day for Upper Magnolia Green and 850,000 for Watkins Centre. These are site-specific caps.</p>
+<div class="dr-links"><a href="https://www.chesterfield.gov/5989/Data-Centers">Chesterfield water use FAQ ↗</a></div>
+<h4>Implementation challenge</h4><p>Adding each meter’s highest day can overstate the campus peak. Sum readings for the same day before comparing.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall keep public water deliveries across all campus meters below [gallons] per local calendar day. The supplier shall review coincident daily totals and notify [authority] of exceedances within [hours]. Require a corrective plan before the next phase connects.</p><label hidden><input type="checkbox" value="peak"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-drought">
+<summary>Set drought triggers<span>When must the operator reduce use?</span></summary>
+<h4>Precedent</h4><p>Ogden’s water shortage plan calls for a mandatory 35% reduction for commercial and industrial users in the exceptional stage. This is a general shortage measure.</p>
+<div class="dr-links"><a href="https://ogdencity.gov/DocumentCenter/View/476/Ogden-Water-Shortage-Plan-PDF?bidId=">Ogden shortage plan, p. 14 ↗</a></div>
+<h4>Implementation challenge</h4><p>Define a baseline before a drought and plan for loss of reclaimed supply. Review any emergency exceptions publicly where lawful.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>On written notice of [stage], the operator shall reduce public water deliveries by [percent] from [baseline] within [hours]. The supplier shall verify daily readings until the stage ends. Document essential safety exceptions and their duration.</p><label hidden><input type="checkbox" value="drought"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-funding">
+<summary>Assign upgrade costs<span>Who pays if a later phase never opens?</span></summary>
+<h4>Precedent</h4><p>Chesterfield County says Google must pay for design and construction of necessary on-site and off-site utility improvements at Upper Magnolia Green and Watkins Centre.</p>
+<div class="dr-links"><a href="https://www.chesterfield.gov/5989/Data-Centers">Chesterfield infrastructure FAQ ↗</a></div>
+<h4>Implementation challenge</h4><p>Separate upgrades dedicated to the campus from shared improvements. Assign cancellation risk, maintenance and future expansion costs.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>Before connecting each phase, the developer shall secure [amount] for project-related upgrades in an approved schedule. Specify the cost share for shared assets and responsibility for unused capacity if the project is delayed or cancelled.</p><label hidden><input type="checkbox" value="funding"> Add to draft</label></div>
+</details>
+<details class="dr-entry dr-clause" id="policy-balance">
+<summary>Publish a site water balance<span>How much water returns to the system?</span></summary>
+<h4>Precedent</h4><p>Utah § 73-5-8.3 links preconstruction withdrawal estimates with later annual withdrawals for covered facilities. The proposed balance adds return flows and storage changes.</p>
+<div class="dr-links"><a href="https://le.utah.gov/xcode/Title73/Chapter5/C73-5-S8.3_2026050620260506.pdf#page=3">Utah withdrawal requirements ↗</a></div>
+<h4>Implementation challenge</h4><p>Define the site boundary. Count delivered reclaimed water once and keep internal recirculation out of new supply.</p>
+<div class="dr-sample"><strong>Proposed language</strong><p>For each [reporting period], the operator shall disclose water entering by source, discharge by destination, estimated consumption, net storage change and the unexplained difference. Document the method, uncertainty and any one-time fill. Mark unavailable figures as unknown.</p><label hidden><input type="checkbox" value="balance"> Add to draft</label></div>
+</details>
+<div class="dr-composer dr-sample" hidden>
+<output aria-live="polite">Choose clauses above to assemble a draft.</output>
+<label hidden>Sample language<textarea readonly rows="9"></textarea></label>
+<button type="button" disabled>Copy draft</button> <button type="button" disabled>Clear choices</button>
+</div>
+<details><summary>Protect sensitive fields and document gaps</summary>
+<p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
 </section>
 </section><p class="src-note"><a href="water-disclosure.json" download>Download 50 state profiles (JSON)</a></p><script>(() => {
   const root = document.getElementById('rights');
@@ -1266,6 +1322,44 @@
     controls.hidden = false;
     update();
   }
+
+  const composer = find('.dr-composer');
+  const clauses = [...root.querySelectorAll('.dr-clause input')];
+  const draftText = composer.querySelector('textarea');
+  const message = composer.querySelector('output');
+  const [copyDraft, clearDraft] = composer.querySelectorAll('button');
+  function compose() {
+    const selected = clauses.filter(box => box.checked);
+    const lines = selected.map(box => {
+      const card = box.closest('.dr-clause');
+      return card.querySelector('summary').firstChild.textContent + '\n' +
+        card.querySelector('.dr-sample p').textContent + '\nPrecedent · ' + card.querySelector('a').href;
+    });
+    message.textContent = lines.length ? lines.length + ' of ' + clauses.length + ' included. Replace bracketed terms.' :
+      'Choose clauses above to assemble a draft.';
+    draftText.value = lines.length ? 'Proposed language for local review\n\n' + lines.join('\n\n') : '';
+    draftText.closest('label').hidden = copyDraft.disabled = clearDraft.disabled = !lines.length;
+  }
+  for (const box of clauses) {
+    box.closest('label').hidden = false;
+    box.addEventListener('change', compose);
+  }
+  clearDraft.addEventListener('click', () => {
+    for (const box of clauses) box.checked = false;
+    compose();
+  });
+  copyDraft.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      message.textContent = 'Draft copied.';
+    } catch {
+      draftText.focus();
+      draftText.select();
+      message.textContent = 'Text selected. Use your device’s copy command.';
+    }
+  });
+  composer.hidden = false;
+  compose();
 
   const ledger = find('.dr-ledger');
   const fields = [...ledger.querySelectorAll('input')];

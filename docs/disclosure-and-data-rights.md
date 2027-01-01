@@ -45,3 +45,7 @@ For updates, verify the underlying document, dates, meter boundary and public ac
 ## Utility directory
 
 The `utilities` collection in the disclosure download separates published practice, a suggested verification step and public access. Each entry identifies a service area, customer class or project, searchable topics and supporting links. Check the applicable customer agreement and dates before testing a limit. A residential chart can illustrate a measurement problem without establishing commercial service terms. Counts reflect reviewed examples and are unsuitable for national prevalence estimates.
+
+## Policy design lab
+
+The `policies` collection pairs each precedent and its scope with a practical challenge and original proposed language. The clause selector assembles examples locally and retains the proposal label and source links when copied. Bracketed terms need local decisions. Review jurisdiction, customer classes, measurement boundaries, confidentiality and enforcement authority before use.
