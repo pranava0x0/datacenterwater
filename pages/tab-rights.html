@@ -17,11 +17,13 @@
   — this is one section of the tracker, on a page of its own.</p>
   <div class="tabpanel" id="panel-rights" role="tabpanel">
 <section class="dr" id="rights">
+<nav class="dr-nav" aria-label="Disclosure and data rights">
+<a href="#dr-states">States</a><a href="#dr-utilities">Utilities</a><a href="#dr-policy">Policy</a><a href="#dr-records">Records</a><a href="#dr-methods">Verify</a>
+</nav>
+<div id="dr-states">
 <div class="dr-intro"><span>50 states · Reviewed 2027-01-01</span>
 <h2>Disclosure &amp; Data Rights</h2>
-<p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-policy">Policy design lab ↓</a>
-<a href="#dr-records">Records investigations ↓</a> <a href="#dr-methods">Verify a claim ↓</a></nav></div>
+<p>Find reporting rules, see what’s public and draft a request.</p></div>
 
 <div class="dr-controls" hidden>
 <div class="dr-pickers">
@@ -41,7 +43,6 @@
 <p id="dr-count" role="status"></p><div class="dr-map" aria-label="Select a state"></div>
 <button type="button" id="dr-reset">Clear filters</button></details>
 </div>
-<p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <div class="dr-results">
 <article class="dr-card" id="rights-AL" data-route="Withdrawal" data-access="Request">
 <header><span>Withdrawal</span><h3>Alabama</h3></header>
@@ -979,22 +980,22 @@
 </section>
 </article></div>
 <details class="dr-scope"><summary>How to read this review</summary>
+<p>For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <p>We checked the linked statutes, orders, agency instructions, forms and public tools. A general withdrawal rule can reach a self-supplied campus. A permit check means coverage or filing frequency needs a local record. We have not ruled out other state, basin or local duties.</p>
 <p>Volume data can belong to a supplier. A publication rule describes a duty and may precede the first filing. A lookup, summary or request route does not guarantee release. Restrictions apply to the named step. Recheck dates, eligibility and exemptions with the custodian. This guide is for research.</p>
-<p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
+<p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details></div>
 
 <section id="dr-utilities" class="dr-methods dr-directory">
-<strong class="dr-state">15 utilities</strong>
-<h3>Utility reporting and verification</h3>
-<p>Find out how a utility measures use, assigns costs or checks a spike. Check the customer class before applying a billing example to a data center.</p>
+<h3>Utility directory</h3>
+<p>Check how utilities measure use, set limits and pay for upgrades.</p>
 
 <div class="dr-filters" hidden>
 <div class="dr-pickers">
-<label>Search utilities<input type="search" placeholder="Place, operator or keyword"></label>
-<label>Practice<select><option value="">Show all</option>
+<label>Search utilities<input type="search" enterkeyhint="search" placeholder="Keyword"></label>
+<label>Practice<select><option value="">All</option>
 <option>Capacity &amp; costs</option><option>High use</option><option>Leaks &amp; alerts</option><option>Metering</option><option>Public access</option><option>Verification</option></select></label>
 </div>
-<div><output aria-live="polite"></output><button type="button">Reset filters</button></div>
+<div><output aria-live="polite"></output><button type="button">Reset</button></div>
 </div>
 <details class="dr-entry" id="utility-albuquerque" data-topics="Metering|Leaks &amp; alerts">
 <summary>Albuquerque Bernalillo County Water Utility Authority · NM<span>Analog meter checks</span></summary>
@@ -1087,80 +1088,95 @@
 <h4>Public access</h4><p>The table combines campuses and is already public. It gives no site-level peak or separate evaporation figure.</p>
 <div class="dr-links"><a href="https://www.wdmww.com/data-centers-your-water.aspx">Annual customer and system totals ↗</a><a href="#rights-IA">Iowa reporting guide ↑</a></div></details></section>
 
-<section id="dr-policy" class="dr-methods"><strong class="dr-state">Local policy design</strong>
+<section id="dr-policy" class="dr-methods">
 <h3>Policy design lab</h3>
-<p>Open a question to compare a documented precedent with a proposed clause. Check local authority, scope and enforcement options before adapting any language.</p>
+<p>Open a topic for the precedent and sample clause. Tick a box to include it in your draft.</p>
 
+<div class="dr-composer dr-sample" hidden>
+<div><button type="button" aria-expanded="false" aria-controls="dr-preview" disabled>Draft (0)</button>
+<button type="button" disabled>Copy draft</button><button type="button" disabled>Clear</button></div>
+<output role="status"></output>
+<label id="dr-preview" hidden>Proposed language<textarea readonly rows="7"></textarea></label>
+</div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="monthly" aria-label="Include in draft · Publish monthly water use"></label>
 <details class="dr-entry dr-clause" id="policy-monthly">
-<summary>Publish monthly water use<span>How quickly could residents spot an unusual summer?</span></summary>
+<summary>Publish monthly water use</summary>
+<p><strong>How quickly could residents spot an unusual summer?</strong></p>
 <h4>Precedent</h4><p>Pennsylvania Act 21 § 1813-B requires covered data centers to file annually starting July 1, 2027. Reports break out the prior year’s consumption and maximum-day demand by month, source and purpose.</p>
 <div class="dr-links"><a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0021..HTM">Pennsylvania reporting statute ↗</a></div>
 <h4>Implementation challenge</h4><p>Monthly billing cycles rarely match calendar months. Require dates and a flag when a value is estimated.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>Within [days] of each month’s end, the operator shall file gallons by campus, source and purpose, with dates, peak day, units and measurement method. The agency shall publish machine-readable rows and dated corrections, subject to applicable disclosure law.</p><label hidden><input type="checkbox" value="monthly"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>Within [days] of each month’s end, the operator shall file gallons by campus, source and purpose, with dates, peak day, units and measurement method. The agency shall publish machine-readable rows and dated corrections, subject to applicable disclosure law.</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="audit" aria-label="Include in draft · Require independent meter checks"></label>
 <details class="dr-entry dr-clause" id="policy-audit">
-<summary>Require independent meter checks<span>Who can verify a disputed reading?</span></summary>
+<summary>Require independent meter checks</summary>
+<p><strong>Who can verify a disputed reading?</strong></p>
 <h4>Precedent</h4><p>A New Mexico industrial permit for Los Alamos, DP-1132 condition 22, requires annual field calibration and another check after repair or replacement. It specifies separate inlet and outlet tolerances. Independence is an additional proposal here.</p>
 <div class="dr-links"><a href="https://www.env.nm.gov/wp-content/uploads/sites/13/2022/06/2022-06-06-WQCC-22-21-Petition-FinalDP-1132-Attachment.pdf">DP-1132, pp. 29–30 ↗</a></div>
 <h4>Implementation challenge</h4><p>Specify who selects and pays the verifier. Document the measurement uncertainty before setting a discrepancy threshold.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall fund a qualified independent verifier selected by [authority]. Test each boundary meter annually and after repair or replacement. File before-and-after errors and the method used for missing intervals. Correct affected reports within [days].</p><label hidden><input type="checkbox" value="audit"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall fund a qualified independent verifier selected by [authority]. Test each boundary meter annually and after repair or replacement. File before-and-after errors and the method used for missing intervals. Correct affected reports within [days].</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="forecast" aria-label="Include in draft · Compare forecasts with actual demand"></label>
 <details class="dr-entry dr-clause" id="policy-forecast">
-<summary>Compare forecasts with actual demand<span>Did the project use the capacity it requested?</span></summary>
+<summary>Compare forecasts with actual demand</summary>
+<p><strong>Did the project use the capacity it requested?</strong></p>
 <h4>Precedent</h4><p>Utah County’s § 8.132 calls for projected demand and metered reporting for covered data centers. The operator must notify the county within seven days of reaching 80% of either applicable annual limit.</p>
 <div class="dr-links"><a href="https://codev.utahcounty.gov/api/media/file/2026-09%20-%20Sec%208.132%20Data%20Center%20-%20Adopted%20Version.pdf#page=16">Utah County adopted ordinance ↗</a></div>
 <h4>Implementation challenge</h4><p>A partial operating year can look like a large saving. Match the same project phase, source and time period.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>Every six months the operator shall compare actual demand with approved forecasts for matching phases and periods. Explain deviations above [percent] and submit a corrective plan. Notify [authority] within seven days of reaching 80% of an annual limit.</p><label hidden><input type="checkbox" value="forecast"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>Every six months the operator shall compare actual demand with approved forecasts for matching phases and periods. Explain deviations above [percent] and submit a corrective plan. Notify [authority] within seven days of reaching 80% of an annual limit.</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="peak" aria-label="Include in draft · Cap peak-day deliveries"></label>
 <details class="dr-entry dr-clause" id="policy-peak">
-<summary>Cap peak-day deliveries<span>Can the utility serve other users on its busiest day?</span></summary>
+<summary>Cap peak-day deliveries</summary>
+<p><strong>Can the utility serve other users on its busiest day?</strong></p>
 <h4>Precedent</h4><p>Chesterfield County’s zoning conditions cap public water at 1,755,000 gallons per day for Upper Magnolia Green and 850,000 for Watkins Centre. These are site-specific caps.</p>
 <div class="dr-links"><a href="https://www.chesterfield.gov/5989/Data-Centers">Chesterfield water use FAQ ↗</a></div>
 <h4>Implementation challenge</h4><p>Adding each meter’s highest day can overstate the campus peak. Sum readings for the same day before comparing.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall keep public water deliveries across all campus meters below [gallons] per local calendar day. The supplier shall review coincident daily totals and notify [authority] of exceedances within [hours]. Require a corrective plan before the next phase connects.</p><label hidden><input type="checkbox" value="peak"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>The operator shall keep public water deliveries across all campus meters below [gallons] per local calendar day. The supplier shall review coincident daily totals and notify [authority] of exceedances within [hours]. Require a corrective plan before the next phase connects.</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="drought" aria-label="Include in draft · Set drought triggers"></label>
 <details class="dr-entry dr-clause" id="policy-drought">
-<summary>Set drought triggers<span>When must the operator reduce use?</span></summary>
+<summary>Set drought triggers</summary>
+<p><strong>When must the operator reduce use?</strong></p>
 <h4>Precedent</h4><p>Ogden’s water shortage plan calls for a mandatory 35% reduction for commercial and industrial users in the exceptional stage. This is a general shortage measure.</p>
 <div class="dr-links"><a href="https://ogdencity.gov/DocumentCenter/View/476/Ogden-Water-Shortage-Plan-PDF?bidId=">Ogden shortage plan, p. 14 ↗</a></div>
 <h4>Implementation challenge</h4><p>Define a baseline before a drought and plan for loss of reclaimed supply. Review any emergency exceptions publicly where lawful.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>On written notice of [stage], the operator shall reduce public water deliveries by [percent] from [baseline] within [hours]. The supplier shall verify daily readings until the stage ends. Document essential safety exceptions and their duration.</p><label hidden><input type="checkbox" value="drought"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>On written notice of [stage], the operator shall reduce public water deliveries by [percent] from [baseline] within [hours]. The supplier shall verify daily readings until the stage ends. Document essential safety exceptions and their duration.</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="funding" aria-label="Include in draft · Assign upgrade costs"></label>
 <details class="dr-entry dr-clause" id="policy-funding">
-<summary>Assign upgrade costs<span>Who pays if a later phase never opens?</span></summary>
+<summary>Assign upgrade costs</summary>
+<p><strong>Who pays if a later phase never opens?</strong></p>
 <h4>Precedent</h4><p>Chesterfield County says Google must pay for design and construction of necessary on-site and off-site utility improvements at Upper Magnolia Green and Watkins Centre.</p>
 <div class="dr-links"><a href="https://www.chesterfield.gov/5989/Data-Centers">Chesterfield infrastructure FAQ ↗</a></div>
 <h4>Implementation challenge</h4><p>Separate upgrades dedicated to the campus from shared improvements. Assign cancellation risk, maintenance and future expansion costs.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>Before connecting each phase, the developer shall secure [amount] for project-related upgrades in an approved schedule. Specify the cost share for shared assets and responsibility for unused capacity if the project is delayed or cancelled.</p><label hidden><input type="checkbox" value="funding"> Add to draft</label></div>
-</details>
+<div class="dr-sample"><strong>Proposed language</strong><p>Before connecting each phase, the developer shall secure [amount] for project-related upgrades in an approved schedule. Specify the cost share for shared assets and responsibility for unused capacity if the project is delayed or cancelled.</p></div>
+</details></div>
+<div class="dr-choice"><label hidden><input type="checkbox" value="balance" aria-label="Include in draft · Publish a site water balance"></label>
 <details class="dr-entry dr-clause" id="policy-balance">
-<summary>Publish a site water balance<span>How much water returns to the system?</span></summary>
+<summary>Publish a site water balance</summary>
+<p><strong>How much water returns to the system?</strong></p>
 <h4>Precedent</h4><p>Utah § 73-5-8.3 links preconstruction withdrawal estimates with later annual withdrawals for covered facilities. The proposed balance adds return flows and storage changes.</p>
 <div class="dr-links"><a href="https://le.utah.gov/xcode/Title73/Chapter5/C73-5-S8.3_2026050620260506.pdf#page=3">Utah withdrawal requirements ↗</a></div>
 <h4>Implementation challenge</h4><p>Define the site boundary. Count delivered reclaimed water once and keep internal recirculation out of new supply.</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>For each [reporting period], the operator shall disclose water entering by source, discharge by destination, estimated consumption, net storage change and the unexplained difference. Document the method, uncertainty and any one-time fill. Mark unavailable figures as unknown.</p><label hidden><input type="checkbox" value="balance"> Add to draft</label></div>
-</details>
-<div class="dr-composer dr-sample" hidden>
-<output aria-live="polite">Choose clauses above to assemble a draft.</output>
-<label hidden>Sample language<textarea readonly rows="9"></textarea></label>
-<button type="button" disabled>Copy draft</button> <button type="button" disabled>Clear choices</button>
-</div>
+<div class="dr-sample"><strong>Proposed language</strong><p>For each [reporting period], the operator shall disclose water entering by source, discharge by destination, estimated consumption, net storage change and the unexplained difference. Document the method, uncertainty and any one-time fill. Mark unavailable figures as unknown.</p></div>
+</details></div>
+<p class="dr-note">Review local authority, scope and enforcement options before adapting these proposals.</p>
 <details><summary>Protect sensitive fields and document gaps</summary>
 <p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
 </section>
 
 <section class="dr-methods dr-directory" id="dr-records">
-<strong class="dr-state">4 documented requests</strong>
-<h3>Public records investigations</h3>
-<p>Compare requests for actual use, projected demand and contract terms. These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p>
+<h3>Public records tracker</h3>
+<p>See what people asked for, what was released and what stayed private.</p>
 
 <div class="dr-filters" hidden>
 <div class="dr-pickers">
-<label>Search requests<input type="search" placeholder="Place, operator or keyword"></label>
-<label>Outcome<select><option value="">Show all</option>
+<label>Search requests<input type="search" enterkeyhint="search" placeholder="Keyword"></label>
+<label>Outcome<select><option value="">All</option>
 <option>Redactions upheld</option><option>Released</option><option>Settlement</option></select></label>
 </div>
-<div><output aria-live="polite"></output><button type="button">Reset filters</button></div>
+<div><output aria-live="polite"></output><button type="button">Reset</button></div>
 </div>
 <details class="dr-entry" id="records-racine" data-topics="Released">
 <summary>Mount Pleasant, WI · Forecast
@@ -1201,7 +1217,8 @@
 <h4>Review and appeal</h4><p>The dispute ended in a settlement after the city challenged the district attorney’s order.</p>
 <h4>Record production fee · Unknown</h4><p>The settlement provides $53,173 for the requester’s attorney fees and litigation costs.</p>
 <h4>What remains open</h4><p>Annual totals leave individual daily peaks unknown. The agreement does not cover the broader industrial series.</p>
-<div class="dr-links"><a href="https://cms5.revize.com/revize/wascocounty/Oct%2015%20Order.pdf#page=5">County disclosure order ↗</a><a href="https://www.rcfp.org/wp-content/uploads/2022/12/City-of-The-Dalles-v.-Advance-Local-Media-Settlement-and-dismissal.pdf#page=3">Settlement, §§ 1–3 ↗</a><a href="https://www.govtech.com/analytics/the-dalles-ore-settles-lawsuit-over-google-data-centers">Requester’s release report ↗</a><a href="#rights-OR">Oregon reporting guide ↑</a></div></details></section>
+<div class="dr-links"><a href="https://cms5.revize.com/revize/wascocounty/Oct%2015%20Order.pdf#page=5">County disclosure order ↗</a><a href="https://www.rcfp.org/wp-content/uploads/2022/12/City-of-The-Dalles-v.-Advance-Local-Media-Settlement-and-dismissal.pdf#page=3">Settlement, §§ 1–3 ↗</a><a href="https://www.govtech.com/analytics/the-dalles-ore-settles-lawsuit-over-google-data-centers">Requester’s release report ↗</a><a href="#rights-OR">Oregon reporting guide ↑</a></div></details>
+<p class="dr-note">These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p></section>
 
 <section id="dr-methods" class="dr-methods">
 <h3>How to verify a water claim</h3>
@@ -1244,6 +1261,33 @@
 </section><p class="src-note"><a href="water-disclosure.json" download>Download state profiles, utilities, policies and records cases (JSON)</a></p><script>(() => {
   const root = document.getElementById('rights');
   const find = selector => root.querySelector(selector);
+  const links = [...find('.dr-nav').querySelectorAll('a')];
+  const views = links.map(link => find(link.hash));
+  if (!document.querySelector('.tabs-bar')) root.style.setProperty('--navh', '0px');
+  function showView(target) {
+    const view = views.find(section => section.contains(target)) || views[0];
+    for (const [i, section] of views.entries()) {
+      section.hidden = section !== view;
+      if (section === view) links[i].setAttribute('aria-current', 'location');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+  root.addEventListener('revealview', event => showView(event.target));
+  for (const view of views) view.tabIndex = -1;
+  // A tap near the bottom can otherwise reveal the entire answer below the fold.
+  // Leave programmatic openings alone, especially while someone is typing.
+  root.addEventListener('click', event => {
+    const summary = event.target.closest('.dr-entry > summary');
+    if (!summary || summary.parentElement.open) return;
+    requestAnimationFrame(() => {
+      const entry = summary.parentElement;
+      if (!entry.open || !entry.getClientRects().length) return;
+      const rect = entry.getBoundingClientRect();
+      const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0;
+      if (rect.top < margin || rect.bottom > window.innerHeight)
+        entry.scrollIntoView({block:'start', behavior:'instant'});
+    });
+  });
   const cards = [...root.querySelectorAll('.dr-card')];
   const first = find('#dr-first'), second = find('#dr-second');
   const access = find('#dr-access'), route = find('#dr-route');
@@ -1355,6 +1399,7 @@
       entry, topics: entry.dataset.topics.split('|'),
       text: (entry.textContent + ' ' + entry.dataset.topics).toLowerCase()
     }));
+    let automatic;
     function update() {
       const words = query.value.trim().toLowerCase().split(/\s+/);
       let count = 0;
@@ -1363,15 +1408,36 @@
           !words.every(word => text.includes(word));
         if (!entry.hidden) count++;
       }
-      controls.querySelector('output').textContent = count ?
-        count + ' of ' + entries.length + ' shown' : 'No matches. Try another search.';
+      const only = count === 1 && entries.find(entry => !entry.hidden);
+      if (automatic && automatic !== only) automatic.open = false;
+      if (only && !only.open) {
+        only.open = true;
+        automatic = only;
+      }
+      const result = count ? count + ' of ' + entries.length + ' shown' : 'No matches';
+      controls.querySelector('output').textContent = result + (topic.value ? ' · ' + topic.value : '');
+      controls.querySelector('button').hidden = !query.value && !topic.value;
     }
     function reset() {
       query.value = topic.value = '';
       update();
     }
-    controls.querySelector('button').addEventListener('click', reset);
+    controls.querySelector('button').addEventListener('click', () => {
+      reset();
+      directory.focus({preventScroll:true});
+    });
     query.addEventListener('input', update);
+    query.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        query.blur();
+        const entry = entries.find(item => !item.hidden);
+        if (entry) {
+          entry.querySelector('summary').focus({preventScroll:true});
+          entry.scrollIntoView({block:'start'});
+        }
+      }
+    });
     topic.addEventListener('change', update);
     directory.addEventListener('revealentry', reset);
     controls.hidden = false;
@@ -1379,21 +1445,29 @@
   }
 
   const composer = find('.dr-composer');
-  const clauses = [...root.querySelectorAll('.dr-clause input')];
+  const clauses = [...root.querySelectorAll('.dr-choice input')];
   const draftText = composer.querySelector('textarea');
   const message = composer.querySelector('output');
-  const [copyDraft, clearDraft] = composer.querySelectorAll('button');
+  const [preview, copyDraft, clearDraft] = composer.querySelectorAll('button');
+  const previewLabel = draftText.closest('label');
+  function showPreview(visible) {
+    previewLabel.hidden = !visible;
+    preview.setAttribute('aria-expanded', String(visible));
+    if (visible) composer.scrollIntoView({block:'start'});
+  }
+  preview.addEventListener('click', () => showPreview(previewLabel.hidden));
   function compose() {
     const selected = clauses.filter(box => box.checked);
     const lines = selected.map(box => {
-      const card = box.closest('.dr-clause');
-      return card.querySelector('summary').firstChild.textContent + '\n' +
+      const card = box.closest('.dr-choice');
+      return card.querySelector('summary').textContent + '\n' +
         card.querySelector('.dr-sample p').textContent + '\nPrecedent · ' + card.querySelector('a').href;
     });
-    message.textContent = lines.length ? lines.length + ' of ' + clauses.length + ' included. Replace bracketed terms.' :
-      'Choose clauses above to assemble a draft.';
+    message.textContent = '';
+    preview.textContent = 'Draft (' + lines.length + ')';
     draftText.value = lines.length ? 'Proposed language for local review\n\n' + lines.join('\n\n') : '';
-    draftText.closest('label').hidden = copyDraft.disabled = clearDraft.disabled = !lines.length;
+    preview.disabled = copyDraft.disabled = clearDraft.disabled = !lines.length;
+    if (!lines.length) showPreview(false);
   }
   for (const box of clauses) {
     box.closest('label').hidden = false;
@@ -1408,6 +1482,7 @@
       await navigator.clipboard.writeText(draftText.value);
       message.textContent = 'Draft copied.';
     } catch {
+      showPreview(true);
       draftText.focus();
       draftText.select();
       message.textContent = 'Text selected. Use your device’s copy command.';
@@ -1415,6 +1490,8 @@
   });
   composer.hidden = false;
   compose();
+  root.classList.add('dr-ready');
+  showView(document.getElementById(location.hash.slice(1)) || root);
 
   const ledger = find('.dr-ledger');
   const fields = [...ledger.querySelectorAll('input')];

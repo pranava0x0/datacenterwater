@@ -55,3 +55,9 @@ The `policies` collection pairs each precedent and its scope with a practical ch
 Each entry in `investigations` describes a distinct request. Use the case ID and record type to distinguish proceedings involving the same place. The latest documented event is the timeline endpoint. An order can precede production and a settlement can leave separate requests unresolved. A null production fee means the cost was unverified. Keep court costs, awards and settlement payments separate. Include appeal events when supported by an order, released record or direct account.
 
 These examples come from existing public requests. No requests were submitted through this site. The case selection favors documented disputes and cannot estimate response rates. When updating, confirm the record boundary, applicable date, actual release, redactions, further review and whether a charge was assessed or merely sought. Do not store private requester details.
+
+## Mobile navigation and release checks
+
+Overview links go straight to the state rules, directory, policy lab and request tracker. The static site shows one tool at a time and keeps search and draft state in the page while switching. Without JavaScript the links go to anchors on the standalone disclosure page, where every section remains readable. A unique result expands automatically. Select clauses using their checkboxes or open a title to examine the precedent first.
+
+The mobile disclosure check in `scripts/uat_site.py` uses touch coordinates at 320 × 568. It rejects obscured or offscreen targets before tapping and checks navigation, filtering, draft assembly and Back. Reuse `mobile_disclosure_flow` against the deployed base URL with Chromium and WebKit. Verify direct links to a utility, policy and request, including a target excluded by an earlier search. Test both clipboard success and selection fallback. Browser emulation does not reproduce a physical phone’s keyboard or assistive technology.

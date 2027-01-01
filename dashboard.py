@@ -5113,11 +5113,11 @@ def _directory_controls(title, label, options):
     return f"""
 <div class="dr-filters" hidden>
 <div class="dr-pickers">
-<label>Search {html.escape(title)}<input type="search" placeholder="Place, operator or keyword"></label>
-<label>{html.escape(label)}<select><option value="">Show all</option>
+<label>Search {html.escape(title)}<input type="search" enterkeyhint="search" placeholder="Keyword"></label>
+<label>{html.escape(label)}<select><option value="">All</option>
 {''.join(f'<option>{html.escape(o)}</option>' for o in sorted(options))}</select></label>
 </div>
-<div><output aria-live="polite"></output><button type="button">Reset filters</button></div>
+<div><output aria-live="polite"></output><button type="button">Reset</button></div>
 </div>"""
 
 
@@ -5143,9 +5143,8 @@ def _utility_directory(items, interactive):
 {_directory_sources(r, interactive)}</details>""")
     return f"""
 <section id="dr-utilities" class="dr-methods dr-directory">
-<strong class="dr-state">{len(items)} utilities</strong>
-<h3>Utility reporting and verification</h3>
-<p>Find out how a utility measures use, assigns costs or checks a spike. Check the customer class before applying a billing example to a data center.</p>
+<h3>Utility directory</h3>
+<p>Check how utilities measure use, set limits and pay for upgrades.</p>
 {controls}{''.join(cards)}</section>"""
 
 
@@ -5173,10 +5172,10 @@ def _records_tracker(items, interactive):
 {_directory_sources(r, interactive)}</details>""")
     return f"""
 <section class="dr-methods dr-directory" id="dr-records">
-<strong class="dr-state">{len(items)} documented requests</strong>
-<h3>Public records investigations</h3>
-<p>Compare requests for actual use, projected demand and contract terms. These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p>
-{controls}{''.join(cases)}</section>"""
+<h3>Public records tracker</h3>
+<p>See what people asked for, what was released and what stayed private.</p>
+{controls}{''.join(cases)}
+<p class="dr-note">These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p></section>"""
 
 
 def _build_disclosure_html(*, selected=None) -> str:
@@ -5221,18 +5220,20 @@ def _build_disclosure_html(*, selected=None) -> str:
 </div>"""
     return f"""
 <section class="dr" id="rights">
+<nav class="dr-nav" aria-label="Disclosure and data rights">
+<a href="#dr-states">States</a><a href="#dr-utilities">Utilities</a><a href="#dr-policy">Policy</a><a href="#dr-records">Records</a><a href="#dr-methods">Verify</a>
+</nav>
+<div id="dr-states">
 <div class="dr-intro"><span>50 states · Reviewed {html.escape(payload['reviewed'])}</span>
 <h2>Disclosure &amp; Data Rights</h2>
-<p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-policy">Policy design lab ↓</a>
-<a href="#dr-records">Records investigations ↓</a> <a href="#dr-methods">Verify a claim ↓</a></nav></div>
+<p>Find reporting rules, see what’s public and draft a request.</p></div>
 {controls}
-<p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <div class="dr-results">{''.join(_disclosure_card(r, instruments) for r in rows)}</div>
 <details class="dr-scope"><summary>How to read this review</summary>
+<p>For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <p>We checked the linked statutes, orders, agency instructions, forms and public tools. A general withdrawal rule can reach a self-supplied campus. A permit check means coverage or filing frequency needs a local record. We have not ruled out other state, basin or local duties.</p>
 <p>Volume data can belong to a supplier. A publication rule describes a duty and may precede the first filing. A lookup, summary or request route does not guarantee release. Restrictions apply to the named step. Recheck dates, eligibility and exemptions with the custodian. This guide is for research.</p>
-<p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
+<p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details></div>
 {_utility_directory(payload["utilities"], not selected)}
 {_policy_lab(payload["policies"], not selected)}
 {_records_tracker(payload["investigations"], not selected)}
@@ -5289,26 +5290,31 @@ def _policy_lab(items, interactive):
     for row in items:
         include = ""
         if interactive:
-            include = f'<label hidden><input type="checkbox" value="{esc(row["id"])}"> Add to draft</label>'
+            include = (f'<label hidden><input type="checkbox" value="{esc(row["id"])}" '
+                       f'aria-label="Include in draft · {esc(row["title"])}"></label>')
         cards.append(f"""
+<div class="dr-choice">{include}
 <details class="dr-entry dr-clause" id="policy-{esc(row['id'])}">
-<summary>{esc(row['title'])}<span>{esc(row['question'])}</span></summary>
+<summary>{esc(row['title'])}</summary>
+<p><strong>{esc(row['question'])}</strong></p>
 <h4>Precedent</h4><p>{esc(row['precedent'])}</p>
 <div class="dr-links">{_disclosure_link(row["source"]["url"], row["source"]["label"])}</div>
 <h4>Implementation challenge</h4><p>{esc(row['challenge'])}</p>
-<div class="dr-sample"><strong>Proposed language</strong><p>{esc(row['clause'])}</p>{include}</div>
-</details>""")
+<div class="dr-sample"><strong>Proposed language</strong><p>{esc(row['clause'])}</p></div>
+</details></div>""")
     composer = """
 <div class="dr-composer dr-sample" hidden>
-<output aria-live="polite">Choose clauses above to assemble a draft.</output>
-<label hidden>Sample language<textarea readonly rows="9"></textarea></label>
-<button type="button" disabled>Copy draft</button> <button type="button" disabled>Clear choices</button>
+<div><button type="button" aria-expanded="false" aria-controls="dr-preview" disabled>Draft (0)</button>
+<button type="button" disabled>Copy draft</button><button type="button" disabled>Clear</button></div>
+<output role="status"></output>
+<label id="dr-preview" hidden>Proposed language<textarea readonly rows="7"></textarea></label>
 </div>""" if interactive else ""
     return f"""
-<section id="dr-policy" class="dr-methods"><strong class="dr-state">Local policy design</strong>
+<section id="dr-policy" class="dr-methods">
 <h3>Policy design lab</h3>
-<p>Open a question to compare a documented precedent with a proposed clause. Check local authority, scope and enforcement options before adapting any language.</p>
-{''.join(cards)}{composer}
+<p>Open a topic for the precedent and sample clause.{' Tick a box to include it in your draft.' if interactive else ''}</p>
+{composer}{''.join(cards)}
+<p class="dr-note">Review local authority, scope and enforcement options before adapting these proposals.</p>
 <details><summary>Protect sensitive fields and document gaps</summary>
 <p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
 </section>"""
@@ -5477,9 +5483,14 @@ def _build_water_guide_html(*, calculator: bool = False) -> str:
   <button id="wb-reset" type="button">Clear</button></div>
 </div>
 """ if calculator else ""
+    shortcuts = """
+<nav class="dr-shortcuts" aria-label="Disclosure tools">
+<a href="#dr-states">State rules</a><a href="#dr-utilities">Utility directory</a>
+<a href="#dr-policy">Policy lab</a><a href="#dr-records">Records tracker</a>
+</nav>""" if calculator else ""
     return f"""
+{shortcuts}
 <div class="water-guide" id="water-guide">
-{('<a class="dr-jump" href="#panel-rights">Find reporting rules and public records by state →</a>' if calculator else '')}
 {_build_resilience_html(interactive=calculator)}
 <details name="water-task" id="water-figure"><summary><b>02</b> Check a water figure</summary>
 <div>

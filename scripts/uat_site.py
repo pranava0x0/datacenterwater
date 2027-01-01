@@ -260,6 +260,68 @@ def resilience_flow(page: Any) -> dict[str, Any]:
     return row
 
 
+def mobile_disclosure_flow(browser: Any, base: str, width: int = 320, height: int = 568) -> dict[str, Any]:
+    """Tap visible controls without Playwright bringing offscreen targets into view."""
+    context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=True, has_touch=True)
+    page = context.new_page()
+    page.set_default_timeout(12000)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+    def tap(selector: str) -> None:
+        el = page.locator(selector)
+        el.wait_for(state="visible")
+        box = el.bounding_box()
+        assert box and box["height"] >= 44 and box["width"] >= 44, (selector, box)
+        assert box["y"] >= -1 and box["y"] + box["height"] <= height + 1, (selector, box)
+        assert el.evaluate("""e => {
+            const b=e.getBoundingClientRect();
+            return e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+        }"""), f"Obscured touch target {selector}"
+        page.touchscreen.tap(box["x"] + box["width"]/2, box["y"] + box["height"]/2)
+
+    def ready(view: str) -> None:
+        page.wait_for_selector(f'.dr-nav a[aria-current][href="#{view}"]')
+        page.wait_for_function("""id => {
+            const section=document.getElementById(id);
+            const top=section.getBoundingClientRect().top;
+            return top >= document.querySelector('.dr-nav').getBoundingClientRect().bottom - 1 && top < 150;
+        }""", arg=view)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    try:
+        page.goto(base, wait_until="domcontentloaded")
+        for tool in ("dr-policy", "dr-records", "dr-utilities"):
+            box = page.locator(f'.dr-shortcuts a[href="#{tool}"]').bounding_box()
+            assert box and box["y"] + box["height"] <= height, tool
+        tap('.dr-shortcuts a[href="#dr-utilities"]')
+        ready("dr-utilities")
+        assert page.locator("#dr-utilities select").bounding_box()["height"] >= 44
+        page.fill("#dr-utilities input", "Phoenix")
+        assert "120%" in page.inner_text("#utility-phoenix")
+        tap('.dr-nav a[href="#dr-policy"]')
+        ready("dr-policy")
+        tap('.dr-choice:has(input[value="monthly"]) label')
+        tap('.dr-choice:has(input[value="audit"]) label')
+        tap('.dr-composer button:first-child')
+        assert 'independent verifier' in page.input_value('.dr-composer textarea')
+        assert page.is_visible("#dr-preview")
+        tap('.dr-nav a[href="#dr-records"]')
+        ready("dr-records")
+        page.fill("#dr-records input", "Racine")
+        assert "8.4 million" in page.inner_text("#records-racine")
+        tap('.dr-nav a[href="#dr-utilities"]')
+        ready("dr-utilities")
+        assert page.input_value("#dr-utilities input") == "Phoenix"
+        page.go_back()
+        ready("dr-records")
+        assert page.input_value("#dr-records input") == "Racine"
+        assert not errors, errors
+        return {"overflow_px": page.evaluate("document.documentElement.scrollWidth-innerWidth")}
+    finally:
+        context.close()
+
+
 def disclosure_flow(page: Any) -> dict[str, Any]:
     page.click('button[data-tab="rights"]')
     page.select_option("#dr-first", "ME")
@@ -284,33 +346,37 @@ def disclosure_flow(page: Any) -> dict[str, Any]:
     assert example.locator("button").is_visible()
     assert "pH logs" not in page.input_value("#rights-WA > .dr-draft textarea")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click('.dr-nav a[href="#dr-utilities"]')
     directory = page.locator("#dr-utilities")
     directory.locator("select").select_option(label="High use")
     directory.locator("input").fill("Phoenix Arizona")
     assert directory.locator(".dr-entry:visible").count() == 1
-    page.click("#utility-phoenix summary")
+    assert page.is_visible("#utility-phoenix p")
     assert "120%" in page.inner_text("#utility-phoenix")
     directory.locator("input").fill("missing-utility")
     assert "No matches" in directory.locator("output").inner_text()
     directory.locator("button").click()
     assert directory.locator(".dr-entry:visible").count() >= 15
+    page.click('.dr-nav a[href="#dr-policy"]')
     for term in ("peak", "audit"):
-        page.click(f"#policy-{term} summary")
-        page.check(f"#policy-{term} input")
+        page.check(f'.dr-choice input[value="{term}"]')
+        assert not page.is_visible(f"#policy-{term} p")
     draft = page.input_value(".dr-composer textarea")
     assert "independent verifier" in draft and "[gallons]" in draft and "https://" in draft
     page.click(".dr-composer button:last-of-type")
     assert page.is_disabled(".dr-composer button:first-of-type")
     assert not page.input_value(".dr-composer textarea")
+    page.click('.dr-nav a[href="#dr-records"]')
     tracker = page.locator("#dr-records")
     tracker.locator("input").fill("The Dalles")
     assert tracker.locator(".dr-entry:visible").count() == 2
     tracker.locator("select").select_option(label="Redactions upheld")
     assert tracker.locator(".dr-entry:visible").count() == 1
-    page.click("#records-dalles-capacity summary")
+    assert page.is_visible("#records-dalles-capacity p")
     assert "confidential submission" in page.inner_text("#records-dalles-capacity")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     tracker.locator("button").click()
+    page.click('.dr-nav a[href="#dr-methods"]')
     page.click(".dr-ledger button:first-of-type")
     answer = page.locator(".dr-ledger output")
     assert "Residual of 0 million" in answer.inner_text()
@@ -413,6 +479,7 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
                                   "sha256": hashlib.sha256(body).hexdigest()}
                            for name, body in files.items() if name.endswith((".html", ".css", ".js", ".json", ".jsonl", ".md"))}
         browser = pw.chromium.launch()
+        record("disclosure-touch", "mobile", lambda: mobile_disclosure_flow(browser, base))
         result["browser_version"] = browser.version
         payload = json.loads(files["project-data.json"])
         published_hash = payload.pop("payload_sha256", None)

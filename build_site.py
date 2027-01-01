@@ -2489,6 +2489,11 @@ function navigateTo(id, push){
   }
   const panel = target.closest('.tabpanel');
   if (panel && panel.hidden) activateTab(panel.id.replace('panel-', ''), true).catch(() => {});
+  if (target.closest('#rights')) {
+    target.dispatchEvent(new Event('revealview', {bubbles:true}));
+    if (push && target.tabIndex === -1 && target.hasAttribute('tabindex'))
+      target.focus({preventScroll:true});
+  }
   const subpanel = target.closest('.subtabpanel');
   if (subpanel && subpanel.hidden) activateSubtab(subpanel.id.replace('panel-', ''));
   // Anchors inside a collapsed <details> can't be scrolled to in all
@@ -2525,7 +2530,7 @@ function navigateTo(id, push){
   // Recheck for a few frames as content-visibility resolves nearby cards.
   const align = () => target.scrollIntoView({block: 'start', behavior: 'instant'});
   align();
-  if (wrap || target.closest('.water-guide')){
+  if (wrap || target.closest('.water-guide, #rights')){
     let remaining = 5;
     function settle(){
       if (hashId(location.hash.slice(1)) !== id || (panel && panel.hidden)) return;

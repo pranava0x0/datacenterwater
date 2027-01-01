@@ -1,6 +1,33 @@
 (() => {
   const root = document.getElementById('rights');
   const find = selector => root.querySelector(selector);
+  const links = [...find('.dr-nav').querySelectorAll('a')];
+  const views = links.map(link => find(link.hash));
+  if (!document.querySelector('.tabs-bar')) root.style.setProperty('--navh', '0px');
+  function showView(target) {
+    const view = views.find(section => section.contains(target)) || views[0];
+    for (const [i, section] of views.entries()) {
+      section.hidden = section !== view;
+      if (section === view) links[i].setAttribute('aria-current', 'location');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+  root.addEventListener('revealview', event => showView(event.target));
+  for (const view of views) view.tabIndex = -1;
+  // A tap near the bottom can otherwise reveal the entire answer below the fold.
+  // Leave programmatic openings alone, especially while someone is typing.
+  root.addEventListener('click', event => {
+    const summary = event.target.closest('.dr-entry > summary');
+    if (!summary || summary.parentElement.open) return;
+    requestAnimationFrame(() => {
+      const entry = summary.parentElement;
+      if (!entry.open || !entry.getClientRects().length) return;
+      const rect = entry.getBoundingClientRect();
+      const margin = parseFloat(getComputedStyle(entry).scrollMarginTop) || 0;
+      if (rect.top < margin || rect.bottom > window.innerHeight)
+        entry.scrollIntoView({block:'start', behavior:'instant'});
+    });
+  });
   const cards = [...root.querySelectorAll('.dr-card')];
   const first = find('#dr-first'), second = find('#dr-second');
   const access = find('#dr-access'), route = find('#dr-route');
@@ -112,6 +139,7 @@
       entry, topics: entry.dataset.topics.split('|'),
       text: (entry.textContent + ' ' + entry.dataset.topics).toLowerCase()
     }));
+    let automatic;
     function update() {
       const words = query.value.trim().toLowerCase().split(/\s+/);
       let count = 0;
@@ -120,15 +148,36 @@
           !words.every(word => text.includes(word));
         if (!entry.hidden) count++;
       }
-      controls.querySelector('output').textContent = count ?
-        count + ' of ' + entries.length + ' shown' : 'No matches. Try another search.';
+      const only = count === 1 && entries.find(entry => !entry.hidden);
+      if (automatic && automatic !== only) automatic.open = false;
+      if (only && !only.open) {
+        only.open = true;
+        automatic = only;
+      }
+      const result = count ? count + ' of ' + entries.length + ' shown' : 'No matches';
+      controls.querySelector('output').textContent = result + (topic.value ? ' · ' + topic.value : '');
+      controls.querySelector('button').hidden = !query.value && !topic.value;
     }
     function reset() {
       query.value = topic.value = '';
       update();
     }
-    controls.querySelector('button').addEventListener('click', reset);
+    controls.querySelector('button').addEventListener('click', () => {
+      reset();
+      directory.focus({preventScroll:true});
+    });
     query.addEventListener('input', update);
+    query.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        query.blur();
+        const entry = entries.find(item => !item.hidden);
+        if (entry) {
+          entry.querySelector('summary').focus({preventScroll:true});
+          entry.scrollIntoView({block:'start'});
+        }
+      }
+    });
     topic.addEventListener('change', update);
     directory.addEventListener('revealentry', reset);
     controls.hidden = false;
@@ -136,21 +185,29 @@
   }
 
   const composer = find('.dr-composer');
-  const clauses = [...root.querySelectorAll('.dr-clause input')];
+  const clauses = [...root.querySelectorAll('.dr-choice input')];
   const draftText = composer.querySelector('textarea');
   const message = composer.querySelector('output');
-  const [copyDraft, clearDraft] = composer.querySelectorAll('button');
+  const [preview, copyDraft, clearDraft] = composer.querySelectorAll('button');
+  const previewLabel = draftText.closest('label');
+  function showPreview(visible) {
+    previewLabel.hidden = !visible;
+    preview.setAttribute('aria-expanded', String(visible));
+    if (visible) composer.scrollIntoView({block:'start'});
+  }
+  preview.addEventListener('click', () => showPreview(previewLabel.hidden));
   function compose() {
     const selected = clauses.filter(box => box.checked);
     const lines = selected.map(box => {
-      const card = box.closest('.dr-clause');
-      return card.querySelector('summary').firstChild.textContent + '\n' +
+      const card = box.closest('.dr-choice');
+      return card.querySelector('summary').textContent + '\n' +
         card.querySelector('.dr-sample p').textContent + '\nPrecedent · ' + card.querySelector('a').href;
     });
-    message.textContent = lines.length ? lines.length + ' of ' + clauses.length + ' included. Replace bracketed terms.' :
-      'Choose clauses above to assemble a draft.';
+    message.textContent = '';
+    preview.textContent = 'Draft (' + lines.length + ')';
     draftText.value = lines.length ? 'Proposed language for local review\n\n' + lines.join('\n\n') : '';
-    draftText.closest('label').hidden = copyDraft.disabled = clearDraft.disabled = !lines.length;
+    preview.disabled = copyDraft.disabled = clearDraft.disabled = !lines.length;
+    if (!lines.length) showPreview(false);
   }
   for (const box of clauses) {
     box.closest('label').hidden = false;
@@ -165,6 +222,7 @@
       await navigator.clipboard.writeText(draftText.value);
       message.textContent = 'Draft copied.';
     } catch {
+      showPreview(true);
       draftText.focus();
       draftText.select();
       message.textContent = 'Text selected. Use your device’s copy command.';
@@ -172,6 +230,8 @@
   });
   composer.hidden = false;
   compose();
+  root.classList.add('dr-ready');
+  showView(document.getElementById(location.hash.slice(1)) || root);
 
   const ledger = find('.dr-ledger');
   const fields = [...ledger.querySelectorAll('input')];

@@ -1312,3 +1312,15 @@ def test_disclosure_is_lazy_and_download_matches_the_guide():
         assert body.count(f'id="rights-{state["code"]}"') == 1
     assert 'href="tab-legislation.html#bill-nj-s3379"' in body
     assert "No FOIA path" not in files["tab-sources.html"]
+
+
+def test_disclosure_shortcuts_have_standalone_targets_and_no_script_content():
+    files = _files()
+    body = files["tab-rights.html"]
+    for view in ("dr-states", "dr-utilities", "dr-policy", "dr-records"):
+        assert f'href="tab-rights.html#{view}"' in files["index.html"]
+        assert f'href="#{view}"' in body and body.count(f'id="{view}"') == 1
+    assert body.count('class="dr-choice"') == 7
+    assert body.count('class="dr-events"') == 4
+    assert 'id="utility-phoenix"' in body and 'id="records-dalles-use"' in body
+    assert 'id="dr-preview" hidden' in body
