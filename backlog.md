@@ -867,3 +867,9 @@ These are large data-center water stories with no formal CWA enforcement action 
 ## Water claim evidence follow-up (2026-12-25)
 
 - **Medium:** Extend the focused review in `docs/water-claims-audit-2026-12-25.md` to legacy operator and per-query estimates. Prompt: "Verify one claim at a time against its primary original; record withdrawal/consumption, period, peak/fill/routine status, modeled/measured status, and IT/utility load boundary; leave unavailable evidence unknown."
+
+## Reporting evidence follow-up (2027-01-01)
+
+- **High.** The Utah register now has a reviewed baseline in water_disclosure.json and a one-document reader. Confirm the live annual table format once published, retain the original estimates and match completed years by verified campus identity. Do not infer a missing year as zero.
+- **High.** Compare New Jersey board postings with chapter 75 submissions. Separate subsection b data from protected performance fields. Check Maryland guidance and dashboard publication, Pennsylvania’s first operating returns and Virginia supplier records for release dates, formats and redactions.
+- **Medium.** Expand the nine permit checks in the disclosure guide with representative industrial authorizations and local meter orders. Add actual, de-identified request outcomes and state appeal deadlines only after checking the controlling process.

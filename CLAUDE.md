@@ -423,3 +423,7 @@ See `backlog.md` for detailed scraper plans, sample prompts for each source, and
 ## Disclosure & Data Rights
 
 The [coverage notes](docs/disclosure-and-data-rights.md) explain the selected state routes and access labels. The guide uses the independent water_disclosure.json loader, with instrument links derived from legislation. Keep the shared cards readable without scripts. The static page loads assets/disclosure.js with the section and publishes water-disclosure.json. Check edits with the dashboard and build tests, full suite and scripts/uat_site.py.
+
+### Utah Water Rights filing register
+
+Run `python3 -m scripts.utah_filings --limit 1` for a single public register document. The script caches the original in ignored downloads by UTC day, reuses it on repeated runs and prints a review candidate. Compare new rows with the Utah entry in water_disclosure.json. Append only reviewed snapshots. Confirm identities, units, coverage and redactions before publication. The annual layout is provisional pending the first live annual table. Run the Utah and dashboard tests, rebuild and check the state card.

@@ -695,6 +695,61 @@
         "https://le.utah.gov/xcode/Title73/Chapter5/C73-5-S8.3_2026050620260506.pdf#page=3",
         "https://waterrights.utah.gov/data-centers/",
         "https://waterrights.utah.gov/data-centers/reports/"
+      ],
+      "filing_snapshots": [
+        {
+          "observed": "2027-01-01",
+          "source_url": "https://waterrights.utah.gov/data-centers/reports/",
+          "source_sha256": "32f4dcadad8dd91bfc9f58a3f8d75198c43897d13a0b61d5c4fc59ab2432b29b",
+          "records": [
+            {
+              "project": "High Desert Tech Park",
+              "kind": "notice",
+              "county": "Carbon",
+              "submitted": "2026-11-25"
+            },
+            {
+              "project": "Valar",
+              "kind": "notice",
+              "county": "Carbon",
+              "submitted": "2026-11-25"
+            },
+            {
+              "project": "Skyline",
+              "kind": "notice",
+              "county": "Beaver",
+              "submitted": "2026-11-10"
+            },
+            {
+              "project": "Pinnacle",
+              "kind": "notice",
+              "county": "Beaver",
+              "submitted": "2026-10-14"
+            },
+            {
+              "project": "Prism Performance, LLC",
+              "kind": "notice",
+              "county": "Beaver",
+              "submitted": "2026-10-14"
+            },
+            {
+              "project": "Beaver County Data Center",
+              "kind": "estimate",
+              "location": "Unincorporated Beaver County, Utah (near Milford)",
+              "submitted": "2026-12-21",
+              "planned_start": "2027-04-01",
+              "withdrawal_acre_feet": 360.0
+            },
+            {
+              "project": "Joule",
+              "kind": "estimate",
+              "location": "Unincorporated Millard County",
+              "submitted": "2026-11-09",
+              "planned_start": "2027-01-04",
+              "withdrawal_acre_feet": 160.0
+            }
+          ]
+        }
       ]
     },
     {

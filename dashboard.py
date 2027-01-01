@@ -5001,6 +5001,39 @@ DISCLOSURE_ACCESS = {
 }
 
 
+def _filing_history_html(row: dict) -> str:
+    """Show filing stages separately. No name-based joins or inferred actuals."""
+    snapshots = row.get("filing_snapshots")
+    if not snapshots:
+        return ""
+    latest = max(snapshots, key=lambda item: item["observed"])
+    esc = html.escape
+    estimates, withdrawals, notices = [], [], []
+    for item in latest["records"]:
+        project = esc(item["project"])
+        if item["kind"] == "notice":
+            notices.append(f'<li>{project} · {esc(item["county"])} County · {esc(item["submitted"])}</li>')
+            continue
+        amount = f'{item["withdrawal_acre_feet"]:,g}'
+        if item["kind"] == "estimate":
+            estimates.append(f'<li><strong>{project}</strong> · {amount} acre-feet/year'
+                             f'<br>Estimate filed {esc(item["submitted"])}</li>')
+        elif item["kind"] == "reported":
+            withdrawals.append(f'<li>{project} · {item["year"]} · {amount} acre-feet</li>')
+        else:
+            raise ValueError("Unknown water filing stage")
+    reported = ("<ul>" + "".join(withdrawals) + "</ul>" if withdrawals else
+                "<p>No annual withdrawal rows in this snapshot. Actual use remains unknown.</p>")
+    return (
+        f'<section class="dr-filings"><h4>Utah filings · {esc(latest["observed"])}</h4>'
+        f'<strong>Before construction</strong><ul>{"".join(estimates)}</ul>'
+        f'<strong>Reported annual withdrawals</strong>{reported}'
+        f'<details><summary>Land notices ({len(notices)})</summary>'
+        f'<p>A notice supplies no volume. Match the project and parcel before linking it to a filing.</p>'
+        f'<ul>{"".join(notices)}</ul></details></section>'
+    )
+
+
 def _disclosure_card(row: dict, instruments=()) -> str:
     """Keep the record trail readable even without the interactive controls."""
     from urllib.parse import urlsplit
@@ -5032,6 +5065,7 @@ def _disclosure_card(row: dict, instruments=()) -> str:
 <dl><dt>Who reports</dt><dd>{esc(row['filer'])}</dd>
 <dt>When the rule applies</dt><dd>{esc(row['trigger'])}</dd>
 <dt>{esc(row['schedule'])}</dt><dd>{esc(row['report'])}</dd></dl>
+{_filing_history_html(row)}
 <details class="dr-draft"><summary>Draft a records request</summary>
 <p>Check the agency’s eligibility, fees and deadlines. Replace the brackets before sending. This draft stays on your device.</p>
 <label>Request for {esc(row['name'])}<textarea rows="8" spellcheck="false">{esc(draft)}</textarea></label>
@@ -5126,7 +5160,7 @@ def _build_measurement_html(*, interactive: bool) -> str:
 <p><strong>Validation plan</strong> Freeze a baseline. Compare matched weather and IT loads, retain interval data and report meter uncertainty. Test predictions against withheld months. Report the largest summer errors separately from annual bias.</p>
 <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf#page=39">Berkeley Lab model ↗</a> · <a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">DOE cooling guidance ↗</a> · <a href="https://www.energy.gov/sites/default/files/2025-09/femp_mv_5_0_data-center-addendum_092025.pdf#page=47">Measurement and verification ↗</a></details>
 <details><summary>Communities · check a promise against a filing</summary>
-<p>Utah’s preconstruction table lists Joule at 160 and Beaver County Data Center at 360 acre-feet per year. Both are projections. Match the operating entity, site and first complete operating year before comparing an annual withdrawal. Keep land notices separate.</p>
+<p>In Utah, start with the preconstruction estimate. Keep the submitted and anticipated construction dates separate. Match the operating entity, site and first complete operating year before comparing an annual withdrawal. Keep land notices separate.</p>
 <p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
 <a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
 </section>

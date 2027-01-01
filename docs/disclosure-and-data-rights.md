@@ -23,3 +23,9 @@ The six access filters describe the most useful evidence identified. A publicati
 For each figure, preserve the source URL, filing date, version, reported unit, time interval, aggregation boundary, method, uncertainty and the person or institution authorized to correct it. Never publish private account details. Keep previous versions. Separate model estimates, design budgets, bills, meter logs and external assurance. Investigate a balance difference against meter accuracy, rounding, storage and transfers before drawing conclusions. The worked operator example reproduces the arithmetic of a single disclosure and does not independently verify the meters.
 
 The static page runs comparisons, filtering, draft editing and arithmetic locally. Without scripts it shows every profile and a selectable draft. The Streamlit tab uses the same profile builder with native selectors. Regenerate the static files and run the dashboard, static site and browser tests when changing the data or controls.
+
+## Utah evidence register
+
+The January 1 review of [Water Rights filings](https://waterrights.utah.gov/data-centers/reports/) found five notices and two estimates. Each entry retains its own stage. A notice does not establish use, a preconstruction estimate measures expected annual withdrawals, and a reported withdrawal does not establish independent assurance. An absent yearly value stays unknown. The register snapshot includes its observation date, agency link and original response digest.
+
+When an annual table appears, verify the headers against the agency page before accepting new fields. Annual parsing has been exercised with a synthetic example only. Confirm the facility, source boundary, period and operational start before measuring the difference between an estimate and a full operating year. Do not join on company name alone or include replenishment in the withdrawal comparison.
