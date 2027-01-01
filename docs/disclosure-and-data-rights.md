@@ -41,3 +41,7 @@ The optional `permit_evidence` object adds a named record, document status, moni
 * Wyoming pairs a Cheyenne customer group total with utility checks, well permit records and a separate federal discharge example.
 
 For updates, verify the underlying document, dates, meter boundary and public access route. Distinguish a utility’s published practice from a suggested cross-check. The review used public material only. No customer account, calibration certificate for an individual campus or response to a new records request was obtained.
+
+## Utility directory
+
+The `utilities` collection in the disclosure download separates published practice, a suggested verification step and public access. Each entry identifies a service area, customer class or project, searchable topics and supporting links. Check the applicable customer agreement and dates before testing a limit. A residential chart can illustrate a measurement problem without establishing commercial service terms. Counts reflect reviewed examples and are unsuitable for national prevalence estimates.

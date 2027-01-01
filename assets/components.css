@@ -1944,6 +1944,12 @@ h4.solution-cat-header::before {
 .dr-evidence .dr-record { color:#104e57; font-size:14px; }
 .dr-evidence .dr-draft { margin-bottom:0; }
 .dr-methods { margin:16px 0; scroll-margin-top:90px; }
+.dr-entry { scroll-margin-top:90px; }
+.dr-entry summary span { display:block; margin:4px 0 0 16px; font-size:14px; font-weight:400; color:#375874; }
+.dr-entry h4 { font-size:16px; margin:16px 0 4px; }
+.dr-filters { background:#edf6fc; padding:12px; border-radius:8px; }
+.dr-filters>div:last-child { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:14px; }
+.dr-filters button { background:white; color:#08519c; }
 .dr-ledger,.dr-bars { background:#edf6fc; border-radius:8px; margin:15px 0; padding:14px; font-size:14px; }
 .dr output { display:block; margin:10px 0; font-weight:650; color:#104e57; }
 .dr-bars div { display:flex; height:14px; margin:5px 0 14px; background:white; }

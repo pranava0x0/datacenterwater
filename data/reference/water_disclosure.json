@@ -1109,5 +1109,310 @@
         "custodian": "Cheyenne Board of Public Utilities"
       }
     }
+  ],
+  "utilities": [
+    {
+      "id": "albuquerque",
+      "code": "NM",
+      "name": "Albuquerque Bernalillo County Water Utility Authority",
+      "scope": "Analog meter checks",
+      "topics": [
+        "Metering",
+        "Leaks & alerts"
+      ],
+      "practice": "The illustrated meter has a rotating leak indicator. A cubic foot of measured water equals about 7.48 gallons.",
+      "check": "Turn off known uses and look for movement. Multiply the difference between two readings in cubic feet by 7.48. A leak check cannot certify accuracy.",
+      "access": "The authority publishes a field guide. A campus investigation also needs dated reads and meter test records.",
+      "sources": [
+        {
+          "label": "Water Authority meter guide",
+          "url": "https://www.abcwua.org/customer-service-understanding-your-water-meter/"
+        }
+      ]
+    },
+    {
+      "id": "anchorage",
+      "code": "AK",
+      "name": "Anchorage Water Utility",
+      "scope": "Customer billing · Estimated reads",
+      "topics": [
+        "Metering",
+        "Verification"
+      ],
+      "practice": "If access or conditions prevent a scheduled reading, the utility can estimate consumption and adjust the account at the next reading.",
+      "check": "Start at the last actual read. Compare the change through the next actual read to all billed volumes and credits for that interval.",
+      "access": "The tariff describes adjustments. Ask for existing counts of estimated and corrected bills if customer records are unavailable.",
+      "sources": [
+        {
+          "label": "Anchorage estimated billing tariff",
+          "url": "https://www.awwu.biz/home/showpublisheddocument/2328/639070247531530000"
+        }
+      ]
+    },
+    {
+      "id": "chesterfield",
+      "code": "VA",
+      "name": "Chesterfield County Utilities",
+      "scope": "Google · Project-specific conditions",
+      "topics": [
+        "High use",
+        "Capacity & costs",
+        "Public access"
+      ],
+      "practice": "Zoning conditions cap daily public water at 1.755 million gallons at Upper Magnolia Green and 850,000 gallons at Watkins Centre. Google must pay for necessary utility work on and off each site.",
+      "check": "Compare each site’s highest day with its own limit. Ask for the utility operations plan, covered meter list and coincident daily readings.",
+      "access": "The county publishes the conditions. Its figures represent allowed use. The same company has a different agreement at Bermuda Hundred Road.",
+      "sources": [
+        {
+          "label": "County water use and billing FAQ",
+          "url": "https://www.chesterfield.gov/5989/Data-Centers"
+        }
+      ]
+    },
+    {
+      "id": "cheyenne",
+      "code": "WY",
+      "name": "Cheyenne Board of Public Utilities",
+      "scope": "Data centers · City service",
+      "topics": [
+        "Metering",
+        "High use",
+        "Public access"
+      ],
+      "practice": "The board requires a meter before occupancy. Its system flags extreme use for review, which can lead to a service cutoff until the problem is resolved.",
+      "check": "Subtract the two bill readings and apply the printed multiplier to get thousands of gallons. Ask whether a flagged reading triggered an adjustment.",
+      "access": "The city groups operating data centers together at about 93 million gallons in 2025. The total cannot identify one campus.",
+      "sources": [
+        {
+          "label": "Cheyenne data center totals",
+          "url": "https://www.cheyennecity.org/Your-Government/Departments/Planning-and-Development-Department/Data-Centers"
+        },
+        {
+          "label": "Board billing guide",
+          "url": "https://www.cheyennebopu.org/Residential/Billing-Rates/Understanding-Your-Bill"
+        }
+      ]
+    },
+    {
+      "id": "billings",
+      "code": "MT",
+      "name": "City of Billings",
+      "scope": "Independent meter audit",
+      "topics": [
+        "Metering",
+        "Verification",
+        "Public access"
+      ],
+      "practice": "An outside tester checked 46 older meters. The city audit found readings within standards or slightly low. None registered high.",
+      "check": "Compare the sample’s meter sizes, ages and flow ranges to the site meter. Request the individual test report before using the sample result for a campus.",
+      "access": "The audit publishes sample findings and identifies gaps in maintenance and testing records.",
+      "sources": [
+        {
+          "label": "Billings utility audit",
+          "url": "https://www.billingsmt.gov/DocumentCenter/View/53294/City-of-Billings-Final-Utility-Audit-Report"
+        }
+      ]
+    },
+    {
+      "id": "mesa",
+      "code": "AZ",
+      "name": "City of Mesa",
+      "scope": "Large users · Rolling limit",
+      "topics": [
+        "High use",
+        "Capacity & costs"
+      ],
+      "practice": "Ordinance 5863 sets a general ceiling of 330 acre-feet in a rolling 12 months, subject to exclusions, prior use and alternative agreements. A customer may have a higher allowance backed by water credits.",
+      "check": "Confirm the applicable ceiling and meters first. Sum each consecutive 12-month window. Section 8-10-9 treats deliveries at least 5% above the applicable amount as a violation.",
+      "access": "The adopted ordinance describes the rules. Request the applicable agreement and determination before drawing conclusions about a customer.",
+      "sources": [
+        {
+          "label": "Ordinance 5863, §§ 8-10-9–10",
+          "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/15749/1299289/pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "nampa",
+      "code": "ID",
+      "name": "City of Nampa",
+      "scope": "Automatic meter reading",
+      "topics": [
+        "Metering",
+        "Verification"
+      ],
+      "practice": "Automatic meter reading collects consumption, status and diagnostic data for billing.",
+      "check": "Match a zero to device status and the next successful transmission. Look for gaps before concluding that use stopped.",
+      "access": "The city describes the technology. Confirm which accounts and intervals it covers. Ask for existing exception summaries.",
+      "sources": [
+        {
+          "label": "Nampa automatic readings",
+          "url": "https://www.cityofnampa.us/508/Automated-Meter-Reading-System"
+        }
+      ]
+    },
+    {
+      "id": "quincy",
+      "code": "WA",
+      "name": "City of Quincy",
+      "scope": "Data center discharge · Proposed terms",
+      "topics": [
+        "Verification",
+        "Public access"
+      ],
+      "practice": "The city’s Sabey Intergate fact sheet assigns flow and pH to the operator and other sampling to E.M.C. The operator would provide daily pH results for the discharge report.",
+      "check": "Request the signed permit first. Compare the operator log with the submitted report and identify who independently checked flow.",
+      "access": "The proposal is online. It concerns discharge, so obtain a separate intake or delivery record to assess demand.",
+      "sources": [
+        {
+          "label": "Quincy’s Sabey fact sheet",
+          "url": "https://www.quincywashington.us/DocumentCenter/View/938/Sabey-Intergate-Fact-Sheet-CQ-010-2020-PDF"
+        }
+      ]
+    },
+    {
+      "id": "the-dalles",
+      "code": "OR",
+      "name": "City of The Dalles",
+      "scope": "Google · Infrastructure costs",
+      "topics": [
+        "Capacity & costs",
+        "Public access"
+      ],
+      "practice": "The city’s June 2025 council packet compares $28.5 million estimated with $24.82 million in reported actual costs for eight water projects funded by Google.",
+      "check": "Match each project to the agreement and cost table. Check whether later changes, operations and maintenance fall outside the construction figures.",
+      "access": "The public table documents project costs. Seek separate annual delivery records when assessing water use.",
+      "sources": [
+        {
+          "label": "Council packet, PDF p. 130",
+          "url": "https://ompnetwork.s3-us-west-2.amazonaws.com/sites/312/documents/2025-06-09_city_council_agenda.pdf#page=130"
+        }
+      ]
+    },
+    {
+      "id": "denver",
+      "code": "CO",
+      "name": "Denver Water",
+      "scope": "Large users · Connection charges",
+      "topics": [
+        "Capacity & costs",
+        "Metering"
+      ],
+      "practice": "A data center with annual demand above the typical amount for its requested tap size may face a development charge based on volume.",
+      "check": "Compare the demand used for the charge with the first full operating year. On upgraded accounts, sum daily EyeOnWater intervals over the billing dates.",
+      "access": "The charge schedule is public. Interval readings are an account feature. The fee calculation alone cannot establish actual use.",
+      "sources": [
+        {
+          "label": "Denver Water development charges",
+          "url": "https://www.denverwater.org/contractors/construction-information/system-development-charges"
+        },
+        {
+          "label": "Denver Water meter guide",
+          "url": "https://www.denverwater.org/residential/services-and-information/advanced-metering-infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "las-vegas",
+      "code": "NV",
+      "name": "Las Vegas Valley Water District",
+      "scope": "Single-family accounts only",
+      "topics": [
+        "Metering",
+        "Verification"
+      ],
+      "practice": "After a failed transmission the next displayed amount can include multiple days. The chart subtracts the last available reading from the new one.",
+      "check": "Check elapsed time before treating a spike as a one-day peak. Mark the missing interval as unknown.",
+      "access": "This public explanation covers a residential chart. Obtain the commercial account rules separately.",
+      "sources": [
+        {
+          "label": "District chart guide",
+          "url": "https://www.lvvwd.com/customer-service/pay-bill/water-usage-chart-faq.html"
+        }
+      ]
+    },
+    {
+      "id": "loudoun",
+      "code": "VA",
+      "name": "Loudoun Water",
+      "scope": "Service connections · Availability charges",
+      "topics": [
+        "Capacity & costs"
+      ],
+      "practice": "Availability charges buy capacity in the water or sewer system. The utility uses some of the proceeds to finance capital projects including treatment plants, tanks and transmission lines.",
+      "check": "Match the approved capacity purchase to the correct phase. Compare that amount with actual peak demand and ask who funds unused capacity if later phases are cancelled.",
+      "access": "The engineering manual explains the charge. A capacity purchase establishes an entitlement and says little about actual deliveries.",
+      "sources": [
+        {
+          "label": "Design manual, chapter 2, p. 31",
+          "url": "https://www.loudounwater.org/sites/default/files/2026-12/edm-final-dec-2026.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "phoenix",
+      "code": "AZ",
+      "name": "Phoenix Water Services",
+      "scope": "Large users · Approved demand",
+      "topics": [
+        "High use",
+        "Verification"
+      ],
+      "practice": "For a new customer, projected use of at least 250,000 gallons per day triggers review. Certain meter upsizes also qualify. Covered users must update conservation plans every five years and stay within 120% of the approved annual amount.",
+      "check": "Find the approved application and any revisions. Compare the same year’s meter total with 1.2 times the approved volume. Check for notices before assuming enforcement.",
+      "access": "The code authorizes suspension and civil sanctions. Actual bills and notices require separate evidence.",
+      "sources": [
+        {
+          "label": "City Code § 37-52.04",
+          "url": "https://phoenix.municipal.codes/CC/37-52.04"
+        },
+        {
+          "label": "Additional remedies",
+          "url": "https://phoenix.municipal.codes/CC/37-52.05"
+        }
+      ]
+    },
+    {
+      "id": "new-orleans",
+      "code": "LA",
+      "name": "Sewerage & Water Board of New Orleans",
+      "scope": "Smart meters · Customer portal",
+      "topics": [
+        "Metering",
+        "Leaks & alerts"
+      ],
+      "practice": "A bill marks the read as actual or estimated. Smart meter customers can check usage by time of day and set alerts.",
+      "check": "Look for flow through a known shutdown. Match the interval total to a bill with an actual read before investigating a leak.",
+      "access": "The public guides explain the account tools. They do not publish individual time series.",
+      "sources": [
+        {
+          "label": "Smart meter features",
+          "url": "https://www.swbno.org/CustomerService/SmartMetering"
+        },
+        {
+          "label": "How to read a bill",
+          "url": "https://www.swbno.org/CustomerService/UnderstandingYourBill"
+        }
+      ]
+    },
+    {
+      "id": "west-des-moines",
+      "code": "IA",
+      "name": "West Des Moines Water Works",
+      "scope": "Microsoft · Published annual series",
+      "topics": [
+        "Public access",
+        "Verification"
+      ],
+      "practice": "The utility lists annual Microsoft data center use alongside system water pumped for 2020–2025. In 2025 the two figures were 62.34 million and 2,549.42 million gallons.",
+      "check": "Divide customer volume by water pumped for the same year. The result rounds to the published 2.4%. A summer month may have a different share.",
+      "access": "The table combines campuses and is already public. It gives no site-level peak or separate evaporation figure.",
+      "sources": [
+        {
+          "label": "Annual customer and system totals",
+          "url": "https://www.wdmww.com/data-centers-your-water.aspx"
+        }
+      ]
+    }
   ]
 }

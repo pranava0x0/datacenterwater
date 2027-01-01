@@ -2008,3 +2008,16 @@ def test_reporting_instruments_and_profile_rendering():
     assert 'id="dr-first"' not in body
     row = dict(dash.load_water_disclosure()["states"][0], request="</textarea><script>")
     assert "&lt;/textarea&gt;&lt;script&gt;" in dash._disclosure_card(row)
+
+
+def test_utility_directory_has_scoped_verifiable_records():
+    import dashboard as dash
+    rows = dash.load_water_disclosure()["utilities"]
+    assert len({r["id"] for r in rows}) == len(rows) >= 15
+    assert all(r["code"] in dash.US_STATE_NAMES and r["topics"] and r["sources"] for r in rows)
+    assert all(r[key].strip() for r in rows for key in ("scope", "practice", "check", "access"))
+    body = dash._utility_directory(rows, True)
+    assert "rolling 12 months" in body and "120%" in body and "Single-family" in body
+    assert body.count('class="dr-entry"') == len(rows)
+    assert "dr-filters" not in dash._utility_directory(rows, False)
+    assert "&lt;script&gt;" in dash._utility_directory([dict(rows[0], name="<script>")], True)

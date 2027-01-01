@@ -5109,6 +5109,46 @@ def _disclosure_card(row: dict, instruments=()) -> str:
 </article>"""
 
 
+def _directory_controls(title, label, options):
+    return f"""
+<div class="dr-filters" hidden>
+<div class="dr-pickers">
+<label>Search {html.escape(title)}<input type="search" placeholder="Place, operator or keyword"></label>
+<label>{html.escape(label)}<select><option value="">Show all</option>
+{''.join(f'<option>{html.escape(o)}</option>' for o in sorted(options))}</select></label>
+</div>
+<div><output aria-live="polite"></output><button type="button">Reset filters</button></div>
+</div>"""
+
+
+def _directory_sources(row, interactive):
+    links = "".join(_disclosure_link(src["url"], src["label"]) for src in row["sources"])
+    if interactive:
+        code = row["code"]
+        links += f'<a href="#rights-{html.escape(code)}">{html.escape(US_STATE_NAMES[code])} reporting guide ↑</a>'
+    return f'<div class="dr-links">{links}</div>'
+
+
+def _utility_directory(items, interactive):
+    esc = html.escape
+    controls = _directory_controls("utilities", "Practice", {t for r in items for t in r["topics"]}) if interactive else ""
+    cards = []
+    for r in items:
+        cards.append(f"""
+<details class="dr-entry" id="utility-{esc(r['id'])}" data-topics="{esc('|'.join(r['topics']))}">
+<summary>{esc(r['name'])} · {esc(r['code'])}<span>{esc(r['scope'])}</span></summary>
+<p>{esc(r['practice'])}</p>
+<h4>How to check</h4><p>{esc(r['check'])}</p>
+<h4>Public access</h4><p>{esc(r['access'])}</p>
+{_directory_sources(r, interactive)}</details>""")
+    return f"""
+<section id="dr-utilities" class="dr-methods dr-directory">
+<strong class="dr-state">{len(items)} utilities</strong>
+<h3>Utility reporting and verification</h3>
+<p>Find out how a utility measures use, assigns costs or checks a spike. Check the customer class before applying a billing example to a data center.</p>
+{controls}{''.join(cards)}</section>"""
+
+
 def _build_disclosure_html(*, selected=None) -> str:
     payload = load_water_disclosure()
     rows = payload["states"]
@@ -5154,7 +5194,7 @@ def _build_disclosure_html(*, selected=None) -> str:
 <div class="dr-intro"><span>50 states · Reviewed {html.escape(payload['reviewed'])}</span>
 <h2>Disclosure &amp; Data Rights</h2>
 <p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-methods">How to verify a claim ↓</a> <a href="#dr-policy">Policy ideas ↓</a></nav></div>
+<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy ideas ↓</a></nav></div>
 {controls}
 <p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <div class="dr-results">{''.join(_disclosure_card(r, instruments) for r in rows)}</div>
@@ -5162,6 +5202,7 @@ def _build_disclosure_html(*, selected=None) -> str:
 <p>We checked the linked statutes, orders, agency instructions, forms and public tools. A general withdrawal rule can reach a self-supplied campus. A permit check means coverage or filing frequency needs a local record. We have not ruled out other state, basin or local duties.</p>
 <p>Volume data can belong to a supplier. A publication rule describes a duty and may precede the first filing. A lookup, summary or request route does not guarantee release. Restrictions apply to the named step. Recheck dates, eligibility and exemptions with the custodian. This guide is for research.</p>
 <p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
+{_utility_directory(payload["utilities"], not selected)}
 {_build_measurement_html(interactive=not selected)}
 </section>"""
 

@@ -284,6 +284,16 @@ def disclosure_flow(page: Any) -> dict[str, Any]:
     assert example.locator("button").is_visible()
     assert "pH logs" not in page.input_value("#rights-WA > .dr-draft textarea")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    directory = page.locator("#dr-utilities")
+    directory.locator("select").select_option(label="High use")
+    directory.locator("input").fill("Phoenix Arizona")
+    assert directory.locator(".dr-entry:visible").count() == 1
+    page.click("#utility-phoenix summary")
+    assert "120%" in page.inner_text("#utility-phoenix")
+    directory.locator("input").fill("missing-utility")
+    assert "No matches" in directory.locator("output").inner_text()
+    directory.locator("button").click()
+    assert directory.locator(".dr-entry:visible").count() >= 15
     page.click(".dr-ledger button:first-of-type")
     answer = page.locator(".dr-ledger output")
     assert "Residual of 0 million" in answer.inner_text()

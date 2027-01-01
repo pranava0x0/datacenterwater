@@ -563,6 +563,8 @@ function navigateTo(id, push){
   // Anchors inside a collapsed <details> can't be scrolled to in all
   // browsers — open the ancestors first, or the target itself if it is one.
   if (target.classList.contains('dr-card')) target.dispatchEvent(new Event('showstate'));
+  if (target.hidden && target.classList.contains('dr-entry'))
+    target.dispatchEvent(new Event('revealentry', {bubbles:true}));
   if (target.tagName === 'DETAILS') target.open = true;
   let det = target.closest('details');
   while (det) { det.open = true; det = det.parentElement && det.parentElement.closest('details'); }

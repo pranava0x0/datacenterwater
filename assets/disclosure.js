@@ -103,6 +103,38 @@
   filter();
   find('.dr-controls').hidden = false;
 
+  for (const directory of root.querySelectorAll('.dr-directory')) {
+    const controls = directory.querySelector('.dr-filters');
+    const query = controls.querySelector('input');
+    const topic = controls.querySelector('select');
+    const entries = [...directory.querySelectorAll('.dr-entry')];
+    const index = entries.map(entry => ({
+      entry, topics: entry.dataset.topics.split('|'),
+      text: (entry.textContent + ' ' + entry.dataset.topics).toLowerCase()
+    }));
+    function update() {
+      const words = query.value.trim().toLowerCase().split(/\s+/);
+      let count = 0;
+      for (const {entry, topics, text} of index) {
+        entry.hidden = (topic.value && !topics.includes(topic.value)) ||
+          !words.every(word => text.includes(word));
+        if (!entry.hidden) count++;
+      }
+      controls.querySelector('output').textContent = count ?
+        count + ' of ' + entries.length + ' shown' : 'No matches. Try another search.';
+    }
+    function reset() {
+      query.value = topic.value = '';
+      update();
+    }
+    controls.querySelector('button').addEventListener('click', reset);
+    query.addEventListener('input', update);
+    topic.addEventListener('change', update);
+    directory.addEventListener('revealentry', reset);
+    controls.hidden = false;
+    update();
+  }
+
   const ledger = find('.dr-ledger');
   const fields = [...ledger.querySelectorAll('input')];
   const [example, reset] = ledger.querySelectorAll('button');
