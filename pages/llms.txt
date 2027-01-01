@@ -2,7 +2,7 @@
 
 > How US data centers draw, discharge, and disclose cooling water. Scraped sources are EPA ECHO DMR flow at receiving wastewater treatment plants, state permit portals and utility financial reports; alongside them are curated national datasets: data-center water legislation, water-law cases relevant to data centers mapped to a registry of statutory and doctrinal readings, county and city measures, data-center sites with documented water conflicts, and company water claims.
 
-Static build 2026-12-27. Dashboard: https://pranava0x0.github.io/datacenterwater/ · Source: https://github.com/pranava0x0/datacenterwater
+Static build 2027-01-01. Dashboard: https://datacentermodeling.vercel.app/water-usage/ · Source: datacenterwater
 
 ## Key numbers
 
@@ -12,10 +12,10 @@ Static build 2026-12-27. Dashboard: https://pranava0x0.github.io/datacenterwater
 
 ## Water decisions
 
-- [Community water resilience](https://pranava0x0.github.io/datacenterwater/#water-resilience) compares fictional seasonal peak margins and a reuse outage. No local capacity or legal determination is implied.
-- [Check a figure](https://pranava0x0.github.io/datacenterwater/#water-figure) using one source and reporting period. Missing returns leave consumption unknown. Limits and pledges are separate from observations.
-- [Compare cooling](https://pranava0x0.github.io/datacenterwater/#water-cooling) at matching load and weather, including peak demand.
-- [Check selected rules](https://pranava0x0.github.io/datacenterwater/#water-rules) for Florida, Minnesota, Utah, Virginia and federal discharge routes. Confirm permit terms and effective tariffs independently.
+- [Community water resilience](https://datacentermodeling.vercel.app/water-usage/#water-resilience) compares fictional seasonal peak margins and a reuse outage. No local capacity or legal determination is implied.
+- [Check a figure](https://datacentermodeling.vercel.app/water-usage/#water-figure) using one source and reporting period. Missing returns leave consumption unknown. Limits and pledges are separate from observations.
+- [Compare cooling](https://datacentermodeling.vercel.app/water-usage/#water-cooling) at matching load and weather, including peak demand.
+- [Check selected rules](https://datacentermodeling.vercel.app/water-usage/#water-rules) for Florida, Minnesota, Utah, Virginia and federal discharge routes. Confirm permit terms and effective tariffs independently.
 
 ## Key principles across tracked legislation
 
@@ -127,14 +127,16 @@ Static build 2026-12-27. Dashboard: https://pranava0x0.github.io/datacenterwater
 
 ## States and localities
 
-The dashboard's States & Localities tab covers 42 states with at least one tracked measure and 125 county, city and town actions (93 of them water-related), mirrored from pranava0x0/datacentercommunitybenefits and corrected against primary sources. State-level instruments live in the legislation dataset above; this layer is the county and city measures that dataset is too coarse to hold, and it carries no cross-references to other records. States are listed because something tracked happened in them, so an absent state means nothing has been tracked there rather than that nothing is happening.
+The dashboard's States & Localities tab covers 42 states with at least one tracked measure and 125 county, city and town actions (93 of them water-related), mirrored from datacentercommunitybenefits and corrected against primary sources. State-level instruments live in the legislation dataset above; this layer is the county and city measures that dataset is too coarse to hold, and it carries no cross-references to other records. States are listed because something tracked happened in them, so an absent state means nothing has been tracked there rather than that nothing is happening.
 
-State activity, newest first: Utah (2026-12-21), Virginia (2026-12-14), Florida (2026-10), Texas (2026-09-24), California (2026-09-21), Nevada (2026-09-18), Oregon (2026-09-08), Massachusetts (2026-09-08), Maryland (2026-09-01), South Carolina (2026-09), Ohio (2026-09), Minnesota (2026-09), Illinois (2026-09), Georgia (2026-09), Alabama (2026-09), Nebraska (2026-08-19), Pennsylvania (2026-08-18), Kentucky (2026-08-18), Wisconsin (2026-08), New York (2026-08), North Carolina (2026-08), Michigan (2026-08), Indiana (2026-08), New Mexico (2026-07-02), Washington (2026-07), Mississippi (2026-07), Missouri (2026-07), Iowa (2026-07), Colorado (2026-07), Louisiana (2026-06-25), Wyoming (2026-06-03), Arkansas (2026-06), Vermont (2026-05-29), New Jersey (2026-05-27), Connecticut (2026-05-06), Kansas (2026-05-01), Rhode Island (2026-05), Idaho (2026-05), Maine (2026-04-29), Oklahoma (2026-04), West Virginia (2026-03-27), South Dakota (2026-03-24).
+State activity, newest first: Virginia (2027-01-01), Utah (2026-12-21), Florida (2026-10), Texas (2026-09-24), California (2026-09-21), Nevada (2026-09-18), Oregon (2026-09-08), Massachusetts (2026-09-08), Maryland (2026-09-01), South Carolina (2026-09), Ohio (2026-09), Minnesota (2026-09), Illinois (2026-09), Georgia (2026-09), Alabama (2026-09), Nebraska (2026-08-19), Pennsylvania (2026-08-18), Kentucky (2026-08-18), Wisconsin (2026-08), New York (2026-08), North Carolina (2026-08), Michigan (2026-08), Indiana (2026-08), New Mexico (2026-07-02), Washington (2026-07), Mississippi (2026-07), Missouri (2026-07), Iowa (2026-07), Colorado (2026-07), Louisiana (2026-06-25), Wyoming (2026-06-03), Arkansas (2026-06), Vermont (2026-05-29), New Jersey (2026-05-27), Connecticut (2026-05-06), Kansas (2026-05-01), Rhode Island (2026-05), Idaho (2026-05), Maine (2026-04-29), Oklahoma (2026-04), West Virginia (2026-03-27), South Dakota (2026-03-24).
 
-### Moved in the last 120 days (29 movements)
+### Moved in the last 120 days (15 movements)
 
+- 2027-01-01 — Virginia — VA HB 496 / SB 553 — Enacted — Categorized delivery reporting takes effect
+- 2027-01-01 — Virginia — VA DEQ waterworks data-center reporting regulations — Enacted — Supplier reporting categories take effect
+- 2026-12-31 — Local (Loudoun County, Virginia) — Loudoun County ZOAM 2025 — Enacted — Phase 2 full Board action expected
 - 2026-12-21 — Utah — UT HB 76 — Enacted — Beaver County Data Center filed its withdrawal estimate
-- 2026-12-14 — Virginia — VA DEQ waterworks data-center reporting regulations — Enacted — Revised reporting form published
 - 2026-10 — Manatee County, FL — Manatee County — In force — The article states plainly: "Large-scale data centers are known to require substantial water and electrical resources to power and cool specialized computer servers."
 - 2026-10 — Leon County, FL — Leon County — In force — Commissioner Carolyn Cummings is described as wanting review to examine "water consumption, electricity demand, environmental impacts."
 - 2026-09-24 — Texas — TX PUC Energy and Water Use Survey (data centers) — Introduced — Attorney General investigation
@@ -146,13 +148,6 @@ State activity, newest first: Utah (2026-12-21), Virginia (2026-12-14), Florida 
 - 2026-09-18 — Nevada — NV EO 2026-005 — Enacted — Signed
 - 2026-09-08 — Oregon — OR 2026 state-land data center pause — Enacted — State-agency pause begins
 - 2026-09-08 — Massachusetts — MA EO 658 — Enacted — Signed
-- 2026-09 — Woodbury, MN — Woodbury — In force — A city official (Searles) is quoted citing system-wide supply pressure: "Our system is currently pumping about 2.7 billion gallons of water a year," amid PFAS-treatment strain, and the ordinance separately covers proposed water/sewer users whose consumption would rank among the city's largest.
-- 2026-09 — Woodburn, OR — Woodburn — In force — The city's own resolution page states the pause is meant in part to "study potential impacts to water, energy, noise, the environment, and surrounding properties."
-- 2026-09 — Spartanburg County, SC — Spartanburg County — In force — Water is tagged among this jurisdiction's stated reasons in source data; the source summary does not itemize a specific water impact.
-- 2026-09 — Richmond, CA — Richmond — In force — The article quotes officials wanting to examine "possible demands on the city's electricity and water systems."
-- 2026-09 — Palm Beach County, FL — Palm Beach County — In force — The pause follows the commission's July rejection of 'Project Tango', where the developer estimated 5,000 gallons a day of potable water for closed-loop cooling and county staff projected 100,000 gallons a day; staff will use the year to draft enforceable standards.
-- 2026-09 — McDonald (village), OH — McDonald (village) — In force — A resident is quoted warning against becoming "a guinea pig to find out down the road all the noise, air and water pollution has led to catastrophic diseases," and the sibling's tag of water/noise/air concerns matches the article's framing of resident objections.
-- 2026-09 — Mattoon, IL — Mattoon — In force — The city's own release asks how large data centers "could affect our water, environment, health, power costs, City services, and finances."
 
 ## Water commitments
 
@@ -728,17 +723,17 @@ Every case, conflict site and statutory reading carries fact-pattern facets from
 
 ## Explore tab (connection graph + text search)
 
-The dashboard's Explore tab renders every record above as one graph and ranks all of them against a pasted passage by TF-IDF cosine similarity, entirely in the browser. Nothing new is recorded there: nodes are the records listed in this file, edges are the id cross-references those records already declare (a case's statutory readings, a site's analogous cases, a claim's site, an instrument's related cases), plus optional derived edges joining records that share a statute family, project type or legislative principle. The full node and edge list is therefore derivable from the datasets linked below; the search index is a build artifact and is not reproduced here.
+The dashboard's Explore tab renders every record above as one graph and ranks all of them against a pasted passage by TF-IDF cosine similarity, entirely in the browser. Nothing new is recorded there: nodes are the records listed in this file, edges are the id cross-references those records already declare (a case's statutory readings, a site's analogous cases, a claim's site, an instrument's related cases), plus optional derived edges joining records that share a statute family, project type or legislative principle. The full node and edge list is therefore derivable from the repository datasets listed below; the search index is a build artifact and is not reproduced here.
 
 ## Data files
 
-- Legislation dataset: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/legislation.json
-- Water cases dataset: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/cwa_investigations.json
-- Water authorities (statutory readings): https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/water_authorities.json
-- DC water-conflict sites: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/dc_water_conflicts.json
-- Company water claims: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/company_water_claims.json
-- County & city actions: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/local_actions.json
-- Water infrastructure security: https://github.com/pranava0x0/datacenterwater/blob/main/data/reference/water_security.json
+- Legislation dataset: datacenterwater/data/reference/legislation.json
+- Water cases dataset: datacenterwater/data/reference/cwa_investigations.json
+- Water authorities (statutory readings): datacenterwater/data/reference/water_authorities.json
+- DC water-conflict sites: datacenterwater/data/reference/dc_water_conflicts.json
+- Company water claims: datacenterwater/data/reference/company_water_claims.json
+- County & city actions: datacenterwater/data/reference/local_actions.json
+- Water infrastructure security: datacenterwater/data/reference/water_security.json
 
 
 ## Docket dataset preview

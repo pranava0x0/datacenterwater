@@ -842,9 +842,9 @@ SCORECARD_DATA = [
 # Known data transparency gaps — NDAs, vetoed bills, missing data.
 TRANSPARENCY_GAPS = [
     {
-        "gap": "25 of 31 VA localities signed data center NDAs",
-        "impact": "Facility-level water data blocked by non-disclosure agreements",
-        "status": "ongoing",
+        "gap": "Virginia utility records and NDAs",
+        "impact": "An NDA alone does not settle access. Check each field and ask for releasable portions.",
+        "status": "Review under Virginia FOIA",
     },
     {
         "gap": "Virginia DC water reporting (HB 496 / SB 553)",
@@ -991,12 +991,6 @@ MASLEY_COMPARISONS = [
 
 
 SOURCES_DATA: dict = {
-    "scorecard": {
-        "accessible": 7,
-        "blocked": 4,
-        "coming": 3,
-        "build_queue": 6,
-    },
     "sources": [
         # Federal
         {"level": "Federal", "name": "EPA ECHO DMR", "note": "8 WWTP permits · aggregate, not per-facility", "status": "working", "action": "Add permits"},
@@ -1017,7 +1011,7 @@ SOURCES_DATA: dict = {
         {"level": "Ohio", "name": "Per-DC NPDES permits (ex-OHD000001)", "note": "Draft will not be finalized · issued permits and DMRs concern discharges, not total campus consumption", "status": "coming", "action": "Add permits as issued"},
         {"level": "Ohio", "name": "Central OH Water Study", "note": "Demand projections 40 → 90 MGD (2030 → 2050)", "status": "working", "action": "Annual update"},
         # Local / Utility
-        {"level": "Local / Utility", "name": "Water service contracts", "note": "Per-DC monthly volumes · NDA-blocked in 25 of 31 VA localities", "status": "blocked", "action": "No FOIA path"},
+        {"level": "Local / Utility", "name": "Water service contracts", "note": "Virginia public utility records · request existing volumes and charges separately from customer identifiers", "status": "partial", "action": "Read subdivision 7", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3705.7/"},
         {"level": "Local / Utility", "name": "Zoning applications", "note": "Pre-construction water estimates · variable quality", "status": "partial", "action": "Expand coverage"},
         # Private (voluntary)
         {"level": "Private (voluntary)", "name": "Operator water claims", "note": "29 verbatim quotes · 5 independently assessed", "status": "working", "action": "Annual refresh"},
@@ -1041,13 +1035,14 @@ SOURCES_DATA: dict = {
             "kind": "structural",
         },
         {
-            "title": "NDA wall (VA local)",
+            "title": "Virginia utility records",
             "body": (
-                "25 of 31 Virginia localities signed NDAs. Water volumes, cooling "
-                "targets, and rate structures are contractually shielded. FOIA "
-                "exemptions apply in Virginia."
+                "Virginia Code § 2.2-3705.7(7) covers customer account information at a "
+                "public utility affiliated with a political subdivision. It excludes service "
+                "amounts and charges or payments from that particular exception. Other "
+                "protections may apply, including to names and addresses."
             ),
-            "workaround": "Utility annual reports provide historical totals. From January 2027, look for supplier totals under HB 496 / SB 553.",
+            "workaround": "Ask for existing monthly records with protected fields removed. Under § 2.2-3704.01, nonexcluded portions must be released. Identifying one campus may still be impossible.",
             "kind": "legal",
         },
         {
@@ -2385,7 +2380,7 @@ def render_states_tab(today: datetime | None = None):
     st.markdown(_build_local_actions_table_html(filtered), unsafe_allow_html=True)
     st.caption(
         f"Dataset last updated {payload.get('last_updated') or 'unknown'}. "
-        f"Mirrored from {payload.get('source_repo', '')}."
+        f"Mirrored from datacentercommunitybenefits."
     )
 
 
@@ -4469,11 +4464,10 @@ def render_company_water_claims():
     companies = payload.get("companies", {})
     delivered_count = sum(1 for c in claims if c.get("delivered"))
     company_count = len({c.get("company_slug") for c in claims})
-    live_url = payload.get("live_dashboard", "")
 
     st.markdown(
         "Verbatim water-related commitments from data-center operators, "
-        f"mirrored from [Data Center Community Benefits]({live_url}). "
+        f"mirrored from Data Center Community Benefits. "
         "Each quote links to its first-party source. Where independent assessment "
         "has been captured, a **delivered-vs-promised** badge appears beneath."
     )
@@ -4491,7 +4485,7 @@ def render_company_water_claims():
         _render_water_claim_card(claim)
 
     st.caption(
-        f"Snapshotted from {payload.get('source_repo', 'datacenterpolicy')} "
+        f"Snapshotted from datacentercommunitybenefits "
         f"on {payload.get('last_updated', 'unknown')}. "
         "Quotes are verbatim — they reflect what each company has *claimed*, "
         "not independently verified water usage. See the Transparency Scorecard "
@@ -4736,6 +4730,12 @@ _BARRIER_COLORS = {
 }
 
 
+def source_counts() -> dict:
+    """Count the source rows by their displayed status."""
+    from collections import Counter
+    return Counter(row["status"] for row in SOURCES_DATA["sources"])
+
+
 def _source_action_html(src: dict) -> str:
     label = html.escape(src["action"])
     url = src.get("url", "")
@@ -4749,12 +4749,12 @@ def render_sources_tab():
         "Every entry traces back to a public portal or regulatory dataset."
     )
 
-    sc = SOURCES_DATA["scorecard"]
+    sc = source_counts()
     col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Sources accessible", sc["accessible"], help="Active data pipelines returning records")
-    col2.metric("Hard-blocked", sc["blocked"], help="NDA · WAF · voluntary-only · no mandate")
-    col3.metric("Pending data sources", sc["coming"], help="Virginia supplier reports · Ohio individual discharge permits · EIA 923")
-    col4.metric("Build queue", sc["build_queue"], help="Data available, scraper not yet built")
+    col1.metric("Sources accessible", sc["working"], help="Active data pipelines returning records")
+    col2.metric("Blocked sources", sc["blocked"], help="Technical access barriers")
+    col3.metric("Pending data sources", sc["coming"], help="Virginia supplier reports · Ohio individual discharge permits")
+    col4.metric("Build queue", sc["not_built"], help="Data available, scraper not yet built")
 
     st.divider()
     st.markdown('<h3 class="solution-cat-header">Source status by level</h3>', unsafe_allow_html=True)
@@ -7347,7 +7347,7 @@ def _build_project_check_html(payload_src: str | None = None) -> str:
     payload = "" if payload_src else precedent_payload_json()
     src_attr = f' data-src="{esc(payload_src)}"' if payload_src else ""
     examples = load_project_examples().get("examples", [])
-    download_base = "" if payload_src else "https://pranava0x0.github.io/datacenterwater/"
+    download_base = "" if payload_src else "https://datacentermodeling.vercel.app/water-usage/"
 
     state_options = "".join(
         f'<option value="{code}">{esc(name)}</option>' for code, name in sorted(US_STATE_NAMES.items(), key=lambda kv: kv[1])

@@ -1934,3 +1934,14 @@ def test_audited_solutions_keep_permits_and_design_estimates_distinct():
     assert design['status'] == 'proposed'
     assert 'not metered' in design['description']
     assert 'load boundary' in design['example']
+
+
+def test_virginia_utility_records_access_is_field_specific():
+    from dashboard import SOURCES_DATA, source_counts
+    rows = SOURCES_DATA["sources"]
+    utility = next(row for row in rows if row["name"] == "Water service contracts")
+    assert utility["status"] == "partial"
+    assert utility["url"].endswith("/section2.2-3705.7/")
+    assert "2.2-3704.01" in str(SOURCES_DATA["barriers"])
+    assert "No FOIA path" not in str(SOURCES_DATA)
+    assert sum(source_counts().values()) == len(rows)

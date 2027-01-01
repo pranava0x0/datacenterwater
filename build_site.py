@@ -295,13 +295,12 @@ def build_company_claims() -> str:
     payload = dash.load_company_water_claims()
     claims = payload.get("claims", [])
     companies = payload.get("companies", {})
-    live_url = payload.get("live_dashboard", "")
     delivered_count = sum(1 for c in claims if c.get("delivered"))
     company_count = len({c.get("company_slug") for c in claims})
 
     intro = md(
         "Verbatim water-related commitments from data-center operators, mirrored "
-        f"from [Data Center Community Benefits]({live_url}). Each quote links to its "
+        f"from Data Center Community Benefits. Each quote links to its "
         "first-party source. Where independent assessment has been captured, a "
         "**delivered-vs-promised** badge appears beneath."
     )
@@ -410,7 +409,7 @@ def build_company_claims() -> str:
 
     parts.append(
         f'<p class="src-note">Snapshotted from '
-        f'{esc(payload.get("source_repo", "datacenterpolicy"))} on '
+        f'datacentercommunitybenefits on '
         f'{esc(payload.get("last_updated", "unknown"))}. Quotes are verbatim — they '
         'reflect what each company has <em>claimed</em>, not independently verified '
         'water usage. See the Transparency Scorecard for what is actually measurable.</p>'
@@ -1205,7 +1204,7 @@ def build_states_tab(today: datetime | None = None) -> str:
   <p class="count-line" id="la-count"></p>
   {dash._build_local_actions_table_html(actions)}
   <p class="src-note">Dataset last updated {esc(last_updated)}. Mirrored from
-  {esc(payload.get("source_repo", ""))} and corrected against primary sources
+  datacentercommunitybenefits and corrected against primary sources
   where the mirror was stale; see the dataset note for what was changed.</p>
 </section>
 <script>window.LA_TOTAL = {len(actions)};</script>
@@ -1363,17 +1362,17 @@ _SRC_BADGE = {
 
 
 def build_sources_tab() -> str:
-    sc = dash.SOURCES_DATA["scorecard"]
+    sc = dash.source_counts()
 
     hero = "".join(
         f'<div class="metric"><div class="metric-label">{lbl}</div>'
         f'<div class="metric-value">{val}</div>'
         f'<div class="metric-sub">{sub}</div></div>'
         for lbl, val, sub in [
-            ("Sources accessible", sc["accessible"], "active data pipelines"),
-            ("Hard-blocked",       sc["blocked"],    "NDA · WAF · voluntary-only · no mandate"),
-            ("Pending data sources",     sc["coming"],     "HB 496 · Ohio per-DC NPDES · EIA 923"),
-            ("Build queue",        sc["build_queue"], "data exists, scraper pending"),
+            ("Sources accessible", sc["working"], "active data pipelines"),
+            ("Blocked sources",       sc["blocked"],    "Technical access barriers"),
+            ("Pending data sources",     sc["coming"],     "HB 496 · Ohio per-DC NPDES"),
+            ("Build queue",        sc["not_built"], "data exists, scraper pending"),
         ]
     )
 
@@ -2580,8 +2579,8 @@ if (recCount) applyRecFilter();
 
 
 LLMS_TXT_PATH = BASE_DIR / "pages" / "llms.txt"
-SITE_URL = "https://pranava0x0.github.io/datacenterwater/"
-REPO_URL = "https://github.com/pranava0x0/datacenterwater"
+SITE_URL = "https://datacentermodeling.vercel.app/water-usage/"
+REPO_URL = "datacenterwater"
 
 
 def _llms_project_check_lines() -> list[str]:
@@ -2718,7 +2717,7 @@ def build_llms_txt() -> str:
         f"The dashboard's States & Localities tab covers {len(rollup)} states with at "
         f"least one tracked measure and {len(local_actions)} county, city and town "
         f"actions ({water_actions} of them water-related), mirrored from "
-        f"{local_payload.get('source_repo', '')} and corrected against primary sources. "
+        f"datacentercommunitybenefits and corrected against primary sources. "
         "State-level instruments live in the legislation dataset above; this layer is "
         "the county and city measures that dataset is too coarse to hold, and it "
         "carries no cross-references to other records. States are listed because "
@@ -2954,18 +2953,18 @@ def build_llms_txt() -> str:
         "cases, a claim's site, an instrument's related cases), plus optional "
         "derived edges joining records that share a statute family, project type "
         "or legislative principle. The full node and edge list is therefore "
-        "derivable from the datasets linked below; the search index is a build "
+        "derivable from the repository datasets listed below; the search index is a build "
         "artifact and is not reproduced here.",
         "",
         "## Data files",
         "",
-        f"- Legislation dataset: {REPO_URL}/blob/main/data/reference/legislation.json",
-        f"- Water cases dataset: {REPO_URL}/blob/main/data/reference/cwa_investigations.json",
-        f"- Water authorities (statutory readings): {REPO_URL}/blob/main/data/reference/water_authorities.json",
-        f"- DC water-conflict sites: {REPO_URL}/blob/main/data/reference/dc_water_conflicts.json",
-        f"- Company water claims: {REPO_URL}/blob/main/data/reference/company_water_claims.json",
-        f"- County & city actions: {REPO_URL}/blob/main/data/reference/local_actions.json",
-        f"- Water infrastructure security: {REPO_URL}/blob/main/data/reference/water_security.json",
+        f"- Legislation dataset: {REPO_URL}/data/reference/legislation.json",
+        f"- Water cases dataset: {REPO_URL}/data/reference/cwa_investigations.json",
+        f"- Water authorities (statutory readings): {REPO_URL}/data/reference/water_authorities.json",
+        f"- DC water-conflict sites: {REPO_URL}/data/reference/dc_water_conflicts.json",
+        f"- Company water claims: {REPO_URL}/data/reference/company_water_claims.json",
+        f"- County & city actions: {REPO_URL}/data/reference/local_actions.json",
+        f"- Water infrastructure security: {REPO_URL}/data/reference/water_security.json",
         "",
     ]
     lines.extend(["", "## Docket dataset preview", "",
@@ -3181,9 +3180,8 @@ def _index_html(bodies: dict[str, str], srcs: dict[str, str], anchors: dict[str,
 
   {FOOTER_MOTIF}
   <p class="src-note">Static build {built} · Sources: EPA ECHO DMR, VA DEQ, Ohio EPA,
-  Loudoun Water. Data center cooling water tracked via receiving WWTP flow ·
-  <a href="llms.txt">llms.txt</a> (LLM-friendly summary) ·
-  <a href="{REPO_URL}" target="_blank" rel="noopener">source</a></p>
+  Loudoun Water. Treatment plant flows include other customers. ·
+  <a href="llms.txt">Site summary and dataset references</a></p>
 </div>
 <button type="button" class="to-top" id="to-top" aria-label="Back to top">
 <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false">

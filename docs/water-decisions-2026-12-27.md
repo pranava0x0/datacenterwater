@@ -84,3 +84,9 @@ The supply margin, proposed deferral rule, cap response and fallback drill are o
 - Rechecked the relevant provisions of Florida §§ 373.203 and 373.262, Minnesota §§ 103G.005 and 103G.271, and Utah HB 76 against the official sources in rows 04–05, 07, 09 and 10. Follow the linked guide sections for applicability conditions. The earlier digests identify the original readings. No active local order, permit decision, measured water balance or delivered replenishment was verified for this example.
 
 Only links and paraphrases are added. Original publisher material remains with its source.
+
+## January 1, 2027 · Virginia records clarification
+
+For utilities affiliated with political subdivisions, compare the [account exception, subdivision 7](https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3705.7/) with the [duty to redact](https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704.01/). An agreement alone does not establish a blanket exemption. Check the custodian, field, applicable law and whether release would identify a particular site.
+
+Publication note. The public water route now supplies the schema identifier and dashboard links. Repository references use project names and relative paths to avoid publishing account identifiers. Original upstream metadata remains in the source snapshots.

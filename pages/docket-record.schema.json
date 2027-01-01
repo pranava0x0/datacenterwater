@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pranava0x0.github.io/datacenterwaterusage/docket-record.schema.json",
+  "$id": "https://datacentermodeling.vercel.app/water-usage/docket-record.schema.json",
   "title": "Water docket research record, preview 0.1.0",
   "type": "object",
   "properties": {
