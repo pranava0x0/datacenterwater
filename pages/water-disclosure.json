@@ -1,0 +1,797 @@
+{
+  "reviewed": "2027-01-01",
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Water user → Office of Water Resources",
+      "trigger": "Public water systems and others with capacity of at least 100,000 gallons per day.",
+      "schedule": "Annual",
+      "report": "Register under the Alabama Water Use Reporting Program and report water use. Test pump capacity even if actual demand is lower.",
+      "public_access": "ADECA publishes instructions and blank forms. A certificate shows registration. Look separately for withdrawals.",
+      "request": "the declaration of beneficial use, certificate and annual water use returns for each intake",
+      "sources": [
+        "https://adeca.alabama.gov/water-management/",
+        "https://adeca.alabama.gov/water-management/forms-and-links/"
+      ]
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "route": "Permit check",
+      "access": "Index",
+      "filer": "Appropriator → DNR",
+      "trigger": "Check whether the campus holds a water right or a temporary authorization. Match the point of diversion to the site.",
+      "schedule": "Check the instrument",
+      "report": "Read the authorization for quantity, term and measurement conditions. A general industrial filing frequency remains unverified.",
+      "public_access": "DNR maps rights and reservations and provides summary reports. Map coverage has gaps. A right shows the legal claim, not pumping.",
+      "request": "the authorization, amendments and any diversion logs submitted under its conditions",
+      "sources": [
+        "https://dnr.alaska.gov/mlw/water/data/map/"
+      ]
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "route": "Withdrawal",
+      "access": "Index",
+      "filer": "Right or permit holder → ADWR",
+      "trigger": "Check the right type in an Active Management Area or Irrigation Non-expansion Area. Start with the provider for purchased water.",
+      "schedule": "Annual for covered rights",
+      "report": "File even for a zero-use year. Separate a groundwater right from the utility’s system report, which can include deliveries and effluent.",
+      "public_access": "ADWR links prior annual reports and filing status by groundwater right. Check the right holder before attributing a volume to a campus.",
+      "request": "the right number, filed pumping totals and separate provider delivery records",
+      "sources": [
+        "https://www.azwater.gov/ama/online-annual-reporting",
+        "https://www.azwater.gov/cws/cws-frequently-asked-questions"
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Groundwater user → state or local registration office",
+      "trigger": "Groundwater withdrawals subject to the registration rule. Check exemptions for the particular well.",
+      "schedule": "By March 1",
+      "report": "Report withdrawals for the prior water year. Keep well registration separate from a surface diversion or utility purchase.",
+      "public_access": "The code spells out the filing requirement. A public campus time series was not verified.",
+      "request": "the prior water-year registration, well identifier, reported volume and measurement method",
+      "sources": [
+        "https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=42&levelType=section&partID=385&sectionID=22272&subChapterID=95&subPartID=3603&titleID=15"
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "route": "Data center",
+      "access": "Request",
+      "filer": "Operator → supplier and city or county",
+      "trigger": "Under AB 2619, check the local business license, equivalent instrument or permit. Separate the diversion obligations of the water right holder.",
+      "schedule": "Before application, at application and at renewal",
+      "report": "Provide the supplier and licensing authority with estimated use, source, peak day, peak month and average year. Renewal covers prior calendar-year total and direct use, source types and cooling system. The separate AB 1577 energy filing cannot substitute for these water figures.",
+      "public_access": "Look for the local license record and supplier submission. AB 1577 provides for annual anonymized Energy Commission releases. Individual water statements under AB 2619 need a separate access check. CalWATRS tracks rights and diversions.",
+      "request": "the initial water estimate, renewal statement and any AB 2469 supply assessment, with exempt information separated",
+      "sources": [
+        "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB2619",
+        "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1577",
+        "https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/",
+        "https://www.waterboards.ca.gov/waterrights/water_issues/programs/water_diversion_reporting/",
+        "https://www.waterboards.ca.gov/upward/calwatrs/"
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "route": "Permit check",
+      "access": "Index",
+      "filer": "Well owner or operator → State Engineer",
+      "trigger": "Special case under 2 CCR 402-11 for covered artificial recharge and extraction wells. Check conventional wells separately by division.",
+      "schedule": "Weekly records, annual filing by February 15 unless more frequent",
+      "report": "Keep timing, location, type and amounts of injected and extracted water. A banked quantity needs its own ledger.",
+      "public_access": "Search DWR structures by division and identifier. The index cannot establish a campus water balance.",
+      "request": "the applicable well decree, measurement order, injection and extraction records and any corrections",
+      "sources": [
+        "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=2+CCR+402-11&ruleVersionId=7610#page=11",
+        "https://dwr.state.co.us/Tools/Structures"
+      ]
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Diversion registrant or permittee → DEEP",
+      "trigger": "Authorization above 50,000 gallons in 24 hours, even in a year with no use.",
+      "schedule": "Daily values, annual filing",
+      "report": "Submit operating data. Registrations are due January 31 for the prior calendar year. Check permit terms for other dates.",
+      "public_access": "DEEP provides the form and authorization guidance. Ask for the completed return to distinguish a zero from a missing report.",
+      "request": "the authorization and daily diversion schedule, including dates of zero pumping",
+      "sources": [
+        "https://portal.ct.gov/DEEP/Water/Diversions/Water-Diversion-Reporting"
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Allocation permit holder → DNREC",
+      "trigger": "Water allocation permit for industrial, commercial or public supply withdrawals.",
+      "schedule": "Monthly values, annual filing",
+      "report": "Report production for each well or intake and the system total. Other fields can include transfers, levels and losses.",
+      "public_access": "The agency explains the reporting process. Reconcile the system summary to its underlying wells before using either figure.",
+      "request": "the facility worksheets, system summary and transfer schedule under the allocation permit",
+      "sources": [
+        "https://dnrec.delaware.gov/water/commercial-government/water-allocation/reporting/"
+      ]
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "route": "Data center",
+      "access": "Request",
+      "filer": "Applicant → water management district or DEP",
+      "trigger": "Check the large-scale definition, including peak load and colocation. For the inventory and plan the requested allocation must average at least 100,000 gallons per day.",
+      "schedule": "At application",
+      "report": "Provide sources, amounts and losses by use plus a conservation plan covering recycling, leaks, fixtures and training. Check hearing and reclaimed-water conditions separately.",
+      "public_access": "Look in the consumptive use permit file. A proposed allocation tells you what was sought. Actual withdrawals require operating records.",
+      "request": "the inventory, conservation plan, hearing record, final allocation and subsequent monitoring returns",
+      "sources": [
+        "https://flsenate.gov/Laws/Statutes/2026/0373.262"
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Groundwater permit holder → EPD",
+      "trigger": "Check the nonfarm groundwater permit and the aquifers tapped. A water purchase follows a different record trail.",
+      "schedule": "Monthly values, normally semiannual filing",
+      "report": "Report well and aquifer identifiers, use and monthly quantity by aquifer. Check the permit for a different reporting schedule.",
+      "public_access": "The groundwater rules identify fields to request. Compare them with the actual permit and operating reports.",
+      "request": "the permit, semiannual aquifer returns and any required conductance analyses",
+      "sources": [
+        "https://rules.sos.ga.gov/Download_pdf.aspx/?dept=Departments&pdf=Department+391+RULES+OF+GEORGIA+DEPARTMENT+OF+NATURAL+RESOURCES&st=GASOS&year=2026#page=685"
+      ]
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Well or stream diversion owner → Commission on Water Resource Management",
+      "trigger": "Identify the operator of the well or diversion, including a supplier serving multiple customers.",
+      "schedule": "Monthly",
+      "report": "Report use. Well records include pumpage, water level, temperature and chloride or conductivity. Keep chemistry distinct from volume.",
+      "public_access": "The commission describes its database and forms. A reporter login does not establish public access to raw rows.",
+      "request": "monthly pumpage, pump-off levels and water quality readings keyed to the well number",
+      "sources": [
+        "https://dlnr.hawaii.gov/cwrm/info/waterusereport/"
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "route": "Permit check",
+      "access": "Index",
+      "filer": "Water user → measurement district or watermaster",
+      "trigger": "For construction beginning on or after July 1, 2026, § 42-252 restricts consumptive cooling unless supplied by a municipal, water district or water and sewer district system. Check the source and measurement district.",
+      "schedule": "District-specific",
+      "report": "Check the measurement order, device standard and who reads the diversion. A uniform campus reporting interval remains unverified.",
+      "public_access": "IDWR lists measurement districts and watermaster methods. Seek findings on new appropriations or transfers. The cooling restriction alone does not establish public meter access.",
+      "request": "the district order, device inspection and annual diversion record by water right",
+      "sources": [
+        "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0895.pdf#page=1",
+        "https://idwr.idaho.gov/wr-administration/water-measurement-districts/",
+        "https://idwr.idaho.gov/wp-content/uploads/sites/2/districts/WDOM_IV_2025.pdf#page=39"
+      ]
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Facility → Illinois State Water Survey",
+      "trigger": "Single or combined high-capacity wells or surface intakes able to pump at least 70 gallons per minute.",
+      "schedule": "Annual",
+      "report": "Report water use to the inventory. Include combined capacity when deciding whether the reporting threshold is met.",
+      "public_access": "The survey publishes reporting guidance. Ask about industrial confidentiality and the smallest available geographic summary.",
+      "request": "the inventory entry and releasable monthly volumes, or county totals if site figures are restricted",
+      "sources": [
+        "https://water-supply.isws.illinois.edu/resources/water-use-reporting/frequently-asked-questions/"
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "route": "Withdrawal",
+      "access": "Volumes",
+      "filer": "Facility owner → DNR",
+      "trigger": "Combined capacity across sources and methods exceeds 100,000 gallons in one day.",
+      "schedule": "Annual",
+      "report": "Register the significant withdrawal facility and report water use. Separate groundwater from surface sources.",
+      "public_access": "DNR offers free registered facility and reported use data. Look up the owner as well as the campus brand.",
+      "request": "facility registration, source-level withdrawals and any amended returns for the selected year",
+      "sources": [
+        "https://www.in.gov/dnr/water/water-availability-use-rights/significant-water-withdrawal-facility-data/"
+      ]
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Water use permit holder → DNR",
+      "trigger": "Check the permit number and reporting instructions for the source. A municipal account may instead be part of the supplier’s return.",
+      "schedule": "Annual",
+      "report": "The DNR return records totals and units. Look for meter readings or pumping rate and time before treating a volume as measured.",
+      "public_access": "The public form shows the reporting fields. A filled return and its calculation method require a separate check.",
+      "request": "the completed water use report, original units, meter readings and any rate and runtime calculations",
+      "sources": [
+        "https://www.iowadnr.gov/media/5664/download?inline=#page=1"
+      ]
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Right or permit owner → Division of Water Resources",
+      "trigger": "K.S.A. 82a-732 covers non-domestic beneficial use rights and permits. For a qualified data center also check the SB 98 incentive commitment to conserve, reuse and replace water.",
+      "schedule": "Annual by March 1",
+      "report": "Report the previous calendar year for the right. Match points of diversion and use before totaling related filings.",
+      "public_access": "The agency explains its collection and publication program. Check whether the record concerns the supplier or an industrial right.",
+      "request": "the water use return by file number, meter evidence and any incentive compliance records on reuse",
+      "sources": [
+        "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-124-SB-98.html",
+        "https://www.agriculture.ks.gov/home/showpublisheddocument/12800/638869635101370000#page=23",
+        "https://www.agriculture.ks.gov/home/showpublisheddocument/1916/638457633765300000#page=1"
+      ]
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Permit holder → Division of Water",
+      "trigger": "Check the average rate, exemptions and irregular withdrawals under 401 KAR 4:010. Above 10,000 gallons per day on average generally requires a permit.",
+      "schedule": "Daily log and monthly filing for steady withdrawals",
+      "report": "Report monitoring results. For irregular withdrawals the division can set recording frequency. Check the permit at the exact threshold.",
+      "public_access": "The regulation identifies the forms. The permit establishes terms and the monthly submission shows operation.",
+      "request": "the withdrawal permit, monitoring results and withdrawal reports, including irregular-use conditions",
+      "sources": [
+        "https://apps.legislature.ky.gov/law/kar/downloads/docs/3576/document.engrossed.pdf#page=2",
+        "https://eec.ky.gov/Environmental-Protection/Water/Protection/Pages/WaterWithdrawal.aspx"
+      ]
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "route": "Permit check",
+      "access": "Request",
+      "filer": "Well owner → relevant water authority",
+      "trigger": "Check the territorial scope and local authority before applying a well registration rule. Establish who actually pumps the water.",
+      "schedule": "Registration and permit review",
+      "report": "Identify the well, driller record and ownership history. Check the district for any production reporting or meter requirement.",
+      "public_access": "Well registration can identify the source. A statewide operating return for every data center remains unverified.",
+      "request": "well registration, applicable district rules and any monthly pumpage submissions",
+      "sources": [
+        "https://www.denr.louisiana.gov/assets/OC/env_div/gw_res/LAC56_REGWATERWELLS.pdf#page=1",
+        "https://legis.la.gov/legis/Law.aspx?d=95419"
+      ]
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "route": "Withdrawal",
+      "access": "Restricted step",
+      "filer": "Withdrawer → DEP",
+      "trigger": "Check the source-specific threshold and exemptions. The stream threshold can change with drainage area.",
+      "schedule": "Annual by December 1",
+      "report": "For covered withdrawals file under Title 38 § 470-D. Volumes may be estimates or reported in ranges.",
+      "public_access": "Individual reports under this article are confidential. Ask for existing aggregates and check if other permits have separate public records.",
+      "request": "existing watershed summaries, methods for aggregation and releasable permits, excluding confidential individual returns",
+      "sources": [
+        "https://www.maine.gov/dep/water/swup/report.html",
+        "https://legislature.maine.gov/statutes/38/title38sec470-D.html"
+      ]
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "route": "Data center",
+      "access": "Publication rule",
+      "filer": "Developer and state task force",
+      "trigger": "Check the 25 MW facility or expansion test and alternative large-load definition. Review starts with a state engagement request, referral or voluntary determination request.",
+      "schedule": "Annual filing with monthly data",
+      "report": "Under Executive Order 01.01.2026.16 § G, commitments include reporting. Agencies must condition engagement where lawful. Separate withdrawals and consumption by source and use. Agencies can cross-check utility and permit records. Material misstatements trigger reassessment.",
+      "public_access": "The order calls for a monthly updated public dashboard with projections, commitments, annual reports and reasons for withholding. Trade secrets can be protected. Actual posted returns were not verified.",
+      "request": "the determination, signed commitments, annual performance filing and reasons for each withheld field",
+      "sources": [
+        "https://regs.maryland.gov/us/md/exec/comar/01.01.2026.16"
+      ]
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "route": "Data center",
+      "access": "Request",
+      "filer": "Permit applicant → state agencies",
+      "trigger": "Executive Order 658 addresses projects with peak electric demand exceeding 25 MW. Check MassDEP permits and community agreement terms.",
+      "schedule": "Application attestation and annual guidance",
+      "report": "The order directs agencies to establish annual disclosure guidance and water compliance protocols. Applicants attest to future reporting. Separately, an industrial holder of a Water Management Act permit or registration files annual withdrawals.",
+      "public_access": "Seek the application attestation, applicable guidance and agreement. Guidance instructions alone cannot confirm a published operating return.",
+      "request": "the annual registration or permit return and source-by-source withdrawal schedule",
+      "sources": [
+        "https://www.mass.gov/executive-orders/no-658-establishing-requirements-for-responsible-data-center-development-and-operations-in-massachusetts-to-protect-and-support-ratepayers-communities-and-the-environment",
+        "https://www.mass.gov/how-to/water-management-act-program-annual-reporting"
+      ]
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Registrant or permittee → EGLE",
+      "trigger": "Check MCL 324.32705 registration or a 32723 permit, exceptions and duplicate filing provisions.",
+      "schedule": "Annual by April 1",
+      "report": "Section 32707 calls for annual and monthly withdrawal amounts and rates, source and well information. Review subsection 8 for alternate fields.",
+      "public_access": "Subsection 6 protects specified information under 1(h), with an adverse-impact qualification. Assess the volume fields separately.",
+      "request": "the annual and monthly withdrawal amounts and rates under subsection 1(a), with protected details removed",
+      "sources": [
+        "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-324-32707"
+      ]
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "route": "Data center",
+      "access": "Restricted step",
+      "filer": "Developer and appropriation permittee → DNR",
+      "trigger": "For preapplication review check the statutory data center definition, proposed consumption above 100 million gallons per year and need for a new individual permit or amendment.",
+      "schedule": "Preapplication, then annual permit return by February 15",
+      "report": "DNR may request supply information. Separately, appropriation permittees keep monthly records for each installation and report source quantities and applicable levels. A supplier may hold the permit.",
+      "public_access": "Exchanges under § 103G.265’s data center preapplication subdivision are nonpublic. Check the issued permit and regular operating returns independently.",
+      "request": "the issued appropriation permit and annual monthly-use record under Rule 6115.0750, separate from preliminary exchanges",
+      "sources": [
+        "https://www.revisor.mn.gov/statutes/2025/cite/103G.265",
+        "https://www.revisor.mn.gov/rules/6115.0750/"
+      ]
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "route": "Data center",
+      "access": "Request",
+      "filer": "Project proponent → MDEQ",
+      "trigger": "Proposed surface or groundwater use requires notification. Check authorization before using a new or existing cooling source.",
+      "schedule": "Before use and as permits require",
+      "report": "Evaluate effects on drinking supplies. If discharging to a public treatment plant, check acceptance and the pretreatment determination. Recurring quantity reporting depends on the instrument.",
+      "public_access": "MDEQ describes a 30-day notice for new pretreatment permits. A discharge notice cannot establish total intake.",
+      "request": "the withdrawal evaluation, source authorization, pretreatment determination and operating monitoring conditions",
+      "sources": [
+        "https://www.mdeq.ms.gov/wp-content/uploads/2026/08/Data_Center-1.pdf#page=1"
+      ]
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Major water user → DNR",
+      "trigger": "Production capacity of at least 100,000 gallons per day across wells and surface intakes.",
+      "schedule": "Annual by March 31",
+      "report": "Register and report volume used in the prior year. Registration is an inventory step, separate from an authorization.",
+      "public_access": "DNR publishes the registration criteria. Seek the reported volume rather than relying on the system’s maximum capacity.",
+      "request": "the major user registration and annual use by source and month where recorded",
+      "sources": [
+        "https://dnr.mo.gov/water/business-industry-other-entities/reporting/major-water-users/registration"
+      ]
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "route": "Permit check",
+      "access": "Index",
+      "filer": "Appropriator → DNRC",
+      "trigger": "Read the particular right and any compact conditions. Some instruments leave metering to department discretion.",
+      "schedule": "As specified in the right",
+      "report": "Check whether a measurement condition was activated and whether it requires a return. The state’s example form captures meter details and readings.",
+      "public_access": "DNRC publishes measurement materials and individual conditions. The form explicitly has limited applicability.",
+      "request": "the abstract, measurement condition, activation notice and dated readings filed under that right",
+      "sources": [
+        "https://dnrc.mt.gov/Water-Resources/Compacts/Water-Measurement-Report-01.pdf#page=1",
+        "https://dnrc.mt.gov/_docs/water/Distribution/2025/E056-Teton-River-Priority-Date-Index-Commissioner-Remarks.pdf#page=143"
+      ]
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "route": "Data center",
+      "access": "Summary",
+      "filer": "Owner or operator → DWEE and legislative Natural Resources Committee",
+      "trigger": "Neb. Rev. Stat. § 70-1506 covers qualifying computing facilities with peak electricity demand of at least 10 MW.",
+      "schedule": "Annual by September 30",
+      "report": "Report annual water usage alongside power demand, ownership, location, size, exemptions, incentives and conservation measures. The statute’s water field alone does not resolve withdrawal versus consumption.",
+      "public_access": "DWEE publishes a range for the three largest reported users in its resource hub. Seek the underlying return to identify the accounting basis. The separate public power posting clause concerns cryptocurrency energy.",
+      "request": "the § 70-1506(6) report, definition of water usage, reporting period and any utility reconciliation",
+      "sources": [
+        "https://www.nebraskalegislature.gov/laws/statutes.php?statute=70-1506",
+        "https://dwee.nebraska.gov/data-center-resources-hub"
+      ]
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "route": "Permit check",
+      "access": "Request",
+      "filer": "Right holder → State Engineer",
+      "trigger": "Check permit terms and groundwater basin orders. Special basin rules can apply even where the original permit is silent.",
+      "schedule": "Monthly, quarterly or annual by condition",
+      "report": "Submit meter readings according to the governing requirement. Identify the meter and its units before differencing cumulative readings.",
+      "public_access": "The online Meters Database has a reporting account process. The Division’s open water data are a separate resource.",
+      "request": "the applicable basin order, permit conditions and accepted meter readings with replacement dates",
+      "sources": [
+        "https://water.nv.gov/uploads/meters-database-docs/MetersDatabaseFAQs.pdf#page=2",
+        "https://water.nv.gov/data"
+      ]
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "User → DES",
+      "trigger": "At one property or business, over 20,000 gallons per day averaged across seven days or over 600,000 gallons in 30 days. Check withdrawals, discharges and transfers.",
+      "schedule": "Registration and use-specific reporting",
+      "report": "Register qualifying flows separately from permitting. Check Env-Wq 2102 for ongoing, intermittent and limited uses before setting a due date.",
+      "public_access": "The law and forms identify what to look for. Do not net withdrawals against discharges to test coverage.",
+      "request": "the registration, use category and periodic source, transfer and discharge returns",
+      "sources": [
+        "https://www.gc.nh.gov/rsa/html/L/488/488-3.htm",
+        "https://www.des.nh.gov/sites/g/files/ehbemt341/files/documents/2020-01/Env-Wq%202102.pdf#page=2"
+      ]
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "route": "Data center",
+      "access": "Publication rule",
+      "filer": "Owner or operator → Board of Public Utilities",
+      "trigger": "Check the computing facility definition and narrow internal health-care exclusion in P.L. 2026, c. 75. State incentive recipients have extra duties.",
+      "schedule": "Semiannual for three years from first submission",
+      "report": "First filing within three months of August 27, 2026 for sites operating at least a year then, six months otherwise. Report total and peak daily water input in cubic meters, source shares, potable or reclaimed supply and applicable service agreements. The board decides whether to extend reporting.",
+      "public_access": "The board must post subsection b information within 30 days of receipt. Subsection c performance and sustainability fields, including water usage effectiveness for incentive recipients, are confidential except in anonymous groups of at least five facilities. Live postings were not confirmed.",
+      "request": "the published subsection b report, filing date, substantial-change notices and any public five-facility aggregates",
+      "sources": [
+        "https://pub.njleg.state.nj.us/Bills/2026/AL26/75_.PDF#page=1",
+        "https://nj.gov/governor/news/2026/approved/20260827a.shtml",
+        "https://dep.nj.gov/watersupply/water-allocation/water-allocation-permits-registrations-utilization/",
+        "https://dep.nj.gov/wp-content/uploads/rules/rules/njac7_19.pdf#page=30"
+      ]
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "route": "Permit check",
+      "access": "Index",
+      "filer": "Right holder → Office of the State Engineer",
+      "trigger": "Check the permit, groundwater basin and applicable metering order. Device standards alone do not establish a filing duty.",
+      "schedule": "As ordered",
+      "report": "Check the meter specification, cumulative readings and reporting interval in the order. Use the applicable meter submission system.",
+      "public_access": "The office links water rights research separately from online meter entry. Confirm whether readings are available for the selected point.",
+      "request": "the water right file, meter order, installation record and submitted readings by point of diversion",
+      "sources": [
+        "https://ose.nm.gov/Meter/index.php",
+        "https://www.ose.nm.gov/Meter/standards.php"
+      ]
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "route": "Withdrawal",
+      "access": "Volumes",
+      "filer": "System operator → DEC",
+      "trigger": "Nonagricultural systems capable of at least 100,000 gallons per day across surface or groundwater. Check exemptions.",
+      "schedule": "Annual",
+      "report": "Report the prior calendar year using the withdrawal reporting form. Locate the permit holder if the campus buys its water.",
+      "public_access": "New York publishes a facility withdrawal data view. Verify years and units and check whether the named facility supplies other customers.",
+      "request": "the annual report, source breakdown and any revisions to the facility record",
+      "sources": [
+        "https://dec.ny.gov/environmental-protection/water/water-quantity",
+        "https://data.ny.gov/stories/en/s/Water-Withdrawals-by-Facility-Data-Lens/u67g-ezwz"
+      ]
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Nonagricultural withdrawer → DEQ",
+      "trigger": "Check the 100,000 gallon per day registration threshold and any special basin requirements. A local supply plan is a separate record.",
+      "schedule": "Annual for registrants",
+      "report": "Register and report water use. When a supplier holds the registration, check its planning submissions separately.",
+      "public_access": "DEQ distinguishes supply planning from reported usage. Ask for actual industrial sales as well as forecast demand.",
+      "request": "the withdrawal registration, annual usage return and relevant local water supply plan tables",
+      "sources": [
+        "https://www.deq.nc.gov/about/divisions/water-resources/water-planning/water-supply-planning/water-use-reporting"
+      ]
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Conditional or perfected permit holder → DWR",
+      "trigger": "Look for industrial appropriation permits. Check temporary and emergency authorizations separately.",
+      "schedule": "Annual per permit",
+      "report": "Report use under each conditional or perfected permit. Avoid carrying temporary construction demand into normal operations.",
+      "public_access": "DWR describes annual forms and the permit system. A mailed reporting form cannot establish actual use.",
+      "request": "the permit number, annual use form, reported units and any separate temporary-use authorizations",
+      "sources": [
+        "https://www.dwr.nd.gov/reg_approp/waterpermits/",
+        "https://www.swc.nd.gov/permitlink/4dcgi/wateruseinfo"
+      ]
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "route": "Withdrawal",
+      "access": "Volumes",
+      "filer": "Facility owner → ODNR",
+      "trigger": "Combined capacity above 100,000 gallons per day. Utility purchases may appear only at the upstream withdrawal facility.",
+      "schedule": "Annual by March 1",
+      "report": "Register and report all water withdrawn in the calendar year. Registration does not confer permission to withdraw.",
+      "public_access": "The ODNR locator provides withdrawal facility data. Compare the registered operator with the campus before attributing volumes. Sewer flows answer a different question.",
+      "request": "the registration, annual withdrawal return, intake records and separate monthly utility deliveries",
+      "sources": [
+        "https://ohiodnr.gov/discover-and-learn/safety-conservation/about-odnr/water-resources/water-inventory-planning/withdrawal-reporting-facility-registration/withdrawal-reporting-facility-registration",
+        "https://ohiodnr.gov/discover-and-learn/safety-conservation/about-odnr/water-resources/water-inventory-planning/water-facility-locator"
+      ]
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Permit holder → Water Resources Board",
+      "trigger": "Check the appropriative permit and any separate conditions for the facility’s sources.",
+      "schedule": "Annual, deadline on form",
+      "report": "OWRB issues reporting forms in January. Return within the specified period. Check the different consequences of nonfiling for the right in question.",
+      "public_access": "The board provides filing instructions. Request the completed return to distinguish use from unused authorization.",
+      "request": "annual water use returns, units, amendments and notices of missing reports",
+      "sources": [
+        "https://oklahoma.gov/owrb/water-permitting/file-a-water-use-report.html"
+      ]
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Public entity or covered private permit holder → OWRD",
+      "trigger": "Public bodies listed by the state report annually. Check private water permits for measurement and reporting conditions.",
+      "schedule": "Monthly by diversion, annual filing",
+      "report": "Use the water year ending September 30. Keep actual diversions distinct from any amount delivered to an individual utility customer.",
+      "public_access": "OWRD describes reporting by diversion. A municipal filing alone will rarely isolate an industrial connection.",
+      "request": "each diversion return, permit measurement condition and any existing large-customer sales schedule",
+      "sources": [
+        "https://www.oregon.gov/owrd/programs/WaterRights/Reporting/WUR/Pages/default.aspx"
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "route": "Data center",
+      "access": "Publication rule",
+      "filer": "Operating data center → DEP",
+      "trigger": "Fiscal Code §§ 1812–1816-B cover facilities, campuses or connected arrays predominantly housing working servers or similar storage with peak electric demand of at least 10 MW. The separate Chapter 110 purchase test is above a 30-day average of 100,000 gallons per day, or 10,000 in a critical planning area.",
+      "schedule": "Annual by July 1 starting in 2027",
+      "report": "Break down prior-year consumption and maximum-day demand by month, source and cooling versus other use. Include next-year estimates and efficiency measures. Nonfiling carries a $10,000 daily penalty until submission.",
+      "public_access": "DEP must publish annual aggregate trends. Proprietary information is exempt. Aggregated and anonymized data must be public. Separately, the Water Quantity Report by Source shows monthly withdrawals and interconnection volumes.",
+      "request": "public annual trends, releasable peak-day fields and the Chapter 110 withdrawal and purchase schedules",
+      "sources": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0021..HTM",
+        "https://www.pa.gov/content/dam/copapwp-pagov/en/governor/documents/eo2026_05_protecting%20pennsylvania%20consumers%20from%20data%20center%20impacts_final_executed.pdf",
+        "https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water/interstate-water-resources-management-division/state-water-plan/registration-and-reporting",
+        "https://www.pa.gov/agencies/dep/data-and-tools/reports/water-reports"
+      ]
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "route": "Supplier",
+      "access": "Summary",
+      "filer": "Water supplier → Water Resources Board",
+      "trigger": "Suppliers producing more than 50 million gallons a year prepare water supply system management plans.",
+      "schedule": "Planning cycle",
+      "report": "Review production, demand and supply assumptions. This route does not establish a recurring filing by an individual data center.",
+      "public_access": "The board explains supplier plans and the WUNDR data project. Check what portions are releasable before relying on a plan.",
+      "request": "the public plan summary, recent production and demand tables and any industrial customer totals",
+      "sources": [
+        "https://wrb.ri.gov/work_programs_wssmp.html",
+        "https://water.ri.gov/index.html"
+      ]
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "route": "Withdrawal",
+      "access": "Summary",
+      "filer": "Withdrawer → DES",
+      "trigger": "At least 3 million gallons in any month from surface or groundwater under the state reporting program.",
+      "schedule": "Annual",
+      "report": "Register and report use. Check the month of highest demand even where the annual average looks small.",
+      "public_access": "DES posts annual water-use reports. A regional industrial total cannot identify the contribution of one facility.",
+      "request": "the registration and monthly withdrawal schedule used in the annual summary",
+      "sources": [
+        "https://des.sc.gov/sites/des/files/Documents/BOW/2023_AnnualWaterUseReport.pdf#page=14",
+        "https://www.des.sc.gov/programs/bureau-water/surface-water-withdrawals/surface-groundwater-annual-water-use-report"
+      ]
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "route": "Data center",
+      "access": "Index",
+      "filer": "Operator → local water providers",
+      "trigger": "Check the SB 135 data center definition including peak demand of at least 10 MW.",
+      "schedule": "Before operations",
+      "report": "Notify each local provider of projected consumption. Each provider assesses compatibility with local supply and returns its determination in writing. Verify actual service volumes separately.",
+      "public_access": "Ask the provider or approving board for the notice and finding. The state rights search identifies appropriations. Neither route establishes a monthly operating series.",
+      "request": "the projected consumption notice, written supply compatibility findings and any subsequent delivery records",
+      "sources": [
+        "https://sdlegislature.gov/api/Documents/306610.html",
+        "https://danr.sd.gov/OfficeOfWater/WaterRights/Wateruse/default.aspx",
+        "https://danr.sd.gov/OfficeOfWater/WaterRights/Databases/WaterRights.aspx"
+      ]
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Withdrawer → TDEC",
+      "trigger": "Check withdrawals of at least 10,000 gallons on any day and applicable exemptions. Identify whether the reporting entity is a public system.",
+      "schedule": "Monthly for public systems, annual by February 15 otherwise",
+      "report": "Public systems submit pumpage reports. Other covered systems submit the withdrawal registration form electronically.",
+      "public_access": "TDEC describes two different submissions. Ask for utility delivery records separately if the site does not pump.",
+      "request": "the applicable pumpage reports or withdrawal registration returns and source identifiers",
+      "sources": [
+        "https://www.tn.gov/environment/program-areas/wr-water-resources/water-quality/water-withdrawal-registration-program.html"
+      ]
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "route": "Data center",
+      "access": "Index",
+      "filer": "Surveyed operator → Texas Water Development Board",
+      "trigger": "Water Code § 16.012(m) covers survey recipients. The 2026 digital infrastructure cycle covered recipients operating in 2025, including part-year operations.",
+      "schedule": "Annual for surveyed facilities",
+      "report": "Report prior calendar-year operating water use. Exclude construction water from this survey. An inactive project should correct its status.",
+      "public_access": "TWDB links a filing status lookup, report 19. Missing responses can reflect duplicate names or uncertain operations. Status cannot establish a volume.",
+      "request": "the industrial survey response and amendments, distinguishing operating water from construction supply",
+      "sources": [
+        "https://www.twdb.texas.gov/waterplanning/waterusesurvey/digitalinfrastructure.asp"
+      ]
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "route": "Data center",
+      "access": "Publication rule",
+      "filer": "Operator → Division of Water Rights",
+      "trigger": "Check § 73-5-8.3’s full facility definition, including at least 10,000 square feet, at least 75 acre-feet per year and new operation on or after July 1, 2026.",
+      "schedule": "90–360 days before construction, then annually by July 1",
+      "report": "File the withdrawal estimate and discharge and reuse plans. After opening report prior-year withdrawals and conservation efforts. An incomplete return left unresolved after notice can lead to fines up to $100 per day.",
+      "public_access": "State law calls for individual withdrawal figures by September 1. Protected details can be aggregated by county. The posted project rows reviewed here are estimates. Confirm the reporting year before comparing.",
+      "request": "the public withdrawal amount, report year and any corrected return, excluding protected details",
+      "sources": [
+        "https://le.utah.gov/xcode/Title73/Chapter5/C73-5-S8.3_2026050620260506.pdf#page=3",
+        "https://waterrights.utah.gov/data-centers/",
+        "https://waterrights.utah.gov/data-centers/reports/"
+      ]
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Surface water withdrawer → Agency of Natural Resources",
+      "trigger": "At least 10,000 gallons in 24 hours or 150,000 gallons in 30 days. Check the exceptions in 10 V.S.A. § 1042.",
+      "schedule": "Annual by January 15",
+      "report": "Register the withdrawal and file the following year. Treat surface and groundwater as separate regulatory routes.",
+      "public_access": "The statute identifies registration and report fields. Check whether another program receives the data for an exempt withdrawal.",
+      "request": "surface water registrations, annual withdrawals and any alternate filing relied upon under an exception",
+      "sources": [
+        "https://legislature.vermont.gov/statutes/section/10/041/01042"
+      ]
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "route": "Supplier",
+      "access": "Summary",
+      "filer": "Reporting off-site supplier → State Water Control Board",
+      "trigger": "From January 1, 2027, check the supplier’s reporting duty and whether the qualifying data center holds a DEQ air permit.",
+      "schedule": "Monthly figures or quarterly fallback on the regular reporting schedule",
+      "report": "Separate potable and reclaimed deliveries by category. Quarterly totals are allowed if monthly data are unavailable. A supplier category does not resolve an individual meter or consumptive loss.",
+      "public_access": "Loudoun publishes group figures. For a public utility affiliated with a political subdivision, § 2.2-3705.7(7) protects account information but carves out amounts supplied and money charged or paid. Other exclusions can apply. Check requester eligibility under § 2.2-3704. Seek nonexcluded portions under § 2.2-3704.01.",
+      "request": "existing monthly service volumes and charges, with protected account identifiers removed, plus available potable and reclaimed category totals",
+      "sources": [
+        "https://law.lis.virginia.gov/admincode/title9/agency25/chapter200/section40/",
+        "https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3705.7/",
+        "https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704.01/",
+        "https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704/",
+        "https://www.loudounwater.org/data-center-water-use"
+      ]
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "route": "Permit check",
+      "access": "Request",
+      "filer": "Water right holder → Ecology",
+      "trigger": "Review the water right, administrative order or court order to determine required measurement and reporting.",
+      "schedule": "Often January 31, check the order",
+      "report": "Use Ecology’s recording forms from 2026 unless only recording annually. Preserve units, multipliers and totalizer readings. Annual-only records report total use.",
+      "public_access": "Ecology provides forms and a secure filing process. Request submitted records separately from the user account.",
+      "request": "the metering order, device documentation, totalizer readings and annual usage form",
+      "sources": [
+        "https://www.ecology.wa.gov/regulations-permits/reporting-requirements/recording-and-reporting-water-use"
+      ]
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "route": "Withdrawal",
+      "access": "Request",
+      "filer": "Large-quantity user → DEP",
+      "trigger": "More than 300,000 gallons withdrawn in any 30 days for the industrial threshold in § 22-26-2. Check exemptions.",
+      "schedule": "Survey and registration",
+      "report": "Register use and complete the survey under § 22-26-6. Check the current survey instructions for the reporting period. False or missing information can trigger penalties.",
+      "public_access": "The statute establishes a filing trail. Ask which portions can be released and whether a watershed summary exists.",
+      "request": "the registration, releasable survey fields and existing watershed totals for the same period",
+      "sources": [
+        "https://code.wvlegislature.gov/22-26-2/",
+        "https://code.wvlegislature.gov/22-26-6/"
+      ]
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "route": "Withdrawal",
+      "access": "Volumes",
+      "filer": "Registered withdrawer → DNR",
+      "trigger": "Identify registered high-capacity wells and surface withdrawals, including any supplying utility.",
+      "schedule": "Monthly volumes, annual filing",
+      "report": "Measure or estimate each month. Report even if no water was withdrawn. Check method before interpreting precision.",
+      "public_access": "DNR’s water quantity viewer shows withdrawal volumes and locations. Some documents require a separate request.",
+      "request": "the annual withdrawal return with monthly values and method for each source",
+      "sources": [
+        "https://dnr.wisconsin.gov/topic/WaterUse/report.html",
+        "https://dnr.wisconsin.gov/topic/WaterUse/data.html"
+      ]
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "route": "Permit check",
+      "access": "Request",
+      "filer": "Groundwater appropriator → State Engineer",
+      "trigger": "Local example in the Laramie County Control Area. Check the well, use class, order date and any newer conditions.",
+      "schedule": "Order-specific",
+      "report": "The 2015 order addressed meter installation, spacing and adjudication for industrial and other wells. Verify the current reporting term separately.",
+      "public_access": "The state publishes the order history. Meter installation on its own does not establish publicly available readings.",
+      "request": "the current control-area order, adjudication, meter installation and any submitted groundwater totals",
+      "sources": [
+        "https://sites.google.com/wyo.gov/wyomingstateengineersoffice/ground-water/control-areas-and-advisory-boards/laramie-county-ca"
+      ]
+    }
+  ]
+}

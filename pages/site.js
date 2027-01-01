@@ -562,6 +562,7 @@ function navigateTo(id, push){
   if (subpanel && subpanel.hidden) activateSubtab(subpanel.id.replace('panel-', ''));
   // Anchors inside a collapsed <details> can't be scrolled to in all
   // browsers — open the ancestors first, or the target itself if it is one.
+  if (target.classList.contains('dr-card')) target.dispatchEvent(new Event('showstate'));
   if (target.tagName === 'DETAILS') target.open = true;
   let det = target.closest('details');
   while (det) { det.open = true; det = det.parentElement && det.parentElement.closest('details'); }

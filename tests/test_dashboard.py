@@ -1945,3 +1945,39 @@ def test_virginia_utility_records_access_is_field_specific():
     assert "2.2-3704.01" in str(SOURCES_DATA["barriers"])
     assert "No FOIA path" not in str(SOURCES_DATA)
     assert sum(source_counts().values()) == len(rows)
+
+
+def test_disclosure_profiles_cover_all_states_with_a_specific_record_trail():
+    from dashboard import US_STATE_NAMES, DISCLOSURE_ACCESS, load_water_disclosure
+    profiles = load_water_disclosure()["states"]
+    assert len(profiles) == 50
+    assert {p["code"]: p["name"] for p in profiles} == {
+        c: name for c, name in US_STATE_NAMES.items() if c != "DC"
+    }
+    for row in profiles:
+        assert row["access"] in DISCLOSURE_ACCESS
+        assert row["route"] in {"Data center", "Withdrawal", "Permit check", "Supplier"}
+        for key in ("filer", "trigger", "schedule", "report", "public_access", "request"):
+            assert row[key].strip()
+        assert row["sources"] and all(url.startswith("https://") for url in row["sources"])
+    states = {p["code"]: p for p in profiles}
+    assert "confidential" in states["ME"]["public_access"]
+    assert "preapplication" in states["MN"]["public_access"]
+    assert "quarterly" in states["VA"]["schedule"]
+    assert "five facilities" in states["NJ"]["public_access"]
+    assert "10 MW" in states["PA"]["trigger"] and "$10,000" in states["PA"]["report"]
+    assert "September 1" in states["UT"]["public_access"]
+
+
+def test_reporting_instruments_and_profile_rendering():
+    import dashboard as dash
+    bills = {b["bill_id"]: b for b in dash.load_legislation()["bills"]}
+    for key in ("NJ S3379", "NE LB 1010 § 12", "MD EO 01.01.2026.16", "PA Act 21 §§ 1812–1816-B"):
+        assert bills[key]["status"] == "enacted" and bills[key]["verified"]
+    assert bills["CA AB 1577"]["scope"] == ["energy"]
+    body = dash._build_disclosure_html(selected=["PA", "ME"])
+    assert body.count('class="dr-card"') == 2
+    assert body.index('id="rights-PA"') < body.index('id="rights-ME"')
+    assert 'id="dr-first"' not in body
+    row = dict(dash.load_water_disclosure()["states"][0], request="</textarea><script>")
+    assert "&lt;/textarea&gt;&lt;script&gt;" in dash._disclosure_card(row)

@@ -44,6 +44,7 @@ from refdata.loaders import (  # noqa: F401
     load_water_solutions,
     load_water_security,
     load_water_commitments,
+    load_water_disclosure,
 )
 from refdata.registry import (  # noqa: F401
     KIND_TABS,

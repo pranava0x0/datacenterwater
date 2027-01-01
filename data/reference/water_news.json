@@ -1,13 +1,13 @@
 {
-  "last_updated": "2026-12-27",
+  "last_updated": "2027-01-01",
   "description": "Curated headlines about data center water use, regulation, enforcement, and solutions — linked to the tracker's datasets where possible.",
   "items": [
     {
       "id": "california-data-center-laws-signed-2026-09",
       "date": "2026-09-21",
-      "title": "California Signs Seven Data Center Bills; Four Reach Water or Environmental Review",
+      "title": "California Signs Seven Data Center Laws on Water, Energy and Environmental Review",
       "outlet": "Office of Governor Gavin Newsom / California Legislative Information",
-      "summary": "Governor Newsom signed seven data-center bills on September 21, 2026. Four reach water or environmental review: AB 2469 requires a water supply assessment before any local permit and, from 2028, a drought plan, with developers paying for water infrastructure; AB 2619 requires projected and actual water-use disclosure; AB 1577 creates statewide energy and water reporting; and SB 887 revises CEQA treatment. The other three — AB 2383, SB 886 and SB 1168 — address electricity ratemaking and interconnection only.",
+      "summary": "The September 21 package includes AB 2469 on water supply assessments, AB 2619 on water estimates and renewal disclosures, AB 1577 on energy reporting and SB 887 on environmental review.",
       "tags": [
         "regulation",
         "policy",
@@ -15,7 +15,7 @@
       ],
       "source_url": "https://www.gov.ca.gov/2026/09/21/governor-newsom-signs-most-comprehensive-data-center-laws-in-the-nation-providing-communities-more-control-on-water-electricity-and-land-use/",
       "cross_ref_tab": "legislation",
-      "cross_ref_note": "Final status for the four California measures with water or CEQA provisions",
+      "cross_ref_note": "Four measures from the September signing, with separate water and energy reporting routes.",
       "cross_ref_targets": [
         "CA AB 2469",
         "CA AB 1577",

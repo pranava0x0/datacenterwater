@@ -1108,6 +1108,13 @@ def build_records_table(df: pd.DataFrame) -> str:
 # --------------------------------------------------------------------------
 
 
+def build_disclosure_tab() -> str:
+    script = (BASE_DIR / "assets" / "disclosure.js").read_text(encoding="utf-8")
+    return (dash._build_disclosure_html()
+            + '<p class="src-note"><a href="water-disclosure.json" download>Download 50 state profiles (JSON)</a></p>'
+            + f'<script>{script}</script>')
+
+
 def build_states_tab(today: datetime | None = None) -> str:
     """State-by-state view: what moved, who is doing what, and the local table.
 
@@ -2486,6 +2493,7 @@ function navigateTo(id, push){
   if (subpanel && subpanel.hidden) activateSubtab(subpanel.id.replace('panel-', ''));
   // Anchors inside a collapsed <details> can't be scrolled to in all
   // browsers — open the ancestors first, or the target itself if it is one.
+  if (target.classList.contains('dr-card')) target.dispatchEvent(new Event('showstate'));
   if (target.tagName === 'DETAILS') target.open = true;
   let det = target.closest('details');
   while (det) { det.open = true; det = det.parentElement && det.parentElement.closest('details'); }
@@ -2669,6 +2677,8 @@ def build_llms_txt() -> str:
         "",
         "## Water decisions",
         "",
+        f"- [Disclosure & Data Rights]({SITE_URL}#panel-rights) covers selected reporting routes in 50 states. "
+        "See water-disclosure.json for reporting triggers, access limitations, requests and primary sources.",
         f"- [Community water resilience]({SITE_URL}#water-resilience) compares fictional seasonal peak margins and a reuse outage. No local capacity or legal determination is implied.",
         f"- [Check a figure]({SITE_URL}#water-figure) using one source and reporting period. "
         "Missing returns leave consumption unknown. Limits and pledges are separate from observations.",
@@ -3023,6 +3033,7 @@ def _tab_specs() -> list[tuple[str, str, object]]:
     return [
         ("overview", "Overview", build_overview_tab),
         ("check", "Check a project", build_project_check_tab),
+        ("rights", "Disclosure &amp; Data Rights", build_disclosure_tab),
         ("legislation", "Legislation", build_legislation_tab),
         ("states", "States &amp; Localities", build_states_tab),
         ("commitments", "Commitments", build_commitments_tab),
@@ -3181,7 +3192,7 @@ def _index_html(bodies: dict[str, str], srcs: dict[str, str], anchors: dict[str,
   {FOOTER_MOTIF}
   <p class="src-note">Static build {built} · Sources: EPA ECHO DMR, VA DEQ, Ohio EPA,
   Loudoun Water. Treatment plant flows include other customers. ·
-  <a href="llms.txt">Site summary and dataset references</a></p>
+  <a href="llms.txt">llms.txt</a> (site summary and dataset references)</p>
 </div>
 <button type="button" class="to-top" id="to-top" aria-label="Back to top">
 <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
@@ -3232,6 +3243,7 @@ def build_site_files(bodies: dict[str, str] | None = None) -> dict[str, str]:
     files[GRAPH_DATA_PATH.name] = build_graph_data_json()
     files[PROJECT_DATA_PATH.name] = build_project_data_json()
     files[LLMS_TXT_PATH.name] = build_llms_txt()
+    files["water-disclosure.json"] = json.dumps(dash.load_water_disclosure(), ensure_ascii=False, indent=2) + "\n"
     files.update(dataset_files())
     return files
 

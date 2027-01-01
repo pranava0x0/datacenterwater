@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-27",
+  "last_updated": "2027-01-01",
   "note": "State + federal data center water/energy legislation, plus selected regulatory actions and major local zoning decisions. Verified entries had their status confirmed against a primary source (state legislature page, Congress.gov / GovInfo, official sponsor press release) on the listed last_verified date; unverified entries should be re-checked before being relied upon. July 5, 2026 addition: FL SB 484 — enacted (signed May 7, 2026, effective July 1, 2026), ratepayer cost-allocation protections, a 100,000 gal/day reclaimed-water cooling requirement, and preserved local zoning authority; resolves the 'Florida hyperscale data-center regulatory framework' backlog candidate with a confirmed bill number. June 27, 2026 additions: IA HF 2690 (water + energy reporting and a separate data-center electric tariff; introduced) and CT SB 245 (would have repealed Connecticut's data-center tax incentives and added clean-energy/sustainability conditions; failed — died on the Senate calendar). Each bill is enriched with recent_news (up to 3 dated items with source URLs), public_sentiment (a paragraph naming supporters/opponents), general_principles (tagged policy concepts), and a procedural timeline. These fields are best-effort as of last_updated and should be re-verified before being cited. Scope expanded 2026-05-28 to include regulatory rulemakings (OH EPA OHD000001) and major local ordinances (Loudoun ZOAM) that function as de facto data-center policy. August 24, 2026 additions (state/local + federal sweep): TX EO 2026-08 (data center audit) — Abbott's directive gating the ERCOT interconnection queue on a water-and-power audit of ~250-300 projects; VA DEQ Eastern Virginia groundwater study — the delayed Potomac Aquifer report finding no headroom for new industrial withdrawals east of I-95; ME EO 2026-04 (data center advisory council) — the alternative Gov. Mills chose the day the LD 307 veto was sustained; SC S. 724 — annual water-consumption reporting for data centers over 100 MW and 3 MGal/month; and three federal items (WRDA 2026 H.R. 9497, NDAA FY2026 Sec. 1531, H.R. 2940 Advancing Water Reuse Act). The House companion H.R. 9825 was merged into the existing US S. 4213 record rather than entered twice. County and city measures below the first-of-kind threshold live in local_actions.json and render on the States & Localities tab. September 26, 2026 additions: CA AB 2469 (permit-stage water supply assessment, 2028 drought plan, developer-funded water infrastructure; enacted with the 2026-09-21 package); US S. 5054 (Warner: bonus depreciation conditioned on water and power disclosure); seven state executive orders with data-center water terms — KY EO 2026-494 (water harm as a permit-denial ground), LA EO 26-058 (efficiency commitment as a tax-exemption condition), MA EO 658 (MassDEP water and wastewater protocols; community agreements above 25 MW), NE EO 26-17 (incentives closed; water study only), PA EO 2026-05 (annual DEP water reporting from July 2027), VA EO 22 (Eastern Virginia designated a cooling water scarcity area) and WY EO 2026-03 (voluntary closed-loop pillar); KS SB 98 (2025 tax exemption with a water-plan condition); and two failed bills, ID H 897 and VT H.727 (closed-loop mandate, vetoed). The TX PUC survey record gains the 2026-09-24 Attorney General investigation.",
   "bills": [
     {
@@ -682,17 +682,16 @@
       "bill_id": "CA AB 1577",
       "jurisdiction": "California",
       "level": "state",
-      "title": "Data center energy/water reporting",
+      "title": "Data center energy reporting",
       "sponsor": "Assemblymember Rebecca Bauer-Kahan",
-      "summary": "Requires data-center owners to report location, size, PUE, WUE, total water consumption, and on-site fuel use to the California Energy Commission; CEC publishes annual aggregated/anonymized data and adds a data-center electrical-load assessment to the 2029 IEPR.",
+      "summary": "The final Public Resources Code § 25302.10 process covers facilities with at least 10 MW of electrical capacity. Operating disclosures include electricity, power usage effectiveness, cooling degree days, refrigerants and generation. For local water disclosure see AB 2619.",
       "scope": [
-        "water",
         "energy"
       ],
       "status": "enacted",
-      "status_detail": "Signed by Governor Newsom and chaptered 2026-09-21. The final measure requires data-center energy and water reporting to the California Energy Commission and an annual aggregated public release.",
+      "status_detail": "Signed and chaptered September 21, 2026. The commission sets submission procedures and publishes aggregated anonymous information annually.",
       "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1577",
-      "last_verified": "2026-09-21",
+      "last_verified": "2027-01-01",
       "verified": true,
       "confidence": "high",
       "recent_news": [
@@ -729,7 +728,7 @@
       "general_principles": [
         {
           "tag": "Transparency",
-          "note": "Monthly CEC reporting of PUE, WUE, water and energy consumption, onsite generation, and noise."
+          "note": "Operating reports at least annually after energization, generally with monthly breakdowns. The chaptered list omits earlier water fields."
         },
         {
           "tag": "Disclosure",
@@ -783,8 +782,7 @@
           "detail": "Governor Newsom signs AB 1577 into law."
         }
       ],
-      "instrument_type": "bill",
-      "fact_triggers": []
+      "instrument_type": "bill"
     },
     {
       "bill_id": "IA HF 2447",
@@ -1375,15 +1373,15 @@
       "level": "state",
       "title": "Data Center Water and Energy Usage Reporting Act",
       "sponsor": "Sen. M. Teresa Ruiz (D-29); Sen. Raj Mukherji (D-32); co-sponsors Diegnan (D), Beach (D)",
-      "summary": "Requires data center owners/operators to submit semi-annual water and energy usage reports to the NJ Board of Public Utilities for three years. Reports must cover total kWh, IT-equipment energy, water input (cubic meters), and source. State-incentivized facilities must also report PUE, WUE, and renewable energy factor. BPU publishes facility data within 30 days; performance metrics released only in anonymized aggregated form (n≥5).",
+      "summary": "Owners or operators report water and energy to BPU every six months for three years from first filing. Subsection b includes total and peak daily water input in cubic meters, source shares, potable or reclaimed status and applicable public system agreements. BPU posts that information within 30 days of receipt. For incentive recipients, subsection c indicators including water usage effectiveness are confidential except in anonymous aggregates of five or more facilities. Check the limited health-care exclusion.",
       "scope": [
         "water",
         "energy"
       ],
-      "status": "introduced",
-      "status_detail": "Passed Senate March 24, 2026; pending in Assembly committee. Governor's office signaled in May 2026 a preference for harder construction limits before signing.",
-      "source_url": "https://pub.njleg.gov/Bills/2026/S3500/3379_I1.HTM",
-      "last_verified": "2026-05-28",
+      "status": "enacted",
+      "status_detail": "P.L. 2026, c. 75 approved and effective August 27, 2026. The first deadline depends on operating history. The board decides on continuation after the initial reporting period.",
+      "source_url": "https://pub.njleg.state.nj.us/Bills/2026/AL26/75_.PDF#page=1",
+      "last_verified": "2027-01-01",
       "verified": true,
       "confidence": "high",
       "recent_news": [
@@ -1413,8 +1411,8 @@
           "note": "Public posting of facility-level data within 30 days of submission."
         },
         {
-          "tag": "Cost allocation",
-          "note": "Special PUE/WUE disclosure for state-incentivized facilities."
+          "tag": "Disclosure",
+          "note": "Subsection c protects individual incentive-related performance metrics. Release requires anonymous aggregation across at least five facilities."
         }
       ],
       "timeline": [
@@ -1429,6 +1427,11 @@
         {
           "date": "2026-05-27",
           "milestone": "Governor calls for stronger construction limits"
+        },
+        {
+          "date": "2026-08-27",
+          "milestone": "Approved and effective",
+          "detail": "Chapter 75 sets three- and six-month initial deadlines and a 60-day advance notice for substantial changes requiring an update."
         }
       ],
       "instrument_type": "bill",
@@ -5815,6 +5818,111 @@
         "supply",
         "disclose"
       ]
+    },
+    {
+      "bill_id": "MD EO 01.01.2026.16",
+      "instrument_type": "executive-order",
+      "jurisdiction": "Maryland",
+      "level": "state",
+      "title": "Responsible data center development and state engagement",
+      "sponsor": "Office of the Governor",
+      "summary": "Section E review can start through state engagement, referral or voluntary request. Check the 25 MW facility or expansion threshold and alternative large-load definition. Section G calls for annual reports with monthly water withdrawal and consumption by source and use through signed commitments and lawful conditions on state engagement. Agencies may compare filings with permits and utility records. Material misstatements trigger reassessment.",
+      "scope": [
+        "water",
+        "energy"
+      ],
+      "status": "enacted",
+      "status_detail": "Signed 2026-09-23. A public dashboard must identify withheld information and explain why. Existing agreements and commercial protections require separate checks.",
+      "source_url": "https://regs.maryland.gov/us/md/exec/comar/01.01.2026.16",
+      "last_verified": "2027-01-01",
+      "verified": true,
+      "confidence": "high",
+      "general_principles": [
+        {
+          "tag": "Disclosure",
+          "note": "A public dashboard must identify withheld information and explain why. Existing agreements and commercial protections require separate checks."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-09-23",
+          "milestone": "Signed",
+          "detail": "Responsible data center development and state engagement"
+        }
+      ],
+      "recent_news": [],
+      "public_sentiment": "The order gives host jurisdictions and residents a comment channel and calls for recorded reasons when material is withheld. These procedural rights do not establish whether a host community supports a project.",
+      "fact_triggers": []
+    },
+    {
+      "bill_id": "NE LB 1010 § 12",
+      "instrument_type": "bill",
+      "jurisdiction": "Nebraska",
+      "level": "state",
+      "title": "Annual data center reporting under § 70-1506",
+      "sponsor": "Nebraska Legislature",
+      "summary": "Owners or operators of qualifying computing facilities with at least 10 MW peak demand must report to DWEE and the legislative Natural Resources Committee by September 30 each year. Report annual water usage, demand, site details, incentives and conservation measures.",
+      "scope": [
+        "water",
+        "energy"
+      ],
+      "status": "enacted",
+      "status_detail": "Effective 2026-07-18. The filing requirement does not by itself establish public access to individual water returns.",
+      "source_url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=70-1506",
+      "last_verified": "2027-01-01",
+      "verified": true,
+      "confidence": "high",
+      "general_principles": [
+        {
+          "tag": "Disclosure",
+          "note": "The filing requirement does not by itself establish public access to individual water returns."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-07-18",
+          "milestone": "Effective",
+          "detail": "Annual data center reporting under § 70-1506"
+        }
+      ],
+      "recent_news": [],
+      "public_sentiment": "The statute also calls for a community benefit agreement with affected communities. The existence of that requirement alone cannot establish local consent or agreement on the reported figures.",
+      "fact_triggers": []
+    },
+    {
+      "bill_id": "PA Act 21 §§ 1812–1816-B",
+      "instrument_type": "bill",
+      "jurisdiction": "Pennsylvania",
+      "level": "state",
+      "title": "Fiscal Code data center energy and water reporting",
+      "sponsor": "Pennsylvania General Assembly",
+      "summary": "Operating server facilities, campuses and connected arrays meeting the 10 MW peak test must file annually with DEP by July 1 starting in 2027. Include consumption and maximum-day demand by month, source and cooling or other use, efficiency measures and forecasts. Nonfiling carries a daily $10,000 penalty.",
+      "scope": [
+        "water",
+        "energy"
+      ],
+      "status": "enacted",
+      "status_detail": "Signed 2026-07-12. Annual aggregate trends must be published. Proprietary information is exempt and aggregated anonymized data must be available.",
+      "source_url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2026/0/0021..HTM",
+      "last_verified": "2027-01-01",
+      "verified": true,
+      "confidence": "high",
+      "general_principles": [
+        {
+          "tag": "Disclosure",
+          "note": "Annual aggregate trends must be published. Proprietary information is exempt and aggregated anonymized data must be available."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-07-12",
+          "milestone": "Signed",
+          "detail": "Fiscal Code data center energy and water reporting"
+        }
+      ],
+      "recent_news": [],
+      "public_sentiment": "Residents can compare published aggregate trends but cannot assume access to proprietary returns. The reporting law does not measure public opinion about individual campuses.",
+      "fact_triggers": []
     }
   ]
 }

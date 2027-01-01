@@ -24,7 +24,7 @@ from urllib.parse import unquote, urlsplit
 
 VIEWPORTS = {"tablet": (768, 1024), "mobile": (375, 812), "desktop": (1440, 900)}
 KEY_CONTENT = {
-    "overview": "#overview", "check": ".pcheck-input", "legislation": ".theme-grid",
+    "overview": "#overview", "rights": "#rights", "check": ".pcheck-input", "legislation": ".theme-grid",
     "states": ".hero", "commitments": ".commit-metrics", "cwa": "#statute-paths",
     "issues": ".issue-summary", "news": "#news-cards .news-card", "solutions": ".hero",
     "security": ".security-callout", "sources": ".hero", "explore": ".explore-side",
@@ -260,6 +260,34 @@ def resilience_flow(page: Any) -> dict[str, Any]:
     return row
 
 
+def disclosure_flow(page: Any) -> dict[str, Any]:
+    page.click('button[data-tab="rights"]')
+    page.select_option("#dr-first", "ME")
+    page.select_option("#dr-second", "NJ")
+    assert page.locator(".dr-card:visible h3").all_text_contents() == ["Maine", "New Jersey"]
+    page.click("#rights-ME summary")
+    assert "confidential" in page.input_value("#rights-ME textarea")
+    page.click(".dr-browse summary")
+    assert page.locator(".dr-map button").count() == 50
+    page.select_option("#dr-access", "Volumes")
+    assert page.is_disabled('.dr-map button[value="ME"]')
+    page.click('.dr-map button[value="WI"]')
+    assert page.is_visible("#rights-WI")
+    page.click(".dr-ledger button:first-of-type")
+    answer = page.locator(".dr-ledger output")
+    assert "Residual of 0 million" in answer.inner_text()
+    inputs = page.locator(".dr-ledger input")
+    inputs.nth(2).fill("52.2")
+    assert "Residual of 1 million" in answer.inner_text()
+    inputs.nth(3).fill("0")
+    assert "positive IT" in answer.inner_text()
+    inputs.nth(3).fill("100")
+    assert "L/kWh" in answer.inner_text()
+    inputs.nth(1).fill("")
+    assert "Enter all three" in answer.inner_text()
+    return {"overflow_px": page.evaluate("document.documentElement.scrollWidth-innerWidth")}
+
+
 def water_guide_flow(page: Any) -> dict[str, Any]:
     """Exercise the shipped guide, including unknown values and exact thresholds."""
     def field(key: str) -> Any:
@@ -398,6 +426,7 @@ def run(root: Path, out: Path, screenshot_dir: Path | None = None) -> dict[str, 
                         page.screenshot(path=str(screenshot_dir / f"{viewport}-{tab}.png"))
                     return row
                 record(f"tab-{tab}", viewport, tab_flow)
+            record("disclosure-comparison", viewport, lambda: disclosure_flow(page))
             click(page, 'button[data-tab="check"]', "!!document.querySelector('#pcheck-text')")
             page.wait_for_function("!document.querySelector('#pcheck-run').disabled")
             record("assessment-initial-disabled", viewport, lambda: {

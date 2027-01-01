@@ -1296,3 +1296,16 @@ class TestExploreGraphFold:
         css = dashboard._explore_css()
         assert "@media (min-width:761px){.explore-graph-fold>summary{display:none}}" in css
         assert "matchMedia('(max-width:760px)')" in dashboard._explore_js()
+
+
+def test_disclosure_is_lazy_and_download_matches_the_guide():
+    files = _files()
+    body = files["tab-rights.html"]
+    assert 'data-src="tab-rights.html?v=' in files["index.html"]
+    assert "Load Ashburn example" in body and "Load Ashburn example" not in files["index.html"]
+    data = json.loads(files["water-disclosure.json"])
+    assert data == dashboard.load_water_disclosure()
+    for state in data["states"]:
+        assert body.count(f'id="rights-{state["code"]}"') == 1
+    assert 'href="tab-legislation.html#bill-nj-s3379"' in body
+    assert "No FOIA path" not in files["tab-sources.html"]

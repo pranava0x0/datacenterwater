@@ -242,3 +242,13 @@ def clear_caches() -> None:
         _load_water_commitments_cached,
     ):
         fn.cache_clear()
+
+
+@lru_cache(maxsize=2)
+def _load_water_disclosure_cached(path_str: str, signature: tuple) -> dict:
+    return _read_json(path_str, {"states": list})
+
+
+def load_water_disclosure(path: Path = REFERENCE_DIR / "water_disclosure.json") -> dict:
+    """Selected reporting routes and public evidence, outside the instrument registry."""
+    return _load_water_disclosure_cached(str(path), file_signature(path))

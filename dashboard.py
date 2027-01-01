@@ -53,6 +53,7 @@ from refdata.loaders import (  # noqa: F401
     load_water_solutions,
     load_water_security,
     load_water_commitments,
+    load_water_disclosure,
 )
 from refdata.graph import (  # noqa: F401
     EDGE_KIND_LABELS,
@@ -4990,6 +4991,154 @@ def _overview_local_wave(today: datetime, window_days: int = OVERVIEW_WINDOW_DAY
     return sorted(rows, key=lambda a: (a.get("date", ""), a.get("state", ""), a.get("jurisdiction", "")), reverse=True)
 
 
+DISCLOSURE_ACCESS = {
+    "Volumes": "Volume data online",
+    "Summary": "Group figures or plans",
+    "Publication rule": "Publication required",
+    "Restricted step": "Specific records protected",
+    "Index": "Lookup or filing guide",
+    "Request": "Check with the agency",
+}
+
+
+def _disclosure_card(row: dict, instruments=()) -> str:
+    """Keep the record trail readable even without the interactive controls."""
+    from urllib.parse import urlsplit
+    esc = html.escape
+    links = []
+    for i, url in enumerate(row["sources"], 1):
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError("Expected a secure source link")
+        links.append(f'<a href="{esc(url)}">{i} · {esc(parsed.hostname.removeprefix("www."))} ↗</a>')
+    related = "".join(
+        f'<a href="#{_bill_anchor(b["bill_id"])}">{esc(b["bill_id"])}</a>'
+        for b in instruments if b["jurisdiction"] == row["name"]
+    )
+    if related:
+        related = f'<div class="dr-links"><strong>Related enacted measures</strong>{related}</div>'
+    draft = (
+        f'Please provide existing electronic records for [facility or supply system] in '
+        f'{row["name"]} for [date range]. I am looking for {row["request"]}. '
+        'Please include existing units, reporting periods and measurement or estimation notes. '
+        'If material is withheld, please identify the basis and provide any separable public portions. '
+        'Please send a fee estimate before incurring costs.'
+    )
+    return f"""
+<article class="dr-card" id="rights-{esc(row['code'])}" data-route="{esc(row['route'])}" data-access="{esc(row['access'])}">
+<header><span>{esc(row['route'])}</span><h3>{esc(row['name'])}</h3></header>
+<div class="dr-verdict"><strong>{esc(DISCLOSURE_ACCESS[row['access']])}</strong>
+<p>{esc(row['public_access'])}</p></div>
+<dl><dt>Who reports</dt><dd>{esc(row['filer'])}</dd>
+<dt>When the rule applies</dt><dd>{esc(row['trigger'])}</dd>
+<dt>{esc(row['schedule'])}</dt><dd>{esc(row['report'])}</dd></dl>
+<details class="dr-draft"><summary>Draft a records request</summary>
+<p>Check the agency’s eligibility, fees and deadlines. Replace the brackets before sending. This draft stays on your device.</p>
+<label>Request for {esc(row['name'])}<textarea rows="8" spellcheck="false">{esc(draft)}</textarea></label>
+<button type="button" hidden>Copy draft</button><output aria-live="polite"></output></details>
+<div class="dr-links"><strong>Primary sources</strong>{''.join(links)}</div>{related}
+</article>"""
+
+
+def _build_disclosure_html(*, selected=None) -> str:
+    payload = load_water_disclosure()
+    rows = payload["states"]
+    if not rows:
+        return '<p>The reporting guide is temporarily unavailable.</p>'
+    instruments = [] if selected else [
+        b for b in load_legislation()["bills"]
+        if b["status"] == "enacted" and b["level"] == "state" and "water" in b["scope"]
+    ]
+    controls = ""
+    if selected:
+        rows = [row for code in selected for row in rows if row["code"] == code]
+    else:
+        options = "".join(
+            f'<option value="{html.escape(r["code"])}">{html.escape(r["name"])}</option>'
+            for r in rows
+        )
+        controls = f"""
+<div class="dr-controls" hidden>
+<div class="dr-pickers">
+<label>State<select id="dr-first">{options}</select></label>
+<label>Compare with<select id="dr-second"><option value="">Choose a state</option>{options}</select></label>
+</div>
+<details class="dr-browse"><summary>Browse all states by access or reporting rule</summary>
+<div class="dr-pickers">
+<label>Public access<select id="dr-access"><option value="">All access types</option>
+{''.join(f'<option value="{k}">{v}</option>' for k, v in DISCLOSURE_ACCESS.items())}</select></label>
+<label>Reporting route<select id="dr-route"><option value="">All routes</option>
+{''.join(f'<option>{html.escape(k)}</option>' for k in sorted({r["route"] for r in rows}))}</select></label>
+</div>
+<p id="dr-count" role="status"></p><div class="dr-map" aria-label="Select a state"></div>
+<button type="button" id="dr-reset">Clear filters</button></details>
+</div>"""
+    return f"""
+<section class="dr" id="rights">
+<div class="dr-intro"><span>50 states · Reviewed {html.escape(payload['reviewed'])}</span>
+<h2>Disclosure &amp; Data Rights</h2>
+<p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
+<nav><a href="#dr-methods">How to verify a claim ↓</a> <a href="#dr-policy">Policy ideas ↓</a></nav></div>
+{controls}
+<p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
+<div class="dr-results">{''.join(_disclosure_card(r, instruments) for r in rows)}</div>
+<details class="dr-scope"><summary>How to read this review</summary>
+<p>We checked the linked statutes, orders, agency instructions, forms and public tools. A general withdrawal rule can reach a self-supplied campus. A permit check means coverage or filing frequency needs a local record. We have not ruled out other state, basin or local duties.</p>
+<p>Volume data can belong to a supplier. A publication rule describes a duty and may precede the first filing. A lookup, summary or request route does not guarantee release. Restrictions apply to the named step. Recheck dates, eligibility and exemptions with the custodian. This guide is for research.</p>
+<p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
+{_build_measurement_html(interactive=not selected)}
+</section>"""
+
+
+def _build_measurement_html(*, interactive: bool) -> str:
+    ledger = """
+<div class="dr-ledger">
+<h4>Check a reported balance</h4>
+<p>Use annual site totals in million US gallons for the same year and boundary. Leave unknown values blank. The example uses Google’s 2025 Ashburn figures.</p>
+<div class="dr-pickers">
+<label>Withdrawn<input type="number" min="0" step="any" inputmode="decimal" placeholder="76.5"></label>
+<label>Discharged<input type="number" min="0" step="any" inputmode="decimal" placeholder="23.3"></label>
+<label>Reported consumption<input type="number" min="0" step="any" inputmode="decimal" placeholder="53.2"></label>
+<label>IT electricity (GWh)<input type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
+</div>
+<button type="button">Load Ashburn example</button> <button type="button">Reset</button>
+<output aria-live="polite">Enter all three water figures to check the arithmetic.</output>
+<p>Residual = withdrawals − discharges − reported consumption. Review rounding, storage, transfers and missing meters before interpreting a gap. The optional intensity uses reported consumption in liters per IT kWh. It excludes electricity generation water.</p></div>""" if interactive else ""
+    return f"""
+<section id="dr-methods" class="dr-methods">
+<h3>How to verify a water claim</h3>
+<p>Start with the period, the meter boundary and the kind of number. A permit ceiling, a design estimate and a meter reading answer different questions.</p>
+<details open><summary>Developers · reconcile the site ledger</summary>
+<p>Google’s 2025 Ashburn row reports 76.5 million gallons withdrawn, 23.3 discharged and 53.2 consumed. The subtraction agrees. The report marks these values for limited assurance. Agreement alone cannot prove meter accuracy or identify the receiving watershed.</p>
+<p><strong>What to check</strong> Match inlet and sewer meters by date. Track tank inventory, exported water, startup fill and irrigation separately. Keep a register of replacements, calibration checks, missing intervals and estimates. Never add recirculating flow to supply.</p>
+<a href="https://sustainability.google/files/google-2026-environmental-report.pdf?hl=id#page=97">Google environmental report · water by location ↗</a>
+{ledger}</details>
+<details><summary>Utilities · test peak demand and losses</summary>
+<p>Loudoun Water reports 2025 data center demand of 4.9 million gallons per day potable and 3.4 reclaimed on average. The maximum-day figures were 13.8 and 7.0 respectively. The combined maximum is about 2.5 times the average. These are group deliveries.</p>
+<div class="dr-bars"><span>Average day · 8.3 MGD</span><div><i style="width:23.56%"></i><b style="width:16.35%"></b></div>
+<span>Maximum day · 20.8 MGD</span><div><i style="width:66.35%"></i><b style="width:33.65%"></b></div>
+<small>Blue · potable &nbsp; Teal · reclaimed</small></div>
+<p><strong>What to check</strong> Align billing dates, meter multipliers and source categories. Compare customer totals with production adjusted for storage, losses and other sales. Use coincident peaks for capacity planning. Never add individual peaks from different days.</p>
+<a href="https://www.loudounwater.org/sites/default/files/inline-images/03-04_Daily-Averages.jpg">Loudoun Water daily demand chart ↗</a> · <a href="#water-resilience">Try a dry-day scenario</a></details>
+<details><summary>Researchers · distinguish estimates from readings</summary>
+<p>Berkeley Lab models national data center demand. Compare scenarios with sites only after matching climate, workload, cooling design and geography. Keep electricity-related water separate from direct use. Show the range when the cooling mix is uncertain.</p>
+<p>DOE describes water usage effectiveness using site water and IT energy. Define the numerator explicitly. Report source water, cooling makeup and consumptive use separately. A lower ratio can coincide with more gallons as workloads grow.</p>
+<p><strong>Validation plan</strong> Freeze a baseline. Compare matched weather and IT loads, retain interval data and report meter uncertainty. Test predictions against withheld months. Report the largest summer errors separately from annual bias.</p>
+<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf#page=39">Berkeley Lab model ↗</a> · <a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">DOE cooling guidance ↗</a> · <a href="https://www.energy.gov/sites/default/files/2025-09/femp_mv_5_0_data-center-addendum_092025.pdf#page=47">Measurement and verification ↗</a></details>
+<details><summary>Communities · check a promise against a filing</summary>
+<p>Utah’s preconstruction table lists Joule at 160 and Beaver County Data Center at 360 acre-feet per year. Both are projections. Match the operating entity, site and first complete operating year before comparing an annual withdrawal. Keep land notices separate.</p>
+<p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
+<a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
+</section>
+<section id="dr-policy" class="dr-methods"><h3>Policy ideas for a local review</h3>
+<p>These are proposals. Check local authority and the enforceable instrument before adopting any condition.</p>
+<details><summary>1 · Publish a usable water balance</summary><p>Require a stable campus identifier, source type, monthly intake, discharge destination, consumption method, one-time fill and peak day. Publish machine-readable rows with units, data quality flags and dated corrections. Flag missing values separately from zero. Virginia’s supplier categories and Utah’s individual withdrawal figures illustrate different levels of detail.</p></details>
+<details><summary>2 · Make verification enforceable</summary><p>Assign a verifier and a deadline. Compare annual filings to utility meters and operating permits. Define acceptable differences using meter accuracy. Require an explanation, corrected filing and follow-up review when a difference persists. Maryland’s order provides a model for cross-checks and reassessment.</p></details>
+<details><summary>3 · Protect sensitive fields and document gaps</summary><p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
+<details><summary>4 · Set drought and cost conditions up front</summary><p>Define a peak cap, drought stages and who orders cutbacks. Model the loss of reuse supply and simultaneous demand from approved projects. Assign upgrade costs and stranded-capacity risk. Check actual performance after each restriction and publish exceptions.</p></details>
+</section>"""
+
+
 def _build_resilience_html(*, interactive: bool) -> str:
     """Fictional single-utility scenario. No project data or implied legal triggers."""
     def pair(key, label, usual, dry, step):
@@ -5155,6 +5304,7 @@ def _build_water_guide_html(*, calculator: bool = False) -> str:
 """ if calculator else ""
     return f"""
 <div class="water-guide" id="water-guide">
+{('<a class="dr-jump" href="#panel-rights">Find reporting rules and public records by state →</a>' if calculator else '')}
 {_build_resilience_html(interactive=calculator)}
 <details name="water-task" id="water-figure"><summary><b>02</b> Check a water figure</summary>
 <div>
@@ -8489,6 +8639,7 @@ def main():
     (
         tab_overview,
         tab_check,
+        tab_rights,
         tab_legislation,
         tab_states,
         tab_commitments,
@@ -8503,6 +8654,7 @@ def main():
         [
             "Overview",
             "Check a project",
+            "Disclosure & Data Rights",
             "Legislation",
             "States & Localities",
             "Commitments",
@@ -8519,6 +8671,18 @@ def main():
     # --- Overview tab (landing) ---
     with tab_overview:
         render_overview()
+
+    with tab_rights:
+        states = {r["code"]: r["name"] for r in load_water_disclosure()["states"]}
+        if states:
+            first = st.selectbox("State to review", list(states),
+                                 index=list(states).index("VA") if "VA" in states else 0,
+                                 format_func=states.get)
+            second = st.selectbox("Compare with", [""] + [c for c in states if c != first],
+                                  format_func=lambda c: states.get(c, "Choose a state"))
+            st.markdown(_build_disclosure_html(selected=[first, second]), unsafe_allow_html=True)
+        else:
+            st.info("The reporting guide is temporarily unavailable.")
 
     # --- Check a project tab ---
     with tab_check:
