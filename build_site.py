@@ -1111,7 +1111,7 @@ def build_records_table(df: pd.DataFrame) -> str:
 def build_disclosure_tab() -> str:
     script = (BASE_DIR / "assets" / "disclosure.js").read_text(encoding="utf-8")
     return (dash._build_disclosure_html()
-            + '<p class="src-note"><a href="water-disclosure.json" download>Download 50 state profiles (JSON)</a></p>'
+            + '<p class="src-note"><a href="water-disclosure.json" download>Download state profiles, utilities, policies and records cases (JSON)</a></p>'
             + f'<script>{script}</script>')
 
 

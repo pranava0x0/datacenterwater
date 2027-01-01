@@ -302,6 +302,15 @@ def disclosure_flow(page: Any) -> dict[str, Any]:
     page.click(".dr-composer button:last-of-type")
     assert page.is_disabled(".dr-composer button:first-of-type")
     assert not page.input_value(".dr-composer textarea")
+    tracker = page.locator("#dr-records")
+    tracker.locator("input").fill("The Dalles")
+    assert tracker.locator(".dr-entry:visible").count() == 2
+    tracker.locator("select").select_option(label="Redactions upheld")
+    assert tracker.locator(".dr-entry:visible").count() == 1
+    page.click("#records-dalles-capacity summary")
+    assert "confidential submission" in page.inner_text("#records-dalles-capacity")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    tracker.locator("button").click()
     page.click(".dr-ledger button:first-of-type")
     answer = page.locator(".dr-ledger output")
     assert "Residual of 0 million" in answer.inner_text()

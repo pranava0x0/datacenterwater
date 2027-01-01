@@ -290,6 +290,24 @@ the ~3-4× waste patterns. Score each run on:
 
 ### Agent-use evaluation log
 
+**2027-01-01 · Utility, policy and records research.** Per-run token counts
+were unavailable. Efficiency comparisons use the primary documents that an
+inline review would have needed. All three research assignments were justified.
+
+- **Utilities.** Four leads used across city codes, a design manual and a
+  council packet. Resolving four different service regimes required multiple
+  sources. Checking the Mesa penalty subsection against the adopted PDF
+  corrected the initial interpretation. Keep that check inline.
+- **Policy.** Four levers used from three local sources. A shared county
+  source covered both construction costs and daily limits, making this the
+  most compact pass. Checking a signed plan and a separate adopted ordinance
+  warranted independent research. Preserve the customer class on drought rules.
+- **Records.** Three requests used plus a published series moved to the utility
+  directory. Court and agency documents made this the most involved pass.
+  Distinguishing a disclosure order from actual production and checking a
+  follow-up capacity denial justified the separate review. Track fees by type.
+
+
 **2026-10-08 (final round) — one Sonnet review, one Opus fix pass, main
 session verified and merged PR #32. Verdict: both justified.**
 

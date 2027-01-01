@@ -2033,3 +2033,25 @@ def test_policy_lab_distinguishes_proposals_from_sources():
     assert "checkbox" not in body and "dr-composer" not in body
     assert "dr-composer" in dash._policy_lab(items, True)
     assert "1,755,000" in body and "35%" in body and "80%" in body
+
+
+def test_records_tracker_identifies_document_type_and_unknown_fees():
+    import dashboard as dash
+    from datetime import date
+    rows = dash.load_water_disclosure()["investigations"]
+    cases = {r["id"]: r for r in rows}
+    assert len(cases) == len(rows) >= 4
+    for row in rows:
+        dates = [date.fromisoformat(e["date"]) for e in row["events"]]
+        assert dates == sorted(dates) and len(dates) >= 2
+        assert row["code"] in dash.US_STATE_NAMES and row["sources"]
+        assert all(row[k] for k in ("request", "kind", "custodian", "outcome", "released", "limits", "review"))
+    assert cases["dalles-capacity"]["outcome"] == "Redactions upheld"
+    assert cases["dalles-use"]["production_fee"] is None
+    assert "$53,173" in cases["dalles-use"]["legal_costs"]
+    assert cases["botetourt"]["events"][-1]["date"] == "2026-02-23"
+    assert cases["racine"]["kind"] == "Forecast"
+    body = dash._records_tracker(rows, False)
+    assert "Record production fee · Unknown" in body
+    assert body.count('<ol class="dr-events">') == len(rows)
+    assert "dr-filters" not in body

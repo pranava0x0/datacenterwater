@@ -20,7 +20,8 @@
 <div class="dr-intro"><span>50 states · Reviewed 2027-01-01</span>
 <h2>Disclosure &amp; Data Rights</h2>
 <p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy design lab ↓</a></nav></div>
+<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-policy">Policy design lab ↓</a>
+<a href="#dr-records">Records investigations ↓</a> <a href="#dr-methods">Verify a claim ↓</a></nav></div>
 
 <div class="dr-controls" hidden>
 <div class="dr-pickers">
@@ -1086,45 +1087,6 @@
 <h4>Public access</h4><p>The table combines campuses and is already public. It gives no site-level peak or separate evaporation figure.</p>
 <div class="dr-links"><a href="https://www.wdmww.com/data-centers-your-water.aspx">Annual customer and system totals ↗</a><a href="#rights-IA">Iowa reporting guide ↑</a></div></details></section>
 
-<section id="dr-methods" class="dr-methods">
-<h3>How to verify a water claim</h3>
-<p>Start with the period, the meter boundary and the kind of number. A permit ceiling, a design estimate and a meter reading answer different questions.</p>
-<details open><summary>Developers · reconcile the site ledger</summary>
-<p>Google’s 2025 Ashburn row reports 76.5 million gallons withdrawn, 23.3 discharged and 53.2 consumed. The subtraction agrees. The report marks these values for limited assurance. Agreement alone cannot prove meter accuracy or identify the receiving watershed.</p>
-<p><strong>What to check</strong> Match inlet and sewer meters by date. Track tank inventory, exported water, startup fill and irrigation separately. Keep a register of replacements, calibration checks, missing intervals and estimates. Never add recirculating flow to supply.</p>
-<a href="https://sustainability.google/files/google-2026-environmental-report.pdf?hl=id#page=97">Google environmental report · water by location ↗</a>
-
-<div class="dr-ledger">
-<h4>Check a reported balance</h4>
-<p>Use annual site totals in million US gallons for the same year and boundary. Leave unknown values blank. The example uses Google’s 2025 Ashburn figures.</p>
-<div class="dr-pickers">
-<label>Withdrawn<input type="number" min="0" step="any" inputmode="decimal" placeholder="76.5"></label>
-<label>Discharged<input type="number" min="0" step="any" inputmode="decimal" placeholder="23.3"></label>
-<label>Reported consumption<input type="number" min="0" step="any" inputmode="decimal" placeholder="53.2"></label>
-<label>IT electricity (GWh)<input type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
-</div>
-<button type="button">Load Ashburn example</button> <button type="button">Reset</button>
-<output aria-live="polite">Enter all three water figures to check the arithmetic.</output>
-<p>Residual = withdrawals − discharges − reported consumption. Review rounding, storage, transfers and missing meters before interpreting a gap. The optional intensity uses reported consumption in liters per IT kWh. It excludes electricity generation water.</p></div></details>
-<details><summary>Utilities · test peak demand and losses</summary>
-<p>Loudoun Water reports 2025 data center demand of 4.9 million gallons per day potable and 3.4 reclaimed on average. The maximum-day figures were 13.8 and 7.0 respectively. The combined maximum is about 2.5 times the average. These are group deliveries.</p>
-<div class="dr-bars"><span>Average day · 8.3 MGD</span><div><i style="width:23.56%"></i><b style="width:16.35%"></b></div>
-<span>Maximum day · 20.8 MGD</span><div><i style="width:66.35%"></i><b style="width:33.65%"></b></div>
-<small>Blue · potable &nbsp; Teal · reclaimed</small></div>
-<p><strong>What to check</strong> Align billing dates, meter multipliers and source categories. Compare customer totals with production adjusted for storage, losses and other sales. Use coincident peaks for capacity planning. Never add individual peaks from different days.</p>
-<a href="https://www.loudounwater.org/sites/default/files/inline-images/03-04_Daily-Averages.jpg">Loudoun Water daily demand chart ↗</a> · <a href="index.html#water-resilience">Try a dry-day scenario</a></details>
-<details><summary>Researchers · distinguish estimates from readings</summary>
-<p>Berkeley Lab models national data center demand. Compare scenarios with sites only after matching climate, workload, cooling design and geography. Keep electricity-related water separate from direct use. Show the range when the cooling mix is uncertain.</p>
-<p>DOE describes water usage effectiveness using site water and IT energy. Define the numerator explicitly. Report source water, cooling makeup and consumptive use separately. A lower ratio can coincide with more gallons as workloads grow.</p>
-<p><strong>Validation plan</strong> Freeze a baseline. Compare matched weather and IT loads, retain interval data and report meter uncertainty. Test predictions against withheld months. Report the largest summer errors separately from annual bias.</p>
-<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf#page=39">Berkeley Lab model ↗</a> · <a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">DOE cooling guidance ↗</a> · <a href="https://www.energy.gov/sites/default/files/2025-09/femp_mv_5_0_data-center-addendum_092025.pdf#page=47">Measurement and verification ↗</a></details>
-<details><summary>Communities · check a promise against a filing</summary>
-<p>In Utah, start with the preconstruction estimate. Keep the submitted and anticipated construction dates separate. Match the operating entity, site and first complete operating year before comparing an annual withdrawal. Keep land notices separate.</p>
-<p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
-<a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
-</section>
-
-
 <section id="dr-policy" class="dr-methods"><strong class="dr-state">Local policy design</strong>
 <h3>Policy design lab</h3>
 <p>Open a question to compare a documented precedent with a proposed clause. Check local authority, scope and enforcement options before adapting any language.</p>
@@ -1186,7 +1148,100 @@
 <details><summary>Protect sensitive fields and document gaps</summary>
 <p>Publish a withholding log with the field, legal basis and review date. Separate names and addresses from volume records where lawful. Offer aggregate fallback tables and review small groups for re-identification risk.</p></details>
 </section>
-</section><p class="src-note"><a href="water-disclosure.json" download>Download 50 state profiles (JSON)</a></p><script>(() => {
+
+<section class="dr-methods dr-directory" id="dr-records">
+<strong class="dr-state">4 documented requests</strong>
+<h3>Public records investigations</h3>
+<p>Compare requests for actual use, projected demand and contract terms. These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p>
+
+<div class="dr-filters" hidden>
+<div class="dr-pickers">
+<label>Search requests<input type="search" placeholder="Place, operator or keyword"></label>
+<label>Outcome<select><option value="">Show all</option>
+<option>Redactions upheld</option><option>Released</option><option>Settlement</option></select></label>
+</div>
+<div><output aria-live="polite"></output><button type="button">Reset filters</button></div>
+</div>
+<details class="dr-entry" id="records-racine" data-topics="Released">
+<summary>Mount Pleasant, WI · Forecast
+<span>Released · 2025</span></summary>
+<h4>Request to City of Racine and Racine Water Utility</h4><p>Milwaukee Riverkeeper asked for a record showing estimated consumption for Microsoft’s proposed campus. One accurate estimate would suffice.</p>
+<h4>What came back</h4><p>The disclosed estimate was about 2.8 million gallons per year for the first area and up to 8.4 million gallons per year for three areas combined.</p>
+<ol class="dr-events"><li><time datetime="2025-02-17">Feb 17, 2025</time>The requester submitted the written request.</li><li><time datetime="2025-03-06">Mar 06, 2025</time>The requester followed up, according to its complaint.</li><li><time datetime="2025-06-02">Jun 02, 2025</time>The complaint says the utility director cited confidentiality and the city attorney’s office acknowledged the request later that day.</li><li><time datetime="2025-09-15">Sep 15, 2025</time>The requester sued to compel disclosure.</li><li><time datetime="2025-09-17">Sep 17, 2025</time>Racine released a responsive record.</li></ol>
+<h4>Review and appeal</h4><p>The city responded two days after filing. The cited records do not establish a final judgment or fee award.</p>
+<h4>Record production fee · Unknown</h4><p>The complaint sought fees and costs. An award remains unverified.</p>
+<h4>What remains open</h4><p>These were buildout estimates. Seek utility readings for matching phases once operational.</p>
+<div class="dr-links"><a href="https://midwestadvocates.org/wp-content/uploads/Racine-PRR-Summons-Complaint-9.15.25.pdf">Court complaint, ¶¶ 12–31 ↗</a><a href="https://midwestadvocates.org/our-work/legal-action/demanding-transparency-about-the-environmental-impacts-of-data-centers/">Case timeline and released record ↗</a><a href="https://www.wpr.org/wp-content/uploads/2025/09/Media-Release-Public-Records-Request-Release-09.17.2025.pdf#page=1">City statement ↗</a><a href="https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year">Reported volumes ↗</a><a href="#rights-WI">Wisconsin reporting guide ↑</a></div></details>
+<details class="dr-entry" id="records-botetourt" data-topics="Released">
+<summary>Botetourt County, VA · Supply agreement
+<span>Released · 2026</span></summary>
+<h4>Request to Western Virginia Water Authority</h4><p>The Roanoke Rambler challenged redactions in two agreements concerning Google’s proposed campus. The authority had withheld figures as proprietary.</p>
+<h4>What came back</h4><p>Two unredacted agreements showed initial capacity of 2 million gallons per day, with potential expansion to 8 million gallons per day in total.</p>
+<ol class="dr-events"><li><time datetime="2025-10-16">Oct 16, 2025</time>The circuit court heard the challenge.</li><li><time datetime="2025-11-05">Nov 05, 2025</time>The court ordered the authority to disclose the contracts.</li><li><time datetime="2026-01-28">Jan 28, 2026</time>The appeals court declined to hear an emergency request to pause disclosure.</li><li><time datetime="2026-02-20">Feb 20, 2026</time>The appeals court declined a second request.</li><li><time datetime="2026-02-23">Feb 23, 2026</time>The authority released the agreements before a scheduled contempt hearing.</li></ol>
+<h4>Review and appeal</h4><p>The requester secured a circuit court order. The emergency stay decisions do not establish an appellate ruling on the merits.</p>
+<h4>Record production fee · Unknown</h4><p>The requester reported an $86 court filing fee.</p>
+<h4>What remains open</h4><p>The agreement sets supply capacity. It leaves actual daily use and future expansion timing open.</p>
+<div class="dr-links"><a href="https://www.roanokerambler.com/google-strives-keep-data-center-botetourt-county-water-use-secret-judge-orders-records-released/">Hearing account and ruling ↗</a><a href="https://www.roanokerambler.com/water-authority-releases-google-data-center-records-ahead-scheduled-contempt-hearing/">Release report and both agreements ↗</a><a href="#rights-VA">Virginia reporting guide ↑</a></div></details>
+<details class="dr-entry" id="records-dalles-capacity" data-topics="Redactions upheld">
+<summary>The Dalles, OR · Capacity estimates
+<span>Redactions upheld · 2023</span></summary>
+<h4>Request to City of The Dalles</h4><p>The Oregonian sought the city’s agreement with Google and materials describing committed water and sewer capacity.</p>
+<h4>What came back</h4><p>The agreement was provided with maximum-day water and sewer capacity figures for existing and new development redacted.</p>
+<ol class="dr-events"><li><time datetime="2022-12-19">Dec 19, 2022</time>The newspaper requested the agreement and related records.</li><li><time datetime="2023-01-10">Jan 10, 2023</time>The city provided the agreement with four capacity figures withheld.</li><li><time datetime="2023-01-24">Jan 24, 2023</time>The newspaper petitioned the county district attorney for review.</li><li><time datetime="2023-02-10">Feb 10, 2023</time>The district attorney denied the petition.</li></ol>
+<h4>Review and appeal</h4><p>The district attorney upheld confidential submission as a basis for withholding. The decision distinguished projected capacity from actual use.</p>
+<h4>Record production fee · Unknown</h4><p>No litigation costs verified.</p>
+<h4>What remains open</h4><p>This decision concerned specific figures supplied in confidence. For actual deliveries, see the separate annual use settlement.</p>
+<div class="dr-links"><a href="https://cms5.revize.com/revize/wascocounty25/Oregonian%20v%20City%20of%20The%20Dalles%20February%2010%2C%202023.pdf">County decision and exhibits ↗</a><a href="#rights-OR">Oregon reporting guide ↑</a></div></details>
+<details class="dr-entry" id="records-dalles-use" data-topics="Settlement">
+<summary>The Dalles, OR · Annual meter totals
+<span>Settlement · 2022</span></summary>
+<h4>Request to City of The Dalles</h4><p>The Oregonian sought Google’s 2020 water use and total industrial water use for 2016–2020. The city claimed exemptions for Google’s figures and said it lacked the requested industrial totals.</p>
+<h4>What came back</h4><p>Annual totals across Google affiliate accounts for 2012–2021. The settlement also provides for future annual totals on request, subject to its terms.</p>
+<ol class="dr-events"><li><time datetime="2021-09-24">Sep 24, 2021</time>The newspaper asked for utility records.</li><li><time datetime="2021-10-07">Oct 07, 2021</time>The newspaper appealed the denial of the customer records.</li><li><time datetime="2021-10-15">Oct 15, 2021</time>The district attorney ordered disclosure. The city later challenged that order in court.</li><li><time datetime="2022-12-13">Dec 13, 2022</time>A settlement required release of historical annual totals and addressed future requests.</li></ol>
+<h4>Review and appeal</h4><p>The dispute ended in a settlement after the city challenged the district attorney’s order.</p>
+<h4>Record production fee · Unknown</h4><p>The settlement provides $53,173 for the requester’s attorney fees and litigation costs.</p>
+<h4>What remains open</h4><p>Annual totals leave individual daily peaks unknown. The agreement does not cover the broader industrial series.</p>
+<div class="dr-links"><a href="https://cms5.revize.com/revize/wascocounty/Oct%2015%20Order.pdf#page=5">County disclosure order ↗</a><a href="https://www.rcfp.org/wp-content/uploads/2022/12/City-of-The-Dalles-v.-Advance-Local-Media-Settlement-and-dismissal.pdf#page=3">Settlement, §§ 1–3 ↗</a><a href="https://www.govtech.com/analytics/the-dalles-ore-settles-lawsuit-over-google-data-centers">Requester’s release report ↗</a><a href="#rights-OR">Oregon reporting guide ↑</a></div></details></section>
+
+<section id="dr-methods" class="dr-methods">
+<h3>How to verify a water claim</h3>
+<p>Start with the period, the meter boundary and the kind of number. A permit ceiling, a design estimate and a meter reading answer different questions.</p>
+<details open><summary>Developers · reconcile the site ledger</summary>
+<p>Google’s 2025 Ashburn row reports 76.5 million gallons withdrawn, 23.3 discharged and 53.2 consumed. The subtraction agrees. The report marks these values for limited assurance. Agreement alone cannot prove meter accuracy or identify the receiving watershed.</p>
+<p><strong>What to check</strong> Match inlet and sewer meters by date. Track tank inventory, exported water, startup fill and irrigation separately. Keep a register of replacements, calibration checks, missing intervals and estimates. Never add recirculating flow to supply.</p>
+<a href="https://sustainability.google/files/google-2026-environmental-report.pdf?hl=id#page=97">Google environmental report · water by location ↗</a>
+
+<div class="dr-ledger">
+<h4>Check a reported balance</h4>
+<p>Use annual site totals in million US gallons for the same year and boundary. Leave unknown values blank. The example uses Google’s 2025 Ashburn figures.</p>
+<div class="dr-pickers">
+<label>Withdrawn<input type="number" min="0" step="any" inputmode="decimal" placeholder="76.5"></label>
+<label>Discharged<input type="number" min="0" step="any" inputmode="decimal" placeholder="23.3"></label>
+<label>Reported consumption<input type="number" min="0" step="any" inputmode="decimal" placeholder="53.2"></label>
+<label>IT electricity (GWh)<input type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label>
+</div>
+<button type="button">Load Ashburn example</button> <button type="button">Reset</button>
+<output aria-live="polite">Enter all three water figures to check the arithmetic.</output>
+<p>Residual = withdrawals − discharges − reported consumption. Review rounding, storage, transfers and missing meters before interpreting a gap. The optional intensity uses reported consumption in liters per IT kWh. It excludes electricity generation water.</p></div></details>
+<details><summary>Utilities · test peak demand and losses</summary>
+<p>Loudoun Water reports 2025 data center demand of 4.9 million gallons per day potable and 3.4 reclaimed on average. The maximum-day figures were 13.8 and 7.0 respectively. The combined maximum is about 2.5 times the average. These are group deliveries.</p>
+<div class="dr-bars"><span>Average day · 8.3 MGD</span><div><i style="width:23.56%"></i><b style="width:16.35%"></b></div>
+<span>Maximum day · 20.8 MGD</span><div><i style="width:66.35%"></i><b style="width:33.65%"></b></div>
+<small>Blue · potable &nbsp; Teal · reclaimed</small></div>
+<p><strong>What to check</strong> Align billing dates, meter multipliers and source categories. Compare customer totals with production adjusted for storage, losses and other sales. Use coincident peaks for capacity planning. Never add individual peaks from different days.</p>
+<a href="https://www.loudounwater.org/sites/default/files/inline-images/03-04_Daily-Averages.jpg">Loudoun Water daily demand chart ↗</a> · <a href="index.html#water-resilience">Try a dry-day scenario</a></details>
+<details><summary>Researchers · distinguish estimates from readings</summary>
+<p>Berkeley Lab models national data center demand. Compare scenarios with sites only after matching climate, workload, cooling design and geography. Keep electricity-related water separate from direct use. Show the range when the cooling mix is uncertain.</p>
+<p>DOE describes water usage effectiveness using site water and IT energy. Define the numerator explicitly. Report source water, cooling makeup and consumptive use separately. A lower ratio can coincide with more gallons as workloads grow.</p>
+<p><strong>Validation plan</strong> Freeze a baseline. Compare matched weather and IT loads, retain interval data and report meter uncertainty. Test predictions against withheld months. Report the largest summer errors separately from annual bias.</p>
+<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf#page=39">Berkeley Lab model ↗</a> · <a href="https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers">DOE cooling guidance ↗</a> · <a href="https://www.energy.gov/sites/default/files/2025-09/femp_mv_5_0_data-center-addendum_092025.pdf#page=47">Measurement and verification ↗</a></details>
+<details><summary>Communities · check a promise against a filing</summary>
+<p>In Utah, start with the preconstruction estimate. Keep the submitted and anticipated construction dates separate. Match the operating entity, site and first complete operating year before comparing an annual withdrawal. Keep land notices separate.</p>
+<p>For well concerns, agree on a baseline, reference wells, sampling dates and quality checks before construction. Record rainfall and other pumping, retain duplicates and document missing data. A nearby decline alone cannot identify the cause.</p>
+<a href="https://waterrights.utah.gov/data-centers/reports/">Utah project filings ↗</a> · <a href="https://www.epa.gov/participatory-science/quality-assurance-handbook-and-toolkit-participatory-science-projects">EPA community quality assurance toolkit ↗</a></details>
+</section>
+
+</section><p class="src-note"><a href="water-disclosure.json" download>Download state profiles, utilities, policies and records cases (JSON)</a></p><script>(() => {
   const root = document.getElementById('rights');
   const find = selector => root.querySelector(selector);
   const cards = [...root.querySelectorAll('.dr-card')];

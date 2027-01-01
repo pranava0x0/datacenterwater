@@ -1971,3 +1971,7 @@ h4.solution-cat-header::before {
 .dr-clause input { width:22px; height:22px; min-height:0; accent-color:#08519c; }
 .dr-clause:has(input:checked) summary::after { content:"Included in draft"; color:#176572; font-size:14px; }
 .dr-composer button:disabled { background:#e1e9ee; color:#425d6e; cursor:default; }
+.dr-events { padding:0 0 0 19px; margin:16px 0 16px 7px; border-left:2px solid #91c9d2; list-style:none; }
+.dr-events li { margin:0 0 14px; line-height:1.5; }
+.dr-events time { display:block; position:relative; font-size:14px; font-weight:700; color:#176572; }
+.dr-events time::before { content:""; position:absolute; width:10px; height:10px; top:5px; left:-25px; border-radius:50%; background:#176572; }

@@ -5149,6 +5149,36 @@ def _utility_directory(items, interactive):
 {controls}{''.join(cards)}</section>"""
 
 
+def _records_tracker(items, interactive):
+    esc = html.escape
+    controls = _directory_controls("requests", "Outcome", {r["outcome"] for r in items}) if interactive else ""
+    cases = []
+    for r in items:
+        events = "".join(
+            f'<li><time datetime="{esc(e["date"])}">{datetime.fromisoformat(e["date"]):%b %d, %Y}</time>'
+            f'{esc(e["detail"])}</li>' for e in r["events"]
+        )
+        costs = r.get("legal_costs") or "No litigation costs verified."
+        fee = r.get("production_fee") or "Unknown"
+        cases.append(f"""
+<details class="dr-entry" id="records-{esc(r['id'])}" data-topics="{esc(r['outcome'])}">
+<summary>{esc(r['place'])}, {esc(r['code'])} · {esc(r['kind'])}
+<span>{esc(r['outcome'])} · {r['events'][-1]['date'][:4]}</span></summary>
+<h4>Request to {esc(r['custodian'])}</h4><p>{esc(r['request'])}</p>
+<h4>What came back</h4><p>{esc(r['released'])}</p>
+<ol class="dr-events">{events}</ol>
+<h4>Review and appeal</h4><p>{esc(r['review'])}</p>
+<h4>Record production fee · {esc(fee)}</h4><p>{esc(costs)}</p>
+<h4>What remains open</h4><p>{esc(r['limits'])}</p>
+{_directory_sources(r, interactive)}</details>""")
+    return f"""
+<section class="dr-methods dr-directory" id="dr-records">
+<strong class="dr-state">{len(items)} documented requests</strong>
+<h3>Public records investigations</h3>
+<p>Compare requests for actual use, projected demand and contract terms. These selected disputes cannot tell us how often requests succeed. An unknown fee may still have been charged.</p>
+{controls}{''.join(cases)}</section>"""
+
+
 def _build_disclosure_html(*, selected=None) -> str:
     payload = load_water_disclosure()
     rows = payload["states"]
@@ -5194,7 +5224,8 @@ def _build_disclosure_html(*, selected=None) -> str:
 <div class="dr-intro"><span>50 states · Reviewed {html.escape(payload['reviewed'])}</span>
 <h2>Disclosure &amp; Data Rights</h2>
 <p>Who has to report water use? Find the record, see what’s public and draft a request.</p>
-<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-methods">Verify a claim ↓</a> <a href="#dr-policy">Policy design lab ↓</a></nav></div>
+<nav><a href="#dr-utilities">Utility directory ↓</a> <a href="#dr-policy">Policy design lab ↓</a>
+<a href="#dr-records">Records investigations ↓</a> <a href="#dr-methods">Verify a claim ↓</a></nav></div>
 {controls}
 <p class="dr-note">Each profile highlights selected reporting routes. For utility purchases, start with the supplier. Check the site permit for additional duties. Missing figures remain unknown.</p>
 <div class="dr-results">{''.join(_disclosure_card(r, instruments) for r in rows)}</div>
@@ -5203,8 +5234,9 @@ def _build_disclosure_html(*, selected=None) -> str:
 <p>Volume data can belong to a supplier. A publication rule describes a duty and may precede the first filing. A lookup, summary or request route does not guarantee release. Restrictions apply to the named step. Recheck dates, eligibility and exemptions with the custodian. This guide is for research.</p>
 <p>After a denial, retain the response, identify the withheld fields and authority, ask for existing redacted or aggregate records and check the state’s review process and deadline promptly.</p></details>
 {_utility_directory(payload["utilities"], not selected)}
-{_build_measurement_html(interactive=not selected)}
 {_policy_lab(payload["policies"], not selected)}
+{_records_tracker(payload["investigations"], not selected)}
+{_build_measurement_html(interactive=not selected)}
 </section>"""
 
 

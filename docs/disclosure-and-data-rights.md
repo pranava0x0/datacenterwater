@@ -49,3 +49,9 @@ The `utilities` collection in the disclosure download separates published practi
 ## Policy design lab
 
 The `policies` collection pairs each precedent and its scope with a practical challenge and original proposed language. The clause selector assembles examples locally and retains the proposal label and source links when copied. Bracketed terms need local decisions. Review jurisdiction, customer classes, measurement boundaries, confidentiality and enforcement authority before use.
+
+## Public records investigations
+
+Each entry in `investigations` describes a distinct request. Use the case ID and record type to distinguish proceedings involving the same place. The latest documented event is the timeline endpoint. An order can precede production and a settlement can leave separate requests unresolved. A null production fee means the cost was unverified. Keep court costs, awards and settlement payments separate. Include appeal events when supported by an order, released record or direct account.
+
+These examples come from existing public requests. No requests were submitted through this site. The case selection favors documented disputes and cannot estimate response rates. When updating, confirm the record boundary, applicable date, actual release, redactions, further review and whether a charge was assessed or merely sought. Do not store private requester details.
