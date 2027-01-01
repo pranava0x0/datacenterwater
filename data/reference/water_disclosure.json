@@ -30,7 +30,36 @@
       "request": "the authorization, amendments and any diversion logs submitted under its conditions",
       "sources": [
         "https://dnr.alaska.gov/mlw/water/data/map/"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "How much leaves the cooling system?",
+        "status": "General permit · Effective September 2025",
+        "record": "AKG250000",
+        "terms": "Alaska DEC points data centers to its non-contact cooling water permit. For covered discharges, Table 2 requires continuous flow measurement. Each authorization sets its own limit of up to 2 million gallons per day. The outfall meter measures water released. A separate intake figure is needed to estimate consumption.",
+        "utility": "Anchorage Water Utility",
+        "method": "The tariff lets the utility estimate a bill when it cannot read a meter. It adjusts the account at the next reading. Compare the cumulative change across both bills with the adjusted total.",
+        "access": "DEC posts the general terms. Ask for the individual authorization and discharge reports. For a separate example of intake limits, DNR’s drilling authorization F2025-091 caps Avgun Creek withdrawals at 15 gallons per minute and 15,000 gallons per day. At full rate the daily cap is reached in 16 hours and 40 minutes. Actual runtime remains unknown.",
+        "request": "the individual AKG250000 authorization, outfall limits, discharge monitoring reports and any flow measurement corrections held for [facility]",
+        "links": [
+          {
+            "label": "DEC cooling water permit",
+            "url": "https://dec.alaska.gov/media/2kjjf3bc/akg250000-final-general-permit.pdf"
+          },
+          {
+            "label": "DNR drilling authorization",
+            "url": "https://dnr.alaska.gov/mlw/mining/large-mines/red-dog/pdf/water/TWUA-F2025-091.pdf"
+          },
+          {
+            "label": "DEC data center guidance",
+            "url": "https://dec.alaska.gov/commish/industry-permitting-fact-sheets/data-center/"
+          },
+          {
+            "label": "Anchorage estimated billing tariff",
+            "url": "https://www.awwu.biz/home/showpublisheddocument/2328/639070247531530000"
+          }
+        ],
+        "custodian": "Alaska DEC"
+      }
     },
     {
       "code": "AZ",
@@ -96,7 +125,32 @@
       "sources": [
         "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=2+CCR+402-11&ruleVersionId=7610#page=11",
         "https://dwr.state.co.us/Tools/Structures"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Who keeps the pumping log?",
+        "status": "Issued in 2023 · Replacement well",
+        "record": "88349-F",
+        "terms": "This Colorado well permit allows several uses including industrial supply. It requires a working meter that accumulates volume. The owner must keep permanent records at least annually and provide them when the Division Engineer asks. The annual ceiling is the lesser of 800 acre-feet or the amount covered by the court-approved augmentation plan.",
+        "utility": "Denver Water",
+        "method": "Denver Water may base a data center’s system development charge on volume when expected annual demand exceeds what is typical for the tap size. Check that forecast against post-opening bills. Customers with upgraded meters can sum daily EyeOnWater readings between bill dates to spot gaps.",
+        "access": "The public permit shows a July 15, 2025 construction and pump deadline. Check the completion report or an extension before assuming the well operates. Ask the Division Engineer which years the office collected.",
+        "request": "the construction and pump installation reports, any extension, the Division Engineer’s requests and diversion logs received for [well permit number]",
+        "links": [
+          {
+            "label": "DWR well permit",
+            "url": "https://dnrweblink.state.co.us/DWRSearch/0/edoc/4432290/DWR_4432290.pdf"
+          },
+          {
+            "label": "Denver Water meter guide",
+            "url": "https://www.denverwater.org/residential/services-and-information/advanced-metering-infrastructure"
+          },
+          {
+            "label": "Denver Water development charges",
+            "url": "https://www.denverwater.org/contractors/construction-information/system-development-charges"
+          }
+        ],
+        "custodian": "Division Engineer"
+      }
     },
     {
       "code": "CT",
@@ -188,7 +242,36 @@
         "https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2026/legislation/H0895.pdf#page=1",
         "https://idwr.idaho.gov/wr-administration/water-measurement-districts/",
         "https://idwr.idaho.gov/wp-content/uploads/sites/2/districts/WDOM_IV_2025.pdf#page=39"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Does a monthly log reach the state?",
+        "status": "Application · Meta near Kuna",
+        "record": "Transfer 87042",
+        "terms": "Brisbie’s filing identifies a proposed transfer for industrial uses at a data center. Look for the decision and conditions before assigning a metering duty. A separate irrigation license, 63-33415, illustrates the distinction. Conditions 6 and 7 require monthly flow and cumulative volume readings in years of use and monthly static well levels year-round once use begins, until further notice. The holder must make records available to the department on request.",
+        "utility": "City of Nampa",
+        "method": "Nampa describes automatic collection of usage, diagnostics and device status. To investigate a zero, match it to the meter status and the next successful reading. A missing transmission can look like a day without use.",
+        "access": "The transfer notice and the separate license are public. The license copy is a preliminary order. Search Idaho’s water rights files for later decisions and ask which readings the department actually received. Do not apply the irrigation terms to Kuna.",
+        "request": "the decision and amended conditions for [transfer number], measurement orders and any monthly readings received under the affected rights",
+        "links": [
+          {
+            "label": "Kuna transfer notice",
+            "url": "https://research.idwr.idaho.gov/apps/waterrights/relateddocs/transferReport.asp?ApplicationID=87042"
+          },
+          {
+            "label": "License 63-33415",
+            "url": "https://research.idwr.idaho.gov/apps/Shared/LfRelatedDocs/Home/DownloadDoc?eid=3021565"
+          },
+          {
+            "label": "IDWR records search",
+            "url": "https://research.idwr.idaho.gov/"
+          },
+          {
+            "label": "Nampa automatic readings",
+            "url": "https://www.cityofnampa.us/508/Automated-Meter-Reading-System"
+          }
+        ],
+        "custodian": "Idaho Department of Water Resources"
+      }
     },
     {
       "code": "IL",
@@ -282,7 +365,44 @@
       "sources": [
         "https://www.denr.louisiana.gov/assets/OC/env_div/gw_res/LAC56_REGWATERWELLS.pdf#page=1",
         "https://legis.la.gov/legis/Law.aspx?d=95419"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Was the cooling discharge metered?",
+        "status": "General permit · Effective December 2025",
+        "record": "LAG480000",
+        "terms": "For eligible cooling tower blowdown below 25,000 gallons per day, the outfall 006 table specifies a monthly flow estimate and calls for the monthly average and daily maximum. The temperature entry uses a grab sample. A reported flow can therefore come from a calculation. Blowdown is water drained from the tower and excludes evaporation.",
+        "utility": "Sewerage & Water Board of New Orleans",
+        "method": "The bill’s Read Type distinguishes actual readings from estimates. Customers with smart meters can check usage by time of day. Compare a bill to the same interval and flag estimates before testing a peak.",
+        "access": "Louisiana DEQ’s 2025 list identifies Delhi Richland Data Center’s temporary wastewater plant under LAG560496, Agency Interest 245197. That listing gives no evidence of cooling coverage. Search the electronic records system by Agency Interest, then match the authorization letter and Appendix A to the outfall on each discharge report.",
+        "request": "the coverage letter, Appendix A, outfall-specific discharge monitoring reports and supporting flow calculations held for [Agency Interest number]",
+        "links": [
+          {
+            "label": "LAG480000 tables",
+            "url": "https://www.deq.louisiana.gov/assets/docs/Permits/LAG480000.pdf"
+          },
+          {
+            "label": "DEQ records search instructions",
+            "url": "https://www.deq.louisiana.gov/assets/docs/EDMSPR.pdf"
+          },
+          {
+            "label": "Smart meter features",
+            "url": "https://www.swbno.org/CustomerService/SmartMetering"
+          },
+          {
+            "label": "How to read a bill",
+            "url": "https://www.swbno.org/CustomerService/UnderstandingYourBill"
+          },
+          {
+            "label": "Delhi Richland permit listing",
+            "url": "https://www.deq.louisiana.gov/assets/docs/Permits/PA_Q1_2025.pdf"
+          },
+          {
+            "label": "Search DEQ records",
+            "url": "https://edms.deq.louisiana.gov/edmsv2"
+          }
+        ],
+        "custodian": "Louisiana DEQ"
+      }
     },
     {
       "code": "ME",
@@ -406,7 +526,36 @@
       "sources": [
         "https://dnrc.mt.gov/Water-Resources/Compacts/Water-Measurement-Report-01.pdf#page=1",
         "https://dnrc.mt.gov/_docs/water/Distribution/2025/E056-Teton-River-Priority-Date-Index-Commissioner-Remarks.pdf#page=143"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Can the quarterly totals be checked?",
+        "status": "Issued · Resort groundwater discharge",
+        "record": "MTX000211",
+        "terms": "Rock Creek Resort’s permit took effect in October 2023. Table 2 calls for continuous effluent measurement at FM-001 and FM-002. The quarterly report gives average gallons per day and total gallons for the quarter. The operator must file even during shutdown. Check the reporting days and any no-discharge entry before comparing the two figures.",
+        "utility": "City of Billings",
+        "method": "An independent tester checked 46 older meters in the city’s audit. They registered within standards or slightly low. None read high. For an individual site, ask for the test date and results for its own meter.",
+        "access": "Montana DEQ posts the permit and offers a records search and request process. Seek the reports by meter and quarter. For a data center, trace the supply right with DNRC or the existing supplier separately from the DEQ disposal permit.",
+        "request": "the quarterly discharge monitoring reports, any no-discharge codes and the supporting meter totals submitted for [permit and monitoring point]",
+        "links": [
+          {
+            "label": "Rock Creek permit",
+            "url": "https://deq.mt.gov/files/Water/WPB/Permits/MTX000211.pdf"
+          },
+          {
+            "label": "DEQ data center guide",
+            "url": "https://deq.mt.gov/files/Energy/Data%20Centers/Montana_DEQ_Data_Center_Regulation.pdf"
+          },
+          {
+            "label": "DEQ public records",
+            "url": "https://www.deq.mt.gov/about/public-records"
+          },
+          {
+            "label": "Billings utility audit",
+            "url": "https://www.billingsmt.gov/DocumentCenter/View/53294/City-of-Billings-Final-Utility-Audit-Report"
+          }
+        ],
+        "custodian": "Montana DEQ"
+      }
     },
     {
       "code": "NE",
@@ -438,7 +587,36 @@
       "sources": [
         "https://water.nv.gov/uploads/meters-database-docs/MetersDatabaseFAQs.pdf#page=2",
         "https://water.nv.gov/data"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Which water passes the meter?",
+        "status": "Proposed draft 2 · RNO20 South Valley",
+        "record": "NS2027504",
+        "terms": "The data center proposal places a continuous flow meter at point 001 after additional treatment and before reuse as cooling makeup. It calls for daily maximum and 30-day average flow in million gallons per day. Reused water at this point cannot establish fresh intake or evaporation. Confirm final terms before treating this as a duty.",
+        "utility": "Las Vegas Valley Water District",
+        "method": "The district explains that its single-family usage chart can roll several days into the next reading after a missed transmission. Check the elapsed time between actual reads before calling a spike a one-day peak. This example concerns residential accounts.",
+        "access": "NDEP posts the proposal. Compare a separate issued permit for Tahoe Blue Event Center, UNEV2024204. It calls for a totalizing dewatering meter, continuous measurement, monthly records and calibration data in monitoring reports. Ask NDEP for the signed RNO20 decision and any filed reports before applying similar checks there.",
+        "request": "the signed decision and revisions for [permit number], monitoring point definitions, submitted daily maxima, 30-day averages and any filed calibration records",
+        "links": [
+          {
+            "label": "RNO20 draft and tables",
+            "url": "https://ndep.nv.gov/uploads/documents/FactSheet_NS2027504.pdf"
+          },
+          {
+            "label": "Tahoe Blue issued permit",
+            "url": "https://ndep.nv.gov/uploads/documents/2024204_Permit_Aug2025.pdf"
+          },
+          {
+            "label": "NDEP records request",
+            "url": "https://ndep.nv.gov/resources/public-records-request"
+          },
+          {
+            "label": "District chart guide",
+            "url": "https://www.lvvwd.com/customer-service/pay-bill/water-usage-chart-faq.html"
+          }
+        ],
+        "custodian": "Nevada Division of Environmental Protection"
+      }
     },
     {
       "code": "NH",
@@ -488,7 +666,36 @@
       "sources": [
         "https://ose.nm.gov/Meter/index.php",
         "https://www.ose.nm.gov/Meter/standards.php"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Where did the treated water go?",
+        "status": "Filed report · Fourth quarter 2025",
+        "record": "DP-1132",
+        "terms": "Los Alamos National Laboratory’s industrial permit requires field calibration every year and immediately after meter repair or replacement. Condition 22 sets different tolerances for the specified inlet (±10%) and outlet meters (±5%). The calibration record shows the error before adjustment and, if adjusted, afterward. The operator keeps it for inspection.",
+        "utility": "Albuquerque Bernalillo County Water Utility Authority",
+        "method": "For the illustrated analog meter, subtract the earlier reading in cubic feet from the later one and multiply by 7.48 for gallons. If the triangle turns when all known uses are off, check for leaks. This check cannot certify meter accuracy.",
+        "access": "Under conditions 25–27, compare daily and monthly incoming volumes with daily treated flows by destination. The public fourth-quarter 2025 report records no flow to outfall 051 or the solar tanks and points to Attachment 3 for the mechanical evaporation system. Check the meter change in early 2025. Ask the agency which calibration records it collected.",
+        "request": "the permit, quarterly flow tables and any field calibration and meter replacement records obtained during inspections for [permit number], including pre-adjustment and post-adjustment errors",
+        "links": [
+          {
+            "label": "Issued permit, pp. 28–32",
+            "url": "https://www.env.nm.gov/wp-content/uploads/sites/13/2022/06/2022-06-06-WQCC-22-21-Petition-FinalDP-1132-Attachment.pdf"
+          },
+          {
+            "label": "DP-1132 monitoring report",
+            "url": "https://permalink.lanl.gov/object/tr?what=info%3Alanl-repo%2Feprr%2FESHID-603939"
+          },
+          {
+            "label": "Environment Department records",
+            "url": "https://www.env.nm.gov/public-record-request/"
+          },
+          {
+            "label": "Water Authority meter guide",
+            "url": "https://www.abcwua.org/customer-service-understanding-your-water-meter/"
+          }
+        ],
+        "custodian": "New Mexico Environment Department"
+      }
     },
     {
       "code": "NY",
@@ -799,7 +1006,28 @@
       "request": "the metering order, device documentation, totalizer readings and annual usage form",
       "sources": [
         "https://www.ecology.wa.gov/regulations-permits/reporting-requirements/recording-and-reporting-water-use"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Who checks the operator’s numbers?",
+        "status": "Active listing · Microsoft Malaga campus",
+        "record": "ST0501377",
+        "terms": "Washington Ecology lists the EAT12 industrial discharge permit from September 2025 to September 2030. The file includes a temporary permit issuance document. Check the latest signed terms. The campus also has construction stormwater coverage under WAR312486. Neither listing gives the campus drinking-water intake.",
+        "utility": "City of Quincy",
+        "method": "At a different campus, the city’s Sabey Intergate fact sheet proposes that the operator monitor flow and pH. E.M.C. would handle the other sampling and tests and receive daily pH values for the discharge report. Compare the operator’s dated log to the submitted report and check who reviewed flow.",
+        "access": "Open the EAT12 file in Ecology’s PARIS database, select the permit version and review submittals. Ask Ecology for missing reports. For Sabey, ask Quincy for the signed city permit and supporting daily records. A proposed division of duties leaves independent flow verification unconfirmed.",
+        "request": "the signed industrial discharge permit, current monitoring schedule, submitted flow and pH logs, discharge reports and any review or correction notices for [permit number]",
+        "links": [
+          {
+            "label": "Ecology EAT12 permit file",
+            "url": "https://apps.ecology.wa.gov/paris/FacilitySummary.aspx?FacilityId=99999363"
+          },
+          {
+            "label": "Quincy’s Sabey fact sheet",
+            "url": "https://www.quincywashington.us/DocumentCenter/View/938/Sabey-Intergate-Fact-Sheet-CQ-010-2020-PDF"
+          }
+        ],
+        "custodian": "Washington Department of Ecology"
+      }
     },
     {
       "code": "WV",
@@ -846,7 +1074,40 @@
       "request": "the current control-area order, adjudication, meter installation and any submitted groundwater totals",
       "sources": [
         "https://sites.google.com/wyo.gov/wyomingstateengineersoffice/ground-water/control-areas-and-advisory-boards/laramie-county-ca"
-      ]
+      ],
+      "permit_evidence": {
+        "title": "Can residents see a campus total?",
+        "status": "City aggregate · Cheyenne, 2025",
+        "record": "About 93 million gallons",
+        "terms": "Cheyenne attributes roughly 2% of city water use to all operating data centers combined. The city’s total does not break out each campus. To check a self-supplied well separately, read the permit’s Additional Conditions and Limitations for annual or monthly reporting. Check for orders such as the Laramie County Control Area order.",
+        "utility": "Cheyenne Board of Public Utilities",
+        "method": "Cheyenne requires a meter before occupancy and flags extreme use for review. The bill shows how to reproduce the quantity in thousands of gallons. Subtract the previous reading from the current one, then apply the multiplier. Check whether an alert led to an adjustment.",
+        "access": "The city publishes the aggregate. Ask for the underlying period and adjustments. For wells, start with State Engineer e-Permit. Numbers below 184000 lack an updated permit in Documents. A separate federal example, EPA’s Sheldon Dome Field permit WY-0024953, requires representative average and maximum discharge flow at outfall 001. That industrial report cannot establish campus supply.",
+        "request": "the existing data center customer class totals by month, any definition of accounts included, meter multipliers and records of adjustments following high-use alerts",
+        "links": [
+          {
+            "label": "Cheyenne data center totals",
+            "url": "https://www.cheyennecity.org/Your-Government/Departments/Planning-and-Development-Department/Data-Centers"
+          },
+          {
+            "label": "Board billing guide",
+            "url": "https://www.cheyennebopu.org/Residential/Billing-Rates/Understanding-Your-Bill"
+          },
+          {
+            "label": "State well permit search",
+            "url": "https://seo.wyo.gov/home/e-permit-and-instructions"
+          },
+          {
+            "label": "State meter orders and forms",
+            "url": "https://sites.google.com/wyo.gov/wyomingstateengineersoffice/ground-water/metering-and-reporting"
+          },
+          {
+            "label": "EPA Sheldon Dome permit",
+            "url": "https://www.epa.gov/system/files/documents/2026-10/wy0024953-wrec-sheldon-dome-npdes-permit-2026.pdf"
+          }
+        ],
+        "custodian": "Cheyenne Board of Public Utilities"
+      }
     }
   ]
 }

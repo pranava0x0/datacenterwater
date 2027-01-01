@@ -1305,6 +1305,9 @@ def test_disclosure_is_lazy_and_download_matches_the_guide():
     assert "Load Ashburn example" in body and "Load Ashburn example" not in files["index.html"]
     data = json.loads(files["water-disclosure.json"])
     assert data == dashboard.load_water_disclosure()
+    assert body.count('class="dr-evidence"') == 9
+    assert 'Explore permits and meter checks in 9 states' in body
+    assert "NS2027504" in body and "WY-0024953" in body
     for state in data["states"]:
         assert body.count(f'id="rights-{state["code"]}"') == 1
     assert 'href="tab-legislation.html#bill-nj-s3379"' in body

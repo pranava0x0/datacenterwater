@@ -29,3 +29,15 @@ The static page runs comparisons, filtering, draft editing and arithmetic locall
 The January 1 review of [Water Rights filings](https://waterrights.utah.gov/data-centers/reports/) found five notices and two estimates. Each entry retains its own stage. A notice does not establish use, a preconstruction estimate measures expected annual withdrawals, and a reported withdrawal does not establish independent assurance. An absent yearly value stays unknown. The register snapshot includes its observation date, agency link and original response digest.
 
 When an annual table appears, verify the headers against the agency page before accepting new fields. Annual parsing has been exercised with a synthetic example only. Confirm the facility, source boundary, period and operational start before measuring the difference between an estimate and a full operating year. Do not join on company name alone or include replenishment in the withdrawal comparison.
+
+## Nine permit and meter examples
+
+The optional `permit_evidence` object adds a named record, document status, monitoring terms, a utility example, a public access path, a separate request with its intended custodian and labeled source links. The water supply request remains available independently. State filters describe the original reporting route. A local aggregate or an industrial discharge record can be easier to obtain than the corresponding campus intake.
+
+* Alaska and Louisiana illustrate continuous measurement and estimation under separate general permits. Match the facility authorization and assigned outfall before applying a table.
+* Colorado and Idaho distinguish logs held on site from readings collected by the regulator. Check well completion, transfer decisions and amendments.
+* Montana and New Mexico show how reporting periods, calibration and separate monitoring points affect discharge totals. The resort and laboratory illustrate methods in other industries.
+* Nevada and Washington distinguish a proposal, an active file and a proposed city monitoring arrangement at different facilities. Check each document’s status separately.
+* Wyoming pairs a Cheyenne customer group total with utility checks, well permit records and a separate federal discharge example.
+
+For updates, verify the underlying document, dates, meter boundary and public access route. Distinguish a utility’s published practice from a suggested cross-check. The review used public material only. No customer account, calibration certificate for an individual campus or response to a new records request was obtained.

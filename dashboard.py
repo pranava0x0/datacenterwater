@@ -5034,29 +5034,66 @@ def _filing_history_html(row: dict) -> str:
     )
 
 
+def _disclosure_link(url: str, label: str = "", number: int = 0) -> str:
+    from urllib.parse import urlsplit
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("Expected a secure source link")
+    label = label or f'{number} · {parsed.hostname.removeprefix("www.")}'
+    return f'<a href="{html.escape(url)}">{html.escape(label)} ↗</a>'
+
+
+def _records_draft(row: dict, evidence=None) -> str:
+    esc = html.escape
+    target = evidence["custodian"] if evidence else row["name"]
+    subject = evidence["request"] if evidence else row["request"]
+    title = f"Draft a request to {target}" if evidence else "Draft a records request"
+    if not evidence and row.get("permit_evidence"):
+        title = "Draft a water supply records request"
+    draft = (
+        f'Please provide existing electronic records for [facility or supply system] in '
+        f'{row["name"]} for [date range]. I am looking for {subject}. '
+        'Please include existing units, reporting periods and measurement or estimation notes. '
+        'If material is withheld, please identify the basis and provide any separable public portions. '
+        'Please send a fee estimate before incurring costs.'
+    )
+    return f"""
+<details class="dr-draft"><summary>{esc(title)}</summary>
+<p>Check the agency’s eligibility, fees and deadlines. Replace the brackets before sending. This draft stays on your device.</p>
+<label>Request for {esc(target)}<textarea rows="8" spellcheck="false">{esc(draft)}</textarea></label>
+<button type="button" hidden>Copy draft</button><output aria-live="polite"></output></details>"""
+
+
+def _permit_evidence_html(row: dict) -> str:
+    item = row.get("permit_evidence")
+    if not item:
+        return ""
+    esc = html.escape
+    links = "".join(_disclosure_link(link["url"], link["label"]) for link in item["links"])
+    return f"""
+<section class="dr-evidence">
+<strong class="dr-state">{esc(row["name"])}</strong>
+<h4>{esc(item["title"])}</h4>
+<p class="dr-record"><strong>{esc(item["record"])}</strong> · {esc(item["status"])}</p>
+<p>{esc(item["terms"])}</p>
+<h5>Meter check · {esc(item["utility"])}</h5>
+<p>{esc(item["method"])}</p>
+<h5>What you can get</h5><p>{esc(item["access"])}</p>
+<div class="dr-links">{links}</div>
+{_records_draft(row, item)}
+</section>"""
+
+
 def _disclosure_card(row: dict, instruments=()) -> str:
     """Keep the record trail readable even without the interactive controls."""
-    from urllib.parse import urlsplit
     esc = html.escape
-    links = []
-    for i, url in enumerate(row["sources"], 1):
-        parsed = urlsplit(url)
-        if parsed.scheme != "https" or not parsed.hostname:
-            raise ValueError("Expected a secure source link")
-        links.append(f'<a href="{esc(url)}">{i} · {esc(parsed.hostname.removeprefix("www."))} ↗</a>')
+    links = [_disclosure_link(url, number=i) for i, url in enumerate(row["sources"], 1)]
     related = "".join(
         f'<a href="#{_bill_anchor(b["bill_id"])}">{esc(b["bill_id"])}</a>'
         for b in instruments if b["jurisdiction"] == row["name"]
     )
     if related:
         related = f'<div class="dr-links"><strong>Related enacted measures</strong>{related}</div>'
-    draft = (
-        f'Please provide existing electronic records for [facility or supply system] in '
-        f'{row["name"]} for [date range]. I am looking for {row["request"]}. '
-        'Please include existing units, reporting periods and measurement or estimation notes. '
-        'If material is withheld, please identify the basis and provide any separable public portions. '
-        'Please send a fee estimate before incurring costs.'
-    )
     return f"""
 <article class="dr-card" id="rights-{esc(row['code'])}" data-route="{esc(row['route'])}" data-access="{esc(row['access'])}">
 <header><span>{esc(row['route'])}</span><h3>{esc(row['name'])}</h3></header>
@@ -5066,11 +5103,9 @@ def _disclosure_card(row: dict, instruments=()) -> str:
 <dt>When the rule applies</dt><dd>{esc(row['trigger'])}</dd>
 <dt>{esc(row['schedule'])}</dt><dd>{esc(row['report'])}</dd></dl>
 {_filing_history_html(row)}
-<details class="dr-draft"><summary>Draft a records request</summary>
-<p>Check the agency’s eligibility, fees and deadlines. Replace the brackets before sending. This draft stays on your device.</p>
-<label>Request for {esc(row['name'])}<textarea rows="8" spellcheck="false">{esc(draft)}</textarea></label>
-<button type="button" hidden>Copy draft</button><output aria-live="polite"></output></details>
+{_records_draft(row)}
 <div class="dr-links"><strong>Primary sources</strong>{''.join(links)}</div>{related}
+{_permit_evidence_html(row)}
 </article>"""
 
 
@@ -5091,12 +5126,19 @@ def _build_disclosure_html(*, selected=None) -> str:
             f'<option value="{html.escape(r["code"])}">{html.escape(r["name"])}</option>'
             for r in rows
         )
+        examples = [
+            f'<button type="button" value="{html.escape(r["code"])}">{html.escape(r["name"])}</button>'
+            for r in rows if r.get("permit_evidence")
+        ]
         controls = f"""
 <div class="dr-controls" hidden>
 <div class="dr-pickers">
 <label>State<select id="dr-first">{options}</select></label>
 <label>Compare with<select id="dr-second"><option value="">Choose a state</option>{options}</select></label>
 </div>
+<details class="dr-examples"><summary>Explore permits and meter checks in {len(examples)} states</summary>
+<p>Choose a state to open its example. Utility practices can differ by service area. Industrial examples show how to check a record. Only the terms for your site apply.</p>
+<div>{''.join(examples)}</div></details>
 <details class="dr-browse"><summary>Browse all states by access or reporting rule</summary>
 <div class="dr-pickers">
 <label>Public access<select id="dr-access"><option value="">All access types</option>

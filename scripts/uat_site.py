@@ -273,6 +273,17 @@ def disclosure_flow(page: Any) -> dict[str, Any]:
     assert page.is_disabled('.dr-map button[value="ME"]')
     page.click('.dr-map button[value="WI"]')
     assert page.is_visible("#rights-WI")
+    page.click(".dr-examples summary")
+    page.click('.dr-examples button[value="WA"]')
+    assert page.input_value("#dr-first") == "WA"
+    assert page.input_value("#dr-second") == "NJ"
+    example = page.locator("#rights-WA .dr-evidence")
+    assert "ST0501377" in example.inner_text()
+    example.locator("summary").click()
+    assert "pH logs" in example.locator("textarea").input_value()
+    assert example.locator("button").is_visible()
+    assert "pH logs" not in page.input_value("#rights-WA > .dr-draft textarea")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click(".dr-ledger button:first-of-type")
     answer = page.locator(".dr-ledger output")
     assert "Residual of 0 million" in answer.inner_text()

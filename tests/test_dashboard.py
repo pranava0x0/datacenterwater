@@ -1969,6 +1969,33 @@ def test_disclosure_profiles_cover_all_states_with_a_specific_record_trail():
     assert "September 1" in states["UT"]["public_access"]
 
 
+def test_permit_examples_keep_utility_checks_and_requests_separate():
+    import html
+    import dashboard as dash
+    rows = dash.load_water_disclosure()["states"]
+    expected = set("AK CO ID LA MT NV NM WA WY".split())
+    evidence = {r["code"]: r["permit_evidence"] for r in rows if "permit_evidence" in r}
+    assert evidence.keys() == expected == {r["code"] for r in rows if r["route"] == "Permit check"}
+    for row in rows:
+        if row["code"] not in expected:
+            continue
+        item = evidence[row["code"]]
+        body = dash._disclosure_card(row)
+        assert body.count("<textarea") == 2 and body.count('class="dr-evidence"') == 1
+        for key in ("record", "status", "terms", "utility", "method", "access", "request", "custodian"):
+            assert item[key].strip() and html.unescape(body).count(item[key]) >= 1
+        assert len({link["url"] for link in item["links"]}) >= 2
+        assert all(link["url"].startswith("https://") and link["label"] for link in item["links"])
+    assert "estimate" in evidence["LA"]["terms"]
+    assert "draft" in evidence["NV"]["status"]
+    assert "irrigation" in evidence["ID"]["terms"]
+    assert "93 million" in evidence["WY"]["record"]
+    assert "daily" in evidence["NM"]["access"] and "±5%" in evidence["NM"]["terms"]
+    assert "temporary" in evidence["WA"]["terms"]
+    with pytest.raises(ValueError):
+        dash._disclosure_link("javascript:void(0)", "Source")
+
+
 def test_reporting_instruments_and_profile_rendering():
     import dashboard as dash
     bills = {b["bill_id"]: b for b in dash.load_legislation()["bills"]}

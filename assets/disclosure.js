@@ -64,9 +64,22 @@
     });
     grid.append(button);
     card.addEventListener('showstate', () => { first.value = code; display(); });
-    const copy = card.querySelector('button');
-    const area = card.querySelector('textarea');
-    const status = card.querySelector('output');
+  }
+  for (const button of find('.dr-examples').querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      first.value = button.value;
+      display();
+      find('.dr-examples').open = false;
+      const section = find('#rights-' + button.value + ' .dr-evidence');
+      section.tabIndex = -1;
+      section.focus({preventScroll: true});
+      section.scrollIntoView({block: 'start'});
+    });
+  }
+  for (const draft of root.querySelectorAll('.dr-draft')) {
+    const copy = draft.querySelector('button');
+    const area = draft.querySelector('textarea');
+    const status = draft.querySelector('output');
     copy.hidden = false;
     area.addEventListener('input', () => { status.textContent = ''; });
     copy.addEventListener('click', async () => {

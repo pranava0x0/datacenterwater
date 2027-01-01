@@ -1909,7 +1909,7 @@ h4.solution-cat-header::before {
 .dr-jump, .dr a { color:#08519c; font-weight:600; text-underline-offset:3px; }
 .dr-jump { display:block; padding:12px 0; }
 .dr-intro { padding:18px 0 14px; }
-.dr-intro>span,.dr-card header span { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#176572; }
+.dr-intro>span,.dr-card header span,.dr-state { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#176572; }
 .dr h2,.dr h3,.dr h4 { line-height:1.18; color:#073861; margin:6px 0 10px; }
 .dr h2 { font-size:clamp(26px,4vw,36px); letter-spacing:-.025em; }
 .dr h3 { font-size:23px; }
@@ -1946,6 +1946,12 @@ h4.solution-cat-header::before {
 .dr-draft { margin-bottom:12px; }
 .dr-links { display:flex; flex-wrap:wrap; gap:0 14px; font-size:14px; }
 .dr-links strong { width:100%; }
+.dr-examples>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:6px; }
+.dr-examples button { background:#e0f0f7; color:#084f88; margin:0; padding-inline:5px; }
+.dr-evidence { margin-top:16px; padding:14px; background:#f0f7fb; border-radius:8px; scroll-margin-top:96px; }
+.dr-evidence h5 { font-size:16px; color:#174c73; margin:16px 0 4px; }
+.dr-evidence .dr-record { color:#104e57; font-size:14px; }
+.dr-evidence .dr-draft { margin-bottom:0; }
 .dr-methods { margin:16px 0; scroll-margin-top:90px; }
 .dr-ledger,.dr-bars { background:#edf6fc; border-radius:8px; margin:15px 0; padding:14px; font-size:14px; }
 .dr output { display:block; margin:10px 0; font-weight:650; color:#104e57; }
@@ -2725,7 +2731,7 @@ For a sanitary sewer, check local pretreatment and acceptance terms. Check storm
 </section>
 </div>
   <div class="tabpanel" id="panel-check" role="tabpanel" hidden data-src="tab-check.html?v=947c6809ed"><p class="tab-loading">Loading Check a project…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-check.html">open Check a project</a>.</p></noscript></div>
-  <div class="tabpanel" id="panel-rights" role="tabpanel" hidden data-src="tab-rights.html?v=57de0980c9"><p class="tab-loading">Loading Disclosure &amp; Data Rights…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-rights.html">open Disclosure &amp; Data Rights</a>.</p></noscript></div>
+  <div class="tabpanel" id="panel-rights" role="tabpanel" hidden data-src="tab-rights.html?v=514cf15f81"><p class="tab-loading">Loading Disclosure &amp; Data Rights…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-rights.html">open Disclosure &amp; Data Rights</a>.</p></noscript></div>
   <div class="tabpanel" id="panel-legislation" role="tabpanel" hidden data-src="tab-legislation.html?v=ad2057cdb4"><p class="tab-loading">Loading Legislation…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-legislation.html">open Legislation</a>.</p></noscript></div>
   <div class="tabpanel" id="panel-states" role="tabpanel" hidden data-src="tab-states.html?v=343f1fe163"><p class="tab-loading">Loading States &amp; Localities…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-states.html">open States &amp; Localities</a>.</p></noscript></div>
   <div class="tabpanel" id="panel-commitments" role="tabpanel" hidden data-src="tab-commitments.html?v=11b9677adb"><p class="tab-loading">Loading Commitments…</p><noscript><p class="tab-noscript">With JavaScript off, this section is a page of its own: <a href="tab-commitments.html">open Commitments</a>.</p></noscript></div>
